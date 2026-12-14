@@ -6,6 +6,11 @@
   "scripts": {
     "dev": "node scripts/dev.mjs",
     "build": "npm run build --workspace=@vsmedu/contracts && npm run build --workspace=@vsmedu/api && npm run build --workspace=@vsmedu/web && npm run build --workspace=@vsmedu/admin",
+    "build:web": "npm run build --workspace=@vsmedu/contracts && npm run build --workspace=@vsmedu/web",
+    "build:api": "npm run build --workspace=@vsmedu/api",
+    "build:admin": "npm run build --workspace=@vsmedu/contracts && npm run build --workspace=@vsmedu/admin",
+    "start:web": "node deploy/hostinger/web.cjs",
+    "start:api": "node deploy/hostinger/api.mjs",
     "test": "npm run test --workspace=@vsmedu/api",
     "db:generate": "prisma generate",
     "db:validate": "prisma validate",

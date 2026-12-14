@@ -1,0 +1,6 @@
+# Admin panel is a single-page app: serve index.html for page addresses
+# such as /enquiries so a refresh or direct link does not return 404.
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.html [L]
