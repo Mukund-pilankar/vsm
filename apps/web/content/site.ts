@@ -58,7 +58,7 @@ export const mainNav: NavItem[] = [
     href: ACADEMICS_PGDM_PATH,
     children: [
       {
-        label: 'AICTE',
+        label: 'AICTE-PGDM Programme',
         href: ACADEMICS_PGDM_PATH,
         children: [
           { label: 'AICTE-PGDM', href: ACADEMICS_PGDM_PATH },

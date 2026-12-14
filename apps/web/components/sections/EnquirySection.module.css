@@ -55,6 +55,11 @@
   opacity: 0.9;
 }
 
+.line {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
 .value a:hover {
   text-decoration: underline;
 }

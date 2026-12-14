@@ -6,6 +6,8 @@ import './home-editor.css';
 type EnquiryContent = HomeContent['enquiry'];
 
 type PhoneItem = { label: string; href: string };
+type DepartmentContact = EnquiryContent['departmentContacts'][number];
+const blankDepartment: DepartmentContact = { label: '', person: '', phone: '', email: '' };
 
 export function EnquireNowEditor({ canEdit }: { canEdit: boolean }) {
   const [document, setDocument] = useState<{ content: EnquiryContent; updatedAt: string | null } | null>(null);
@@ -74,6 +76,33 @@ export function EnquireNowEditor({ canEdit }: { canEdit: boolean }) {
     const times = [...(document.content.openTime ?? [])] as string[];
     times[index] = value;
     setField('openTime', times);
+  }
+
+  function setDepartmentField(index: number, field: keyof DepartmentContact, value: string) {
+    if (!document) return;
+    const items = [...(document.content.departmentContacts ?? [])];
+    if (!items[index]) return;
+    items[index] = { ...items[index], [field]: value };
+    setField('departmentContacts', items);
+  }
+
+  function addDepartment() {
+    if (!document) return;
+    setField('departmentContacts', [...(document.content.departmentContacts ?? []), { ...blankDepartment }]);
+  }
+
+  function removeDepartment(index: number) {
+    if (!document) return;
+    setField('departmentContacts', (document.content.departmentContacts ?? []).filter((_, i) => i !== index));
+  }
+
+  function moveDepartment(index: number, offset: -1 | 1) {
+    if (!document) return;
+    const items = [...(document.content.departmentContacts ?? [])];
+    const target = index + offset;
+    if (target < 0 || target >= items.length) return;
+    [items[index], items[target]] = [items[target], items[index]];
+    setField('departmentContacts', items);
   }
 
   async function handleSave(event: FormEvent) {
@@ -321,6 +350,47 @@ export function EnquireNowEditor({ canEdit }: { canEdit: boolean }) {
                     ))}
                   </div>
                   <p className="cms-enquire-hint">Edit existing phone numbers only. Add/remove is not available here.</p>
+                </div>
+              </div>
+
+              {/* Department contacts */}
+              <div className="cms-enquire-field-row">
+                <div className="cms-enquire-field cms-enquire-field-full">
+                  <label className="cms-enquire-field-label">Department Contacts</label>
+                  <div className="cms-enquire-departments">
+                    {(content.departmentContacts ?? []).map((item, index, all) => (
+                      <div key={index} className="cms-enquire-department">
+                        <div className="cms-enquire-department-head">
+                          <strong>{item.label.trim() || `Contact ${index + 1}`}</strong>
+                          <div className="cms-enquire-department-actions">
+                            <button type="button" className="cms-secondary" disabled={readOnly || index === 0} onClick={() => moveDepartment(index, -1)} aria-label="Move up">↑</button>
+                            <button type="button" className="cms-secondary" disabled={readOnly || index === all.length - 1} onClick={() => moveDepartment(index, 1)} aria-label="Move down">↓</button>
+                            <button type="button" className="cms-secondary cms-danger-text" disabled={readOnly} onClick={() => removeDepartment(index)}>Remove</button>
+                          </div>
+                        </div>
+                        <div className="cms-enquire-department-grid">
+                          <label>
+                            <span>Heading</span>
+                            <input className="cms-enquire-input" value={item.label ?? ''} disabled={readOnly} onChange={(e) => setDepartmentField(index, 'label', e.target.value)} placeholder="e.g. For Recruiters" />
+                          </label>
+                          <label>
+                            <span>Contact Person</span>
+                            <input className="cms-enquire-input" value={item.person ?? ''} disabled={readOnly} onChange={(e) => setDepartmentField(index, 'person', e.target.value)} placeholder="e.g. Mr. Name (Head – Placement)" />
+                          </label>
+                          <label>
+                            <span>Phone Number</span>
+                            <input className="cms-enquire-input" value={item.phone ?? ''} disabled={readOnly} onChange={(e) => setDepartmentField(index, 'phone', e.target.value)} placeholder="e.g. 88283 01174" />
+                          </label>
+                          <label>
+                            <span>Email Address</span>
+                            <input className="cms-enquire-input" type="email" value={item.email ?? ''} disabled={readOnly} onChange={(e) => setDepartmentField(index, 'email', e.target.value)} placeholder="e.g. placement@vsmedu.in" />
+                          </label>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                  <button type="button" className="cms-secondary cms-enquire-add" disabled={readOnly || (content.departmentContacts ?? []).length >= 12} onClick={addDepartment}>+ Add Contact</button>
+                  <p className="cms-enquire-hint">Shown after Contact in the Enquire Now card on every page, e.g. For Recruiters, For Admissions. Fill in any of person, phone or email; a contact with only a heading is hidden.</p>
                 </div>
               </div>
 

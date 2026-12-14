@@ -14,6 +14,12 @@ import { usePathname } from 'next/navigation';
 
 const RECRUITER_PATH = /^\/connect-with-us\/?$/;
 
+/** tel: value for a phone label; 10-digit Indian numbers get +91. */
+function dial(phone: string) {
+  const digits = phone.replace(/[^+\d]/g, '');
+  return digits.length === 10 ? `+91${digits}` : digits;
+}
+
 export function EnquirySection({ socials = [] }: { socials?: FooterSocialLink[] }) {
   const contactLocation = useContactLocation();
   const branch = contactLocation.isContactPage ? contactLocation.selectedLocation : null;
@@ -23,7 +29,6 @@ export function EnquirySection({ socials = [] }: { socials?: FooterSocialLink[] 
   // For Recruiters page only: the "Kindly call, urgent" checkbox, with its text from the CMS.
   const isRecruiterPage = RECRUITER_PATH.test(usePathname() ?? '');
   const [urgentLabel, setUrgentLabel] = useState('Kindly call, urgent');
-
   useEffect(() => {
     if (!isRecruiterPage) return;
     const controller = new AbortController();
@@ -63,6 +68,11 @@ export function EnquirySection({ socials = [] }: { socials?: FooterSocialLink[] 
 
     return () => controller.abort();
   }, []);
+
+  // Department contacts (For Recruiters, For Admissions, …) from the global Enquire Now settings.
+  const departments = (content.departmentContacts ?? [])
+    .map((item) => ({ label: item.label?.trim() ?? '', person: item.person?.trim() ?? '', phone: item.phone?.trim() ?? '', email: item.email?.trim() ?? '' }))
+    .filter((item) => item.label && (item.person || item.phone || item.email));
 
   return (
     <section id="enquire-now" className={styles.section} aria-labelledby="enquire-title">
@@ -107,6 +117,16 @@ export function EnquirySection({ socials = [] }: { socials?: FooterSocialLink[] 
               )}
             </p>
           </div>
+          {departments.map((item, index) => (
+            <div key={`${item.label}-${index}`}>
+              <h3 className={styles.label}>{item.label}</h3>
+              <p className={styles.value}>
+                {item.person && <span className={styles.line}>{item.person}</span>}
+                {item.phone && <span className={styles.line}><a href={`tel:${dial(item.phone)}`}>{item.phone}</a></span>}
+                {item.email && <span className={styles.line}><a href={`mailto:${item.email}`}>{item.email}</a></span>}
+              </p>
+            </div>
+          ))}
           <div>
             <h3 className={styles.label}>{content.openTimeLabel}</h3>
             <p className={styles.value}>

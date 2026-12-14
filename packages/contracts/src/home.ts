@@ -273,6 +273,14 @@ export const homeDefaults = {
         "label": "73043 43460",
         "href": "tel:+917304343460"
       }
+    ],
+    "departmentContacts": [
+      {
+        "label": "For Recruiters",
+        "person": "Mr. Daeevessh Jaisar (Head – Placement)",
+        "phone": "88283 01174",
+        "email": "placement@vsmedu.in"
+      }
     ]
   }
 };
