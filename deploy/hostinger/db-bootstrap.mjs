@@ -11,7 +11,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import argon2 from 'argon2';
 import { PrismaClient } from '@prisma/client';
-import { applyDatabasePassword } from './database-url.mjs';
+import { applyDatabasePassword, describeDatabase } from './database-url.mjs';
 
 applyDatabasePassword();
 
@@ -66,7 +66,7 @@ try {
   await importSnapshotIfEmpty();
   await createFirstAdminIfNone();
 } catch (error) {
-  console.error('[db-bootstrap] Failed:', error instanceof Error ? error.message : error);
+  console.error(`[db-bootstrap] Failed (connecting as ${describeDatabase()}):`, error instanceof Error ? error.message : error);
   process.exitCode = 1;
 } finally {
   await prisma.$disconnect();
