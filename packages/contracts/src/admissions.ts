@@ -100,17 +100,33 @@ export const admissionsPages = {
           '<p>Discover the value of a transformative education at Valia School of Management. Our PGDM fee structure is designed to be clear and inclusive, ensuring that students from diverse backgrounds can plan their educational journey with confidence. At VSM, we believe in transparency and affordability, providing you with a detailed breakdown of costs for our PGDM and PGDM Dual Specialization programs.</p>' +
           '<p>Explore our detailed PGDM fee structure below, tailored for both Indian Nationals and International Students:</p>',
       },
+      'fee-table': {
+        title: 'Fee Structure',
+        descriptionHeading: 'Description',
+        firstYearHeading: '1st Year',
+        secondYearHeading: '2nd Year',
+        totalHeading: 'Total Amount for 2 Years',
+        oneTimeText: 'One Time',
+        feeRows: [
+          { feeName: 'Application Form Fees', oneTime: true, firstYear: '', secondYear: '', totalAmount: 'Rs. 2,000/-' },
+          { feeName: 'Admission Fees', oneTime: true, firstYear: '', secondYear: '', totalAmount: 'Rs. 50,000/-' },
+          { feeName: 'Tuition Fees', oneTime: false, firstYear: 'Rs. 3,00,000/-', secondYear: 'Rs. 3,50,000/-', totalAmount: 'Rs. 6,50,000/-' },
+        ],
+        note: '',
+      },
     },
     masters: { hero: { items: [bannerSlide('PGDM Fees Structure: Batch 2026–28', 'Your Investment in World-Class Education')] } },
     labels: {
       hero: 'Page Banner Breadcrumb',
       'page-nav': 'Admissions Page Links',
       intro: 'Course Fees Introduction',
+      'fee-table': 'Fee Structure Table',
     },
     subtitles: {
       hero: 'Breadcrumb trail for the banner. Heading, image and buttons are edited in Page Banner (slider).',
       'page-nav': 'Links bar below the banner that switches between Admissions pages.',
       intro: 'Section heading and introductory paragraphs.',
+      'fee-table': 'Table heading, column headings and fee rows. Tick “One-time fee” to show “One Time” across both year columns.',
     },
   },
   'application-form': {

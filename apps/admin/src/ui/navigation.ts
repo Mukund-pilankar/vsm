@@ -69,8 +69,22 @@ const specialisationPageMenus: AdminMenuNode[] = academicsSpecialisationIndex.ma
 }));
 
 const academicDisclosureSlugs = ['eoa-report', 'committee', 'anti-ragging-policy'] as const;
+/** Footer legal pages: stored with the About pages, listed under Website Pages → Legal Pages. */
+const legalPageSlugs = ['privacy-policy', 'terms-and-conditions'] as const;
 
-const aboutPageMenus: AdminMenuNode[] = aboutPageSlugs.filter((slug) => !academicDisclosureSlugs.includes(slug as typeof academicDisclosureSlugs[number])).map((slug) => {
+const legalPageMenus: AdminMenuNode[] = legalPageSlugs.map((slug) => {
+  const { navTitle } = aboutPages[slug];
+  return {
+    label: navTitle,
+    icon: 'pages',
+    children: [
+      { label: 'Page Banner', path: `/website/about-us/${slug}/hero`, description: `Banner slides for the ${navTitle} page.` },
+      { label: `${navTitle} CMS`, path: `/website/about-us/${slug}`, description: `Heading and full text of the ${navTitle} page.` },
+    ],
+  };
+});
+
+const aboutPageMenus: AdminMenuNode[] = aboutPageSlugs.filter((slug) => !academicDisclosureSlugs.includes(slug as typeof academicDisclosureSlugs[number]) && !legalPageSlugs.includes(slug as typeof legalPageSlugs[number])).map((slug) => {
   const { navTitle } = aboutPages[slug];
   return {
     label: navTitle,
@@ -212,6 +226,11 @@ export const adminMenu: AdminMenuGroup[] = [
         label: 'About Us',
         icon: 'users',
         children: aboutPageMenus,
+      },
+      {
+        label: 'Legal Pages',
+        icon: 'pages',
+        children: legalPageMenus,
       },
       {
         label: 'Careers',

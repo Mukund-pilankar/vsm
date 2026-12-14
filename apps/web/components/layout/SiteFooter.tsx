@@ -136,7 +136,13 @@ export function SiteFooter({ logoSrc, contacts }: { logoSrc: string; contacts: F
           </ul>
         </nav>
 
-        <p className={styles.copyright}>{footer.copyright}</p>
+        <div className={styles.legalRow}>
+          <p className={styles.copyright}>{footer.copyright}</p>
+          <ul className={styles.legalLinks} role="list" aria-label="Legal">
+            <li><Link href="/privacy-policy">Privacy Policy</Link></li>
+            <li><Link href="/terms-and-conditions">Terms &amp; Conditions</Link></li>
+          </ul>
+        </div>
       </div>
     </footer>
   );

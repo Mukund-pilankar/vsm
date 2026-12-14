@@ -17,6 +17,7 @@ const ANCHORS: Record<string, string> = {
   faq: 'faqs',
   policy: 'refund-policy',
   'refund-table': 'aicte-refund-policy',
+  'fee-table': 'fee-structure',
 };
 
 export function admissionsPageConfig(slug: AdmissionsPageSlug): AcademicsPageEditorConfig {

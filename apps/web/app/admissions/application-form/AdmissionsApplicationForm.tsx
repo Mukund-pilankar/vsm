@@ -147,7 +147,7 @@ export function AdmissionsApplicationForm() {
       <p className={styles.lead}>How did you find about us? *</p>
       <div className={styles.radios}>{referrals.map((referral) => <label key={referral}><input type="radio" name="referral" value={referral} required onChange={() => setSelectedReferral(referral)} />{referral}</label>)}</div>
       <div className={`${styles.fields} ${styles.consentArea}`}><Field label="If Other, please specify" name="referral-other" required={selectedReferral === 'Other'} />
-        <label className={`${styles.consent} ${enquiryStyles.consent} ${styles.wide}`}><input className={enquiryStyles.checkbox} type="checkbox" name="terms-consent" value="Agreed" required /><span>I agree to VSM <a href="https://vsmedu.com/terms-and-conditions/" target="_blank" rel="noreferrer">Terms &amp; Conditions</a> and <a href="https://vsmedu.com/privacy-policy/" target="_blank" rel="noreferrer">Privacy Policy</a>. *</span></label>
+        <label className={`${styles.consent} ${enquiryStyles.consent} ${styles.wide}`}><input className={enquiryStyles.checkbox} type="checkbox" name="terms-consent" value="Agreed" required /><span>I agree to VSM <a href="/terms-and-conditions" target="_blank" rel="noopener noreferrer">Terms &amp; Conditions</a> and <a href="/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>. *</span></label>
       </div>
     </fieldset>
     <Button type="submit" disabled={submitting}>

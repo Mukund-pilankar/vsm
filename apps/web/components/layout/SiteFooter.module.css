@@ -173,10 +173,59 @@
   background: var(--color-dot);
 }
 
-.copyright {
+.legalRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.25rem 0;
   margin-top: calc(clamp(2rem, 3.4375vw, 4.125rem) - 0.55em);
   color: rgb(255 255 255 / 60%);
   text-align: center;
+}
+
+.copyright {
+  margin: 0;
+}
+
+/* Privacy Policy | Terms & Conditions, after the copyright text */
+.legalLinks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-body);
+}
+
+.legalLinks li::before {
+  content: '|';
+  margin-inline: 0.75rem;
+  color: rgb(255 255 255 / 35%);
+}
+
+.legalLinks a {
+  color: rgb(255 255 255 / 80%);
+  transition: color var(--transition-fast);
+}
+
+.legalLinks a:hover,
+.legalLinks a:focus-visible {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* On phones the links sit on their own line under the copyright */
+@media (max-width: 767px) {
+  .legalRow {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .legalLinks li:first-child::before {
+    display: none;
+  }
 }
 
 /* The link row no longer fits on one line, so separators would start wrapped lines */

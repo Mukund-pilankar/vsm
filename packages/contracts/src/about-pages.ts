@@ -53,6 +53,21 @@ const page = (
   subtitles: { ...commonSubtitles, ...subtitles },
 });
 
+/** Footer legal pages (Privacy Policy, Terms & Conditions): banner + one rich-text content section + SEO, no About sidebar. */
+const legalPage = (
+  path: string,
+  title: string,
+  content: { title: string; lastUpdated: string; body: string },
+  meta: { metaTitle: string; metaDescription: string }
+): SitePageDefinition => ({
+  path,
+  navTitle: title,
+  sections: { hero: { breadcrumb: [{ label: 'Home', href: '/' }, { label: title, href: '' }] }, content, seo: meta },
+  masters: { hero: { items: [innerBannerSlide(title, NAVIGATING)] } },
+  labels: { hero: commonLabels.hero, content: `${title} Content`, seo: commonLabels.seo },
+  subtitles: { hero: commonSubtitles.hero, content: 'Page heading, “last updated” line and the full policy text (headings, paragraphs, lists and links in the editor).', seo: commonSubtitles.seo },
+});
+
 export const aboutPages = {
   'about-vsm-mba-pgdm-colleges-in-mumbai': page(
     ABOUT_HOME,
@@ -399,6 +414,64 @@ export const aboutPages = {
     { report: 'EOA Report' },
     { report: 'Report heading, description and the official PDF link.' },
     seo('EOA Report | Valia School of Management', 'EOA Report 2026–27 for Valia School of Management.')
+  ),
+  'privacy-policy': legalPage(
+    '/privacy-policy/',
+    'Privacy Policy',
+    {
+      title: 'Privacy Policy',
+      lastUpdated: 'Last updated: December 2026',
+      body: p(
+        'Valia School of Management (“VSM”, “we”, “us”) respects your privacy. This policy explains what personal information we collect through this website, how we use it and the choices you have.',
+      ) + '<h3>Information we collect</h3>' + p(
+        'When you fill in an enquiry, application, career or contact form we collect the details you provide, such as your name, email address, phone number, city, course of interest, educational details and any message or document you send us.',
+        'We also collect basic technical information when you visit the website, such as your browser type, device, pages visited and the date and time of your visit.',
+      ) + '<h3>How we use your information</h3><ul><li>To respond to your enquiry and share information about our programmes, admissions and events.</li><li>To process your application and communicate with you about it by email, phone, SMS or WhatsApp.</li><li>To consider your job application if you apply for a role.</li><li>To improve this website and our services.</li><li>To meet legal and regulatory requirements.</li></ul>'
+      + '<h3>Sharing your information</h3>' + p(
+        'We do not sell your personal information. We share it only with trusted service providers who help us run the website and our admissions process, with regulatory or accreditation bodies when required, or when the law requires us to.',
+      ) + '<h3>Cookies</h3>' + p(
+        'This website may use cookies and similar technologies to remember your preferences and understand how the site is used. You can block or delete cookies in your browser settings; some parts of the site may not work as expected without them.',
+      ) + '<h3>Data security and retention</h3>' + p(
+        'We take reasonable steps to protect your information from unauthorised access, loss or misuse. We keep it only for as long as needed for the purposes described here or as required by law.',
+      ) + '<h3>Your choices</h3>' + p(
+        'You may ask us to access, correct or delete your personal information, or to stop sending you promotional messages, by contacting us using the details below.',
+      ) + '<h3>Changes to this policy</h3>' + p(
+        'We may update this policy from time to time. The latest version will always be available on this page.',
+      ) + '<h3>Contact us</h3>' + p(
+        'If you have any questions about this policy, please write to us at <a href="mailto:info@vsmedu.in">info@vsmedu.in</a> or visit us at Valia School of Management, 5th Floor, Valia College Building, Cosmopolitan Education Society Road, Andheri (West), Mumbai – 400 053.',
+      ),
+    },
+    seo('Privacy Policy | Valia School of Management', 'How Valia School of Management collects, uses and protects the personal information you share through this website.')
+  ),
+  'terms-and-conditions': legalPage(
+    '/terms-and-conditions/',
+    'Terms & Conditions',
+    {
+      title: 'Terms & Conditions',
+      lastUpdated: 'Last updated: December 2026',
+      body: p(
+        'These terms apply to your use of the Valia School of Management (“VSM”) website. By using this website you agree to them. If you do not agree, please do not use the website.',
+      ) + '<h3>Use of the website</h3>' + p(
+        'You may use this website for lawful purposes only, to learn about VSM and its programmes and to contact us or apply. You must not misuse the website, attempt to gain unauthorised access to it, or interfere with its working.',
+      ) + '<h3>Information on this website</h3>' + p(
+        'We try to keep the information on this website accurate and up to date. Programme details, fees, eligibility, dates and other information may change without notice, and the final details are those confirmed by VSM in writing.',
+      ) + '<h3>Applications and enquiries</h3>' + p(
+        'When you submit a form you confirm that the information you provide is true and complete. Submitting an enquiry or application does not guarantee admission. Admission is subject to the eligibility criteria and selection process of VSM and the applicable regulatory bodies.',
+      ) + '<h3>Fees and payments</h3>' + p(
+        'Fees paid to VSM are governed by the fee structure and the refund policy published by VSM at the time of admission. Online payments are processed by third-party payment providers under their own terms.',
+      ) + '<h3>Intellectual property</h3>' + p(
+        'The content of this website, including text, images, logos and videos, belongs to VSM or its licensors. You may not copy, reproduce or reuse it for commercial purposes without our written permission.',
+      ) + '<h3>Links to other websites</h3>' + p(
+        'This website may link to websites run by others. We are not responsible for their content or practices.',
+      ) + '<h3>Limitation of liability</h3>' + p(
+        'This website is provided “as is”. To the extent permitted by law, VSM is not liable for any loss arising from your use of the website or reliance on its content.',
+      ) + '<h3>Governing law</h3>' + p(
+        'These terms are governed by the laws of India, and the courts in Mumbai have jurisdiction over any dispute relating to them.',
+      ) + '<h3>Contact us</h3>' + p(
+        'For any questions about these terms, please write to us at <a href="mailto:info@vsmedu.in">info@vsmedu.in</a>.',
+      ),
+    },
+    seo('Terms & Conditions | Valia School of Management', 'Terms and conditions for using the Valia School of Management website.')
   ),
 } satisfies Record<string, SitePageDefinition>;
 

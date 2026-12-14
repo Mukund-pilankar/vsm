@@ -156,6 +156,8 @@ export const seoStaticPages: SeoPageEntry[] = [
   main('/career/', 'Career'),
   main('/contact-us/', 'Contact Us'),
   main('/connect-with-us/', 'Connect With Us'),
+  main('/privacy-policy/', 'Privacy Policy'),
+  main('/terms-and-conditions/', 'Terms & Conditions'),
   ...seoSpecialisationPages.map((page) => ({ ...page, group: 'specialisations' as const })),
   ...seoGalleryAlbumPages.map((page) => ({ ...page, group: 'gallery' as const })),
 ];

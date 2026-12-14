@@ -8,7 +8,7 @@ import { cleanSubtitle } from './home.service.js';
 type Doc = { content: unknown; updatedAt: string | null };
 
 const RICH_TEXT_KEYS = new Set(['subtitle', 'body', 'lead', 'answer']);
-const REQUIRED_KEYS = new Set(['title', 'question', 'label', 'detail', 'particular', 'columnLabel', 'columnValue', 'particularHeading', 'deductionHeading', 'refundHeading']);
+const REQUIRED_KEYS = new Set(['title', 'question', 'label', 'detail', 'particular', 'columnLabel', 'columnValue', 'particularHeading', 'deductionHeading', 'refundHeading', 'feeName', 'descriptionHeading', 'totalHeading']);
 
 function page(slug: string) {
   if (!(slug in admissionsPages)) throw new HttpError(404, 'ADMISSIONS_PAGE_NOT_FOUND', `Unknown Admissions page: ${slug}`);

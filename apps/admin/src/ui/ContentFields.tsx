@@ -174,6 +174,21 @@ const labels: Record<string, string> = {
   particularHeading: 'Column 1 Heading',
   deductionHeading: 'Column 2 Heading',
   refundHeading: 'Column 3 Heading',
+  descriptionHeading: 'Column 1 Heading',
+  firstYearHeading: 'Column 2 Heading',
+  secondYearHeading: 'Column 3 Heading',
+  totalHeading: 'Column 4 Heading',
+  oneTimeText: 'One-time Fee Text',
+  feeRows: 'Fee Rows',
+  edition: 'Edition Line',
+  logo: 'Logo (upload)',
+  students: 'Winning Students',
+  winner: 'Winner (highlight this team)',
+  feeName: 'Fee Description',
+  oneTime: 'One-time fee (shows the one-time text across both years)',
+  firstYear: '1st Year Amount',
+  secondYear: '2nd Year Amount',
+  totalAmount: 'Total Amount',
   policy: 'Anti-Ragging Policy',
   committees: 'Committees',
   groups: 'Committee Sections',
@@ -708,7 +723,8 @@ export function blank(value: Value): Value {
     return Object.fromEntries(
       Object.entries(value).map(([k, v]) => [
         k,
-        k === 'navigationEnabled' ? false : ['width', 'height', 'iconSize'].includes(k) ? v : blank(v),
+        // Flags that mark one special row (winner, one-time fee) start unticked on a new row.
+        ['navigationEnabled', 'winner', 'oneTime'].includes(k) ? false : ['width', 'height', 'iconSize'].includes(k) ? v : blank(v),
       ])
     );
   }
@@ -1009,9 +1025,13 @@ export function Field({
       );
     }
 
+    // A list whose item template has no icon (e.g. Objectives: text only) is a plain list:
+    // the icon editor would add icon fields the server's schema rejects on save.
+    const templateHasNoIcon = !!itemTemplate && typeof itemTemplate === 'object' && !Array.isArray(itemTemplate) && !('icon' in itemTemplate);
     const isIconTextArray =
       !isStringArray &&
       name !== 'criteria' &&
+      !templateHasNoIcon &&
       ((value.length > 0 &&
         value.every(
           (item) =>

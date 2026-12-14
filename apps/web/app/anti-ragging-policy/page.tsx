@@ -13,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const cms = await getAboutPageContent(slug);
   const seo = cms?.sections.seo;
   return withSeo(path, {
-    ...(cmsString(seo?.metaTitle) ? { title: cmsString(seo?.metaTitle) } : {}),
+    ...(cmsString(seo?.metaTitle) ? { title: { absolute: cmsString(seo?.metaTitle) } } : {}),
     ...(cmsString(seo?.metaDescription) ? { description: cmsString(seo?.metaDescription) } : {}),
     alternates: { canonical: path },
   });

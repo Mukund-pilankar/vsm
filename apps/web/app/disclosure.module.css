@@ -22,3 +22,13 @@
   .table { min-width: 32rem; }
   .reportCard { align-items: flex-start; flex-direction: column; }
 }
+
+/* Privacy Policy / Terms & Conditions */
+.updated { margin: -.4rem 0 1.25rem; color: var(--color-text-muted, #6b7280); font-size: .9rem; }
+.legal .copy h3 { margin: 1.75rem 0 .6rem; color: var(--color-heading); font-size: var(--font-size-h4, 1.2rem); font-weight: var(--font-weight-bold); }
+.legal .copy h3:first-child { margin-top: 0; }
+.legal .copy ul, .legal .copy ol { margin: .75rem 0 1rem; padding-left: 1.4rem; }
+.legal .copy ul { list-style: disc; }
+.legal .copy ol { list-style: decimal; }
+.legal .copy li + li { margin-top: .4rem; }
+.legal .copy * + p { margin-top: 1rem; }

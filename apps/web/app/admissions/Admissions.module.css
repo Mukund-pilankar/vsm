@@ -69,3 +69,12 @@
 @media(max-width:1023px) { .section { padding-inline: var(--page-gutter); } }
 @media(max-width:600px) { .navList { justify-content:flex-start; } .stepGrid,.fields { grid-template-columns:1fr; } .wide { grid-column:auto; } .table th,.table td { padding:.8rem; } }
 @media(max-width:767px) { .refundPolicySection > .list { margin-block-start:30px; } }
+
+/* PGDM Fee Structure table */
+
+.feeTable { min-width: 40rem; }
+.feeTable thead th:not(:first-child), .feeTable td { text-align: center; }
+.feeTable thead th { vertical-align: middle; }
+.feeOneTime { color: var(--color-primary-dark); font-weight: 700; background: var(--color-sky, #eef7fb); }
+.feeTotal { font-weight: 800; color: var(--color-heading); }
+.feeNote { margin-top: 1rem; color: var(--color-text-answer); font-size: .95rem; }
