@@ -11,6 +11,9 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import argon2 from 'argon2';
 import { PrismaClient } from '@prisma/client';
+import { applyDatabasePassword } from './database-url.mjs';
+
+applyDatabasePassword();
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 
