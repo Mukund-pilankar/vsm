@@ -13,7 +13,8 @@ uploads/home/
 powershell.cmd
 
 # Production data copies (never commit) - see docs/vps-to-local-sync.md
-apps/web/public/documents/
+apps/web/public/documents/*
+!apps/web/public/documents/DocScanner-25-Aug-2026.pdf
 *.sql
 *.sql.gz
 !prisma/migrations/**/migration.sql
