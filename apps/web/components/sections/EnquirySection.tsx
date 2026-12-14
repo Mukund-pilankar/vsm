@@ -14,6 +14,12 @@ import { usePathname } from 'next/navigation';
 
 const RECRUITER_PATH = /^\/connect-with-us\/?$/;
 
+/** True when a CMS page path (with or without the site address or slashes) names the current page. */
+function samePath(path: string, current: string) {
+  const clean = (value: string) => value.trim().replace(/^https?:\/\/[^/]+/i, '').replace(/[?#].*$/, '').replace(/^\/+|\/+$/g, '').toLowerCase();
+  return clean(path) === clean(current);
+}
+
 /** tel: value for a phone label; 10-digit Indian numbers get +91. */
 function dial(phone: string) {
   const digits = phone.replace(/[^+\d]/g, '');
@@ -27,7 +33,8 @@ export function EnquirySection({ socials = [] }: { socials?: FooterSocialLink[] 
   const branchHours = branch?.hours.trim() ? branch.hours.trim() : '';
   const [content, setContent] = useState<HomeContent['enquiry']>(homeDefaults.enquiry);
   // For Recruiters page only: the "Kindly call, urgent" checkbox, with its text from the CMS.
-  const isRecruiterPage = RECRUITER_PATH.test(usePathname() ?? '');
+  const pathname = usePathname() ?? '';
+  const isRecruiterPage = RECRUITER_PATH.test(pathname);
   const [urgentLabel, setUrgentLabel] = useState('Kindly call, urgent');
   useEffect(() => {
     if (!isRecruiterPage) return;
@@ -71,6 +78,7 @@ export function EnquirySection({ socials = [] }: { socials?: FooterSocialLink[] 
 
   // Department contacts (For Recruiters, For Admissions, …) from the global Enquire Now settings.
   const departments = (content.departmentContacts ?? [])
+    .filter((item) => !item.pagePath?.trim() || samePath(item.pagePath, pathname))
     .map((item) => ({ label: item.label?.trim() ?? '', person: item.person?.trim() ?? '', phone: item.phone?.trim() ?? '', email: item.email?.trim() ?? '' }))
     .filter((item) => item.label && (item.person || item.phone || item.email));
 

@@ -279,7 +279,8 @@ export const homeDefaults = {
         "label": "For Recruiters",
         "person": "Mr. Daeevessh Jaisar (Head – Placement)",
         "phone": "88283 01174",
-        "email": "placement@vsmedu.in"
+        "email": "placement@vsmedu.in",
+        "pagePath": "/connect-with-us"
       }
     ]
   }

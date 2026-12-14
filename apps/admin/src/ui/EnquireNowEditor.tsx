@@ -7,7 +7,7 @@ type EnquiryContent = HomeContent['enquiry'];
 
 type PhoneItem = { label: string; href: string };
 type DepartmentContact = EnquiryContent['departmentContacts'][number];
-const blankDepartment: DepartmentContact = { label: '', person: '', phone: '', email: '' };
+const blankDepartment: DepartmentContact = { label: '', person: '', phone: '', email: '', pagePath: '' };
 
 export function EnquireNowEditor({ canEdit }: { canEdit: boolean }) {
   const [document, setDocument] = useState<{ content: EnquiryContent; updatedAt: string | null } | null>(null);
@@ -385,12 +385,16 @@ export function EnquireNowEditor({ canEdit }: { canEdit: boolean }) {
                             <span>Email Address</span>
                             <input className="cms-enquire-input" type="email" value={item.email ?? ''} disabled={readOnly} onChange={(e) => setDepartmentField(index, 'email', e.target.value)} placeholder="e.g. placement@vsmedu.in" />
                           </label>
+                          <label className="cms-enquire-department-wide">
+                            <span>Show Only On Page</span>
+                            <input className="cms-enquire-input" value={item.pagePath ?? ''} disabled={readOnly} onChange={(e) => setDepartmentField(index, 'pagePath', e.target.value)} placeholder="e.g. /connect-with-us — leave blank for every page" />
+                          </label>
                         </div>
                       </div>
                     ))}
                   </div>
                   <button type="button" className="cms-secondary cms-enquire-add" disabled={readOnly || (content.departmentContacts ?? []).length >= 12} onClick={addDepartment}>+ Add Contact</button>
-                  <p className="cms-enquire-hint">Shown after Contact in the Enquire Now card on every page, e.g. For Recruiters, For Admissions. Fill in any of person, phone or email; a contact with only a heading is hidden.</p>
+                  <p className="cms-enquire-hint">Shown after Contact in the Enquire Now card, e.g. For Recruiters, For Admissions. Set “Show Only On Page” to a page path such as /connect-with-us to show a contact on that page alone; leave it blank to show it on every page. Fill in any of person, phone or email; a contact with only a heading is hidden.</p>
                 </div>
               </div>
 
