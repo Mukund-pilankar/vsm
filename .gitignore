@@ -17,4 +17,5 @@ apps/web/public/documents/
 *.sql
 *.sql.gz
 !prisma/migrations/**/migration.sql
+!database/vsmedu-content.sql
 vsm-backup-*.zip
