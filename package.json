@@ -7,7 +7,7 @@
     "dev": "node scripts/dev.mjs",
     "build": "npm run build --workspace=@vsmedu/contracts && npm run build --workspace=@vsmedu/api && npm run build --workspace=@vsmedu/web && npm run build --workspace=@vsmedu/admin",
     "build:web": "npm run build --workspace=@vsmedu/contracts && npm run build --workspace=@vsmedu/web",
-    "build:api": "npm run build --workspace=@vsmedu/api",
+    "build:api": "npm run build --workspace=@vsmedu/api && node deploy/hostinger/db-bootstrap.mjs",
     "build:admin": "npm run build --workspace=@vsmedu/contracts && npm run build --workspace=@vsmedu/admin",
     "start:web": "node deploy/hostinger/web.cjs",
     "start:api": "node deploy/hostinger/api.mjs",
