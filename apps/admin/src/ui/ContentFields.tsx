@@ -90,7 +90,7 @@ const labels: Record<string, string> = {
   anchor: 'Section Anchor ID',
   facts: 'Programme Facts',
   brochureText: 'Brochure Button Text',
-  brochureHref: 'Brochure Button Link',
+  brochureHref: 'Brochure PDF',
   contactText: 'Contact Button Text',
   contactHref: 'Contact Button Link',
   paragraphs: 'Paragraphs',
@@ -1443,19 +1443,28 @@ export function Field({
           <span className="cms-report-upload-icon" aria-hidden="true">PDF</span>
           <div className="cms-report-upload-details">
             <strong>{isPdf ? decodeURIComponent(href.split('/').pop() || 'Brochure PDF') : 'No PDF uploaded'}</strong>
-            <small>{isPdf ? 'Opens in a new tab on the website.' : 'PDF file, up to 20 MB. Until one is uploaded the button uses the link below.'}</small>
-            <label className={`cms-report-upload-button${readOnly || uploading ? ' is-disabled' : ''}`}>
-              {uploading ? 'Uploading…' : isPdf ? 'Replace PDF' : 'Upload PDF'}
-              <input className="cms-visually-hidden" type="file" accept="application/pdf,.pdf" disabled={readOnly || uploading} onChange={(event) => { const file = event.target.files?.[0]; event.target.value = ''; void uploadPdf(file); }} />
-            </label>
+            <small>{isPdf ? 'Visitors can download it after submitting the Enquire Now form.' : 'PDF file, up to 20 MB, or link to a PDF below.'}</small>
+            <div className="cms-report-upload-actions">
+              <label className={`cms-report-upload-button${readOnly || uploading ? ' is-disabled' : ''}`}>
+                {uploading ? 'Uploading…' : isPdf ? 'Replace PDF' : 'Upload PDF'}
+                <input className="cms-visually-hidden" type="file" accept="application/pdf,.pdf" disabled={readOnly || uploading} onChange={(event) => { const file = event.target.files?.[0]; event.target.value = ''; void uploadPdf(file); }} />
+              </label>
+              {href.trim() && (
+                <button type="button" className="cms-report-upload-button cms-report-upload-delete" disabled={readOnly || uploading} onClick={() => {
+                  if (window.confirm('Remove this brochure? Save afterwards to publish the change.')) onChange('');
+                }}>
+                  Delete PDF
+                </button>
+              )}
+            </div>
           </div>
           {isPdf && <a className="cms-report-upload-view" href={viewHref} target="_blank" rel="noopener noreferrer">View PDF ↗</a>}
         </div>
         <div className="cms-brochure-link">
           <span>Or link to</span>
-          <input id={fieldId} placeholder="#enquire-now, /page-path or https://…" disabled={readOnly} value={href} onChange={(event) => onChange(event.target.value)} />
+          <input id={fieldId} placeholder="https://…/brochure.pdf" disabled={readOnly} value={href} onChange={(event) => onChange(event.target.value)} />
         </div>
-        {error ? <small role="alert" className="cms-error">{error}</small> : <small className="cms-report-upload-hint">Use #enquire-now to send visitors to the enquiry form. Save the page to publish changes.</small>}
+        {error ? <small role="alert" className="cms-error">{error}</small> : <small className="cms-report-upload-hint">The Download Brochure button takes visitors to the Enquire Now form; after they submit it, they get this PDF. Leave empty to use the brochure from Settings → Enquire Now. Save to publish changes.</small>}
       </div>
     );
   }

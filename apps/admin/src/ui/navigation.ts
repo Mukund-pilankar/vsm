@@ -186,8 +186,7 @@ export const adminMenu: AdminMenuGroup[] = [
             icon: 'pages',
             children: [
               { label: 'Page Banner', path: '/website/academics/faculty/hero', description: 'Banner slides for the Teaching Faculty page.' },
-              { label: 'Full-time Faculty CMS', path: '/website/academics/faculty', description: 'Text of the Full-time Faculty page (also used on the Teaching Faculty page).' },
-              { label: 'Visiting Faculty CMS', path: '/website/academics/faculty/visiting', description: 'Banner, sidebar, intro and closing text of the Visiting Faculty page.' },
+              { label: 'Teaching Faculty CMS', path: '/website/academics/faculty', description: 'All in-page sections of the Teaching Faculty page.' },
             ],
           },
           {
@@ -258,8 +257,7 @@ export const adminMenu: AdminMenuGroup[] = [
     ],
   },
   { id: 'masters', label: 'Slider Masters', icon: 'package', children: [
-    { label: 'Full-time Faculty', path: '/masters/faculty', description: 'Full-time faculty profiles: Full-time Faculty page and the faculty carousels.' },
-    { label: 'Visiting Faculty', path: '/masters/faculty/visiting', description: 'Visiting faculty profiles: Visiting Faculty page and the faculty carousels.' },
+    { label: 'Faculty Slider', path: '/masters/faculty', description: 'Faculty profiles.' },
     { label: 'Summer Internship', path: '/masters/internships' },
     { label: 'Student Testimonials', path: '/masters/testimonials' },
   ] },

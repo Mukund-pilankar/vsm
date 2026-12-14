@@ -12,11 +12,3 @@ export async function getFacultyContent(): Promise<{ sections: FacultyPageConten
     return { sections: facultyPageDefaults, masters: { hero: facultyMasterDefaults.hero, profiles: facultyMasterDefaults.profiles as { items: FacultyProfileItem[] } } };
   }
 }
-
-/** Carousel heading for the Visiting Faculty switch: the Visiting Faculty page intro (Visiting Faculty CMS). */
-export async function getVisitingFacultyHeading(): Promise<{ eyebrow: string; title: string; description: string }> {
-  const { sections } = await getFacultyContent();
-  const intro = { ...facultyPageDefaults.visitingIntro, ...sections.visitingIntro };
-  const plain = (value: string) => value.replace(/<[^>]*>/g, ' ').replace(/&nbsp;/gi, ' ').replace(/&amp;/gi, '&').replace(/\s+/g, ' ').trim();
-  return { eyebrow: plain(intro.eyebrow), title: plain(intro.title), description: plain(intro.description) };
-}

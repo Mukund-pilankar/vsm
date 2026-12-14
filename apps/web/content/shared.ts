@@ -20,8 +20,6 @@ export type FacultyMember = {
   image: ImageAsset;
   details: { label: string; value: string }[];
   profileHtml?: string;
-  /** Faculty page group; profiles without one are listed as Full-time. */
-  facultyType?: 'full-time' | 'visiting';
   company?: string;
   subject?: string;
 };

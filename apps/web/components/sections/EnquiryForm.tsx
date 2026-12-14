@@ -20,8 +20,8 @@ function validate(data: FormData, captcha: string): Errors {
   if (value('name').length < 2) errors.name = 'Enter your name.';
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value('email'))) errors.email = 'Enter a valid email address.';
   if (!/^\+?[\d\s-]{7,20}$/.test(value('phone'))) errors.phone = 'Enter a valid phone number.';
-  if (value('organization').length < 2) errors.organization = 'Enter your organization.';
-  if (value('designation').length < 2) errors.designation = 'Enter your designation.';
+  if (data.has('organization') && value('organization').length < 2) errors.organization = 'Enter your organization.';
+  if (data.has('designation') && value('designation').length < 2) errors.designation = 'Enter your designation.';
   if (value('message').length < 5) errors.message = 'Please add a short message.';
   if (!value('city')) errors.city = 'Select your city.';
   if (value('captcha') !== captcha) errors.captcha = 'The text does not match the image.';
@@ -29,10 +29,10 @@ function validate(data: FormData, captcha: string): Errors {
   return errors;
 }
 
-/** `urgentLabel` adds the "Kindly call, urgent" checkbox (For Recruiters page only). */
+/** `urgentLabel` adds the "Kindly call, urgent" checkbox; `recruiter` adds Organization and Designation (For Recruiters page only). */
 const DEFAULT_CONSENT = 'I agree to receive information regarding my submitted application by signing up with Valia School of Management via Email, SMS and WhatsApp.*';
 
-export function EnquiryForm({ urgentLabel, consentText }: { urgentLabel?: string; consentText?: string } = {}) {
+export function EnquiryForm({ urgentLabel, consentText, recruiter = false, onSubmitted }: { urgentLabel?: string; consentText?: string; recruiter?: boolean; onSubmitted?: () => void } = {}) {
   const formId = useId();
   const [status, setStatus] = useState<Status>({ type: 'idle' });
   const [errors, setErrors] = useState<Errors>({});
@@ -58,12 +58,11 @@ export function EnquiryForm({ urgentLabel, consentText }: { urgentLabel?: string
       name: String(data.get('name')).trim(),
       email: String(data.get('email')).trim(),
       phone: String(data.get('phone')).trim(),
-      organization: String(data.get('organization')).trim(),
-      designation: String(data.get('designation')).trim(),
+      ...(recruiter ? { organization: String(data.get('organization')).trim(), designation: String(data.get('designation')).trim() } : {}),
       message: String(data.get('message')).trim(),
       city: String(data.get('city')),
       consent: true,
-      source: 'recruitment-enquiry',
+      source: recruiter ? 'recruitment-enquiry' : 'website-enquire-now',
       ...(urgentLabel ? { urgentCall: data.get('urgentCall') === 'yes' } : {}),
     });
     if ('message' in result) {
@@ -72,6 +71,7 @@ export function EnquiryForm({ urgentLabel, consentText }: { urgentLabel?: string
       form.reset();
       refreshCaptcha();
       setStatus({ type: 'success' });
+      onSubmitted?.();
     }
   }
 
@@ -108,6 +108,7 @@ export function EnquiryForm({ urgentLabel, consentText }: { urgentLabel?: string
           <input {...field('email')} type="email" className={styles.input} placeholder="Email*" autoComplete="email" required />
           {error('email')}
         </div>
+        {recruiter && <>
         <div className={styles.field}>
           <label htmlFor={`${formId}-organization`} className="visually-hidden">Organization</label>
           <input {...field('organization')} className={styles.input} placeholder="Organization*" autoComplete="organization" required />
@@ -118,6 +119,7 @@ export function EnquiryForm({ urgentLabel, consentText }: { urgentLabel?: string
           <input {...field('designation')} className={styles.input} placeholder="Designation*" autoComplete="organization-title" required />
           {error('designation')}
         </div>
+        </>}
         <div className={styles.field}>
           <label htmlFor={`${formId}-city`} className="visually-hidden">City</label>
           <select {...field('city')} className={`${styles.input} ${styles.select}`} defaultValue="" required>
@@ -164,13 +166,14 @@ export function EnquiryForm({ urgentLabel, consentText }: { urgentLabel?: string
       {error('consent')}
 
       <Button type="submit" disabled={status.type === 'sending'} className={styles.submit}>
-        {status.type === 'sending' ? 'Sending…' : 'Contact Us'}
+        {status.type === 'sending' ? 'Sending…' : 'Submit'}
       </Button>
 
       <p className={styles.status} role="status" aria-live="polite">
-        {status.type === 'success' && 'Thank you! Our admissions team will contact you shortly.'}
+        {status.type === 'success' && `Thank you! Our admissions team will contact you shortly.${recruiter ? '' : ' You can now download the brochure using the Download Brochure button above.'}`}
         {status.type === 'error' && <span className={styles.statusError}>{status.message}</span>}
       </p>
+
     </form>
   );
 }

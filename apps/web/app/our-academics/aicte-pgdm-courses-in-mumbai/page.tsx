@@ -3,7 +3,6 @@ import { Button } from '@/components/ui/Button';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { AcademicClosingSections } from '@/components/sections/AcademicClosingSections';
 import { FacultySection } from '@/components/sections/FacultySection';
-import { getVisitingFacultyHeading } from '@/lib/faculty-content';
 import { IconList } from '@/components/sections/IconList';
 import { MediaCarousel } from '@/components/sections/MediaCarousel';
 import { PageHero } from '@/components/sections/PageHero';
@@ -48,7 +47,6 @@ export default async function AictePgdmPage() {
   }));
   const [visibility, common] = await Promise.all([getSliderVisibility('aicte'), getHomeContent()]);
   const selected = await getCommonSlides('aicte');
-  const visitingFacultyHeading = await getVisitingFacultyHeading();
   const customSections = (academics.templateSections?.sections ?? []).map((section, index) => ({ section, index })).sort((a, b) => a.section.displayOrder - b.section.displayOrder || a.index - b.index);
   const sectionsAt = (position: number) => customSections.filter(({ section }) => Math.max(1, Math.min(12, section.displayOrder || 1)) === position).map(({ section, index }) => (
     <section key={`custom-${index}`} id={templateSectionId(section)} className={`${layout.block} ${layout.customTemplateSection} ${section.sectionType === 'text' ? layout.customTextSection : ''}`}>
@@ -107,7 +105,7 @@ export default async function AictePgdmPage() {
           </div>
           {sectionsAt(7)}
           {(visibility.faculty || Boolean(selected?.faculty.length)) && <div className={`${layout.block} ${layout.bleed}`}>
-            <FacultySection id="faculties" variant="column" heading={academics.faculty} visitingHeading={visitingFacultyHeading} items={selected?.faculty ?? common.masters.faculty.items.filter(item => item.enabled)} />
+            <FacultySection id="faculties" variant="column" heading={academics.faculty} items={selected?.faculty ?? common.masters.faculty.items.filter(item => item.enabled)} />
           </div>}
           {sectionsAt(8)}
           <div className={layout.block}>

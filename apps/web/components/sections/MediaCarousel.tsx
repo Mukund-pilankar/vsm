@@ -193,7 +193,7 @@ export function MediaCarousel({
           ?? galleryAlbums.find((candidate) => gallerySlug(candidate.href) === galleryFallbackSlug)?.images
           ?? [];
         const popupTitle = ownImages?.length ? (activeItem?.title || activeItem?.caption || title) : (album?.title ?? title);
-        return images.length ? <ImageGalleryPopup images={images} title={popupTitle} initialIndex={0} onClose={() => setActiveImageIndex(null)} /> : null;
+        return images.length ? <ImageGalleryPopup images={images} title={popupTitle} initialIndex={ownImages?.length ? Math.min(Math.max(activeItem?.galleryIndex ?? 0, 0), ownImages.length - 1) : 0} onClose={() => setActiveImageIndex(null)} /> : null;
       })()}
     </section>
   );

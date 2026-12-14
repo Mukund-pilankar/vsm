@@ -58,11 +58,3 @@
 @media (max-width: 767px) {
   .section.firstSection { padding-top: calc(clamp(4.375rem, 5.208vw, 6.25rem) - 30px); }
 }
-
-
-/* Full-time and Visiting faculty groups */
-.facultyGroup { scroll-margin-top: 10rem; }
-.facultyGroup + .facultyGroup { margin-top: clamp(2.5rem, 4vw, 4rem); }
-.groupTitle { margin: 20px 0 0; color: var(--color-heading); font-family: var(--font-heading); font-size: var(--font-size-h3); font-weight: var(--font-weight-medium); line-height: var(--line-height-heading); }
-.groupTitle + .facultyGrid, .groupTitle + * { margin-top: 20px; }
-.emptyGroup { margin-top: 20px; color: var(--color-text-answer); }

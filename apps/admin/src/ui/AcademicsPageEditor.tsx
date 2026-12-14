@@ -5,7 +5,7 @@ import './home-editor.css';
 import { Field, blank, type Value } from './ContentFields';
 import { academicTemplateSection } from '@vsmedu/contracts/academics';
 import { FaqSectionEditor, type FaqContent } from './FaqSectionEditor';
-import { type AcademicsPageEditorConfig, aictePageConfig, aimaPageConfig, facultyPageConfig, visitingFacultyPageConfig } from './academicsPageConfigs';
+import { type AcademicsPageEditorConfig, aictePageConfig, aimaPageConfig, facultyPageConfig } from './academicsPageConfigs';
 import { actionAllowed, useRoleActions } from './roleActions';
 
 type Document = { content: Value; updatedAt: string | null };
@@ -264,18 +264,29 @@ export function AcademicsPageEditor({
                             <div className="cms-report-upload-details">
                               <strong>{typeof doc.content.pdfHref === 'string' && doc.content.pdfHref ? doc.content.pdfHref.split('/').pop() || 'Current PDF' : 'No PDF uploaded'}</strong>
                               <small>PDF file, up to 20 MB</small>
-                              <label className={`cms-report-upload-button${readOnly ? ' is-disabled' : ''}`}>
-                                {uploads > 0 ? 'Uploading…' : doc.content.pdfHref ? 'Replace PDF' : 'Upload PDF'}
-                                <input className="cms-visually-hidden" type="file" accept="application/pdf,.pdf" disabled={readOnly} onChange={event => {
-                                  const file = event.target.files?.[0];
-                                  event.target.value = '';
-                                  if (file) void uploadReport(file).then(src => change(key, { ...(doc.content as Record<string, Value>), pdfHref: src })).catch(cause => setError(cause instanceof Error ? cause.message : 'PDF upload failed'));
-                                }} />
-                              </label>
+                              <div className="cms-report-upload-actions">
+                                <label className={`cms-report-upload-button${readOnly ? ' is-disabled' : ''}`}>
+                                  {uploads > 0 ? 'Uploading…' : doc.content.pdfHref ? 'Replace PDF' : 'Upload PDF'}
+                                  <input className="cms-visually-hidden" type="file" accept="application/pdf,.pdf" disabled={readOnly} onChange={event => {
+                                    const file = event.target.files?.[0];
+                                    event.target.value = '';
+                                    if (file) void uploadReport(file).then(src => change(key, { ...(doc.content as Record<string, Value>), pdfHref: src })).catch(cause => setError(cause instanceof Error ? cause.message : 'PDF upload failed'));
+                                  }} />
+                                </label>
+                                {typeof doc.content.pdfHref === 'string' && doc.content.pdfHref && (
+                                  <button type="button" className="cms-report-upload-button cms-report-upload-delete" disabled={readOnly || uploads > 0} onClick={() => {
+                                    if (window.confirm('Remove the Mandatory Disclosure PDF? After you save the page, the menu item opens the AICTE PGDM page instead.')) {
+                                      change(key, { ...(doc.content as Record<string, Value>), pdfHref: '' });
+                                    }
+                                  }}>
+                                    Delete PDF
+                                  </button>
+                                )}
+                              </div>
                             </div>
                             {typeof doc.content.pdfHref === 'string' && doc.content.pdfHref && <a className="cms-report-upload-view" href={doc.content.pdfHref.startsWith('/') ? `${WEB_BASE}${doc.content.pdfHref}` : doc.content.pdfHref} target="_blank" rel="noopener noreferrer">View PDF ↗</a>}
                           </div>
-                          <small className="cms-report-upload-hint">Save the page after uploading to publish the PDF.</small>
+                          <small className="cms-report-upload-hint">Save the page after uploading or deleting to publish the change.</small>
                         </div>
                       </fieldset>
                     ) : config.apiList === '/admin/about/eoa-report' && key === 'report' && doc.content && typeof doc.content === 'object' && !Array.isArray(doc.content) ? (
@@ -424,8 +435,4 @@ export function AimaPgdmPageEditor({ canEdit }: { canEdit: boolean }) {
 /** Teaching Faculty — Page Sections */
 export function FacultyPageEditor({ canEdit }: { canEdit: boolean }) {
   return <AcademicsPageEditor canEdit={canEdit} config={facultyPageConfig} />;
-}
-
-export function VisitingFacultyPageEditor({ canEdit }: { canEdit: boolean }) {
-  return <AcademicsPageEditor canEdit={canEdit} config={visitingFacultyPageConfig} />;
 }

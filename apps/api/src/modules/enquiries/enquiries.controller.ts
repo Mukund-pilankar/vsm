@@ -48,12 +48,17 @@ export const generalEnquirySchema = z.object({
   name: z.string().trim().min(1, 'Name is required').max(160),
   email: z.string().trim().email('Valid email is required').max(254),
   phone: z.string().trim().min(7, 'Phone number is required').max(32),
-  organization: z.string().trim().min(2, 'Organization is required').max(180),
-  designation: z.string().trim().min(2, 'Designation is required').max(160),
+  // Asked only on the For Recruiters form (source "recruitment-enquiry"), where they are required.
+  organization: z.string().trim().max(180).optional(),
+  designation: z.string().trim().max(160).optional(),
   city: z.string().trim().max(120).optional(),
   message: z.string().trim().min(5, 'Message is required').max(4000),
   source: z.string().trim().max(120).optional(),
   urgentCall: z.boolean().optional(),
+}).superRefine((value, ctx) => {
+  if (value.source !== 'recruitment-enquiry') return;
+  if ((value.organization ?? '').length < 2) ctx.addIssue({ code: 'custom', path: ['organization'], message: 'Organization is required' });
+  if ((value.designation ?? '').length < 2) ctx.addIssue({ code: 'custom', path: ['designation'], message: 'Designation is required' });
 });
 
 const careerSchema = z.object({

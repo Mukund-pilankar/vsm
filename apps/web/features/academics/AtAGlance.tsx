@@ -6,6 +6,7 @@ import { MailIcon } from '@/components/ui/MailIcon';
 import { atAGlance } from '@/content/academics';
 import { APPLY_PATH, ENQUIRY_ANCHOR } from '@/content/site';
 import styles from './AtAGlance.module.css';
+import { BrochureButton } from './BrochureButton';
 
 type AtAGlanceProps = {
   title?: string;
@@ -28,9 +29,9 @@ export function AtAGlance({ title = 'At a Glance', facts = atAGlance, applyText 
   // A button shows whenever its text is filled in; an empty link uses the default destination.
   const showBrochure = filled(brochureText);
   const showContact = filled(contactText);
-  const brochureLink = filled(brochureHref) ? brochureHref.trim() : ENQUIRY_ANCHOR;
-  // An uploaded or linked PDF opens in a new tab; page links and #enquire-now stay in this tab.
-  const brochureIsFile = /\.pdf($|[?#])/i.test(brochureLink) || brochureLink.startsWith('/cms-media/');
+  // The page's own brochure (uploaded PDF or link); empty means the common brochure from Settings → Enquire Now.
+  // It downloads only after the Enquire Now form has been submitted (see BrochureButton).
+  const brochureFile = filled(brochureHref) && !brochureHref.trim().startsWith('#') ? brochureHref.trim() : '';
   const contactLink = filled(contactHref) ? contactHref.trim() : '/contact-us/';
   if (!filled(title) && !shownFacts.length && !showApply && !(showActions && (showBrochure || showContact))) return null;
   return (
@@ -61,10 +62,10 @@ export function AtAGlance({ title = 'At a Glance', facts = atAGlance, applyText 
         <ul className={styles.actions} role="list">
           {showBrochure && (
             <li>
-              <a href={brochureLink} className={`${styles.action} ${styles.brochure}`} {...(brochureIsFile ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+              <BrochureButton pageBrochure={brochureFile} className={`${styles.action} ${styles.brochure}`}>
                 {brochureText}
                 <Icon src={icons.download} />
-              </a>
+              </BrochureButton>
             </li>
           )}
           {showContact && (

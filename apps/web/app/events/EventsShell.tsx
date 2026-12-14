@@ -14,11 +14,11 @@ export const eventPages = [
   { label: 'Achievements', href: '/events/achievements/' },
   { label: 'Speaker Bytes', href: '/videos-of-speakers/' },
   { label: '1st Year Student Bytes', href: '/events/student-bytes/' },
-  { label: 'VSM Warriors', href: '/events/vsm-warriors/' },
+  { label: 'VSM Corporate Warriors', href: '/events/vsm-warriors/' },
 ];
 
 /** Pages added after the link lists already saved in the CMS: added to a saved list that lacks them. */
-const NEWER_PAGES = ['1st Year Student Bytes', 'VSM Warriors'];
+const NEWER_PAGES = ['1st Year Student Bytes', 'VSM Corporate Warriors'];
 
 const sameHref = (a: string, b: string) => a.replace(/\/$/, '') === b.replace(/\/$/, '');
 
@@ -47,7 +47,7 @@ export function EventsShell({ title, active, children, cms }: { title: string; a
       <Button href="mailto:admissions@vsmedu.in">Enquire now</Button>
     </>} breadcrumb={[{ label: 'Home', href: '/' }, { label: 'Events', href: '/events/' }, ...(title === 'Events' ? [] : [{ label: title }])]} />
     <nav className={styles.nav} aria-label="Event pages"><ul role="list" className={`container ${styles.navList}`}>
-      {pages.filter((page) => !(page.label === 'Events' && ['Photo Gallery', 'Achievements', 'Guest Speakers', 'Speaker Bytes', '1st Year Student Bytes', 'VSM Warriors'].includes(active))).map((page) => <li key={page.href}><Link href={page.href} aria-current={active === page.label ? 'page' : undefined}>{page.label}</Link></li>)}
+      {pages.filter((page) => !(page.label === 'Events' && ['Photo Gallery', 'Achievements', 'Guest Speakers', 'Speaker Bytes', '1st Year Student Bytes', 'VSM Corporate Warriors'].includes(active))).map((page) => <li key={page.href}><Link href={page.href} aria-current={active === page.label ? 'page' : undefined}>{page.label}</Link></li>)}
     </ul></nav>
     <main id="main" className={styles.main}>{children}</main>
   </>;

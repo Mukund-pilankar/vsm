@@ -15,6 +15,82 @@
   padding-inline: calc(var(--page-gutter) * 124.5 / 120);
 }
 
+/* "Download Brochure": disabled until the form below is submitted, then downloads the brochure. */
+.brochureButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: var(--space-3);
+  padding: 0.6rem 1.25rem;
+  border: 1.5px solid var(--color-primary);
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: var(--font-size-lead);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.2;
+  letter-spacing: var(--letter-spacing-eyebrow);
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.brochureButton:not(.brochureLocked):hover {
+  border-color: #272e6d;
+  background: #272e6d;
+}
+
+.brochureButton:focus-visible {
+  outline: 2px solid #272e6d;
+  outline-offset: 3px;
+}
+
+/* Locked until the form below is submitted: greyed out, with a note on hover/focus */
+.brochureLocked {
+  position: relative;
+  border-color: #c7ccd6;
+  background: #e8ebf0;
+  color: #8a93a3;
+  cursor: not-allowed;
+}
+
+.brochureLocked img {
+  opacity: 0.45;
+}
+
+.brochureLocked::after {
+  content: attr(data-note);
+  position: absolute;
+  bottom: calc(100% + 0.5rem);
+  left: 0;
+  z-index: 5;
+  width: max-content;
+  max-width: min(18rem, 80vw);
+  padding: 0.55rem 0.8rem;
+  border-radius: 6px;
+  background: #272e6d;
+  color: #fff;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: normal;
+  line-height: 1.4;
+  text-align: left;
+  text-transform: none;
+  white-space: normal;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+.brochureLocked:hover::after,
+.brochureLocked:focus-visible::after {
+  opacity: 1;
+  visibility: visible;
+}
+
 /* 50px below the title's baseline; its 0.25em descent is already inside the line box */
 .form {
   margin-top: calc(clamp(1.5rem, 2.604vw, 3.125rem) - var(--font-size-h1) * 0.25);

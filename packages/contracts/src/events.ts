@@ -21,7 +21,7 @@ const allPageLinks = [
   { label: 'Achievements', href: '/events/achievements/' },
   { label: 'Speaker Bytes', href: '/videos-of-speakers/' },
   { label: '1st Year Student Bytes', href: '/events/student-bytes/' },
-  { label: 'VSM Warriors', href: '/events/vsm-warriors/' },
+  { label: 'VSM Corporate Warriors', href: '/events/vsm-warriors/' },
 ];
 
 const pageNav = (withoutEvents = false) => ({
@@ -163,9 +163,9 @@ export const eventsPages = {
   },
   'vsm-warriors': {
     path: '/events/vsm-warriors/',
-    navTitle: 'VSM Warriors',
+    navTitle: 'VSM Corporate Warriors',
     sections: {
-      hero: breadcrumb('VSM Warriors'),
+      hero: breadcrumb('VSM Corporate Warriors'),
       'page-nav': pageNav(),
       intro: {
         eyebrow: 'Valia School of Management',
@@ -214,31 +214,42 @@ export const eventsPages = {
         eyebrow: 'Champions',
         title: 'Winners – Team Nexus',
         description: '<p>The first-ever champions of VSM Corporate Warriors.</p>',
+        students: [
+          { name: 'Karan Laxminarayan Pandey' },
+          { name: 'Dhruv Chandrakant Vaydande' },
+          { name: 'Moh Faiz Shaikh' },
+          { name: 'Grishma Milind Kubal' },
+          { name: 'Mathan Mohan Mahleskar' },
+          { name: 'Divya Vijay Patel' },
+          { name: 'Diksha Shankar Paste' },
+          { name: 'Arya Vijay Mohod' },
+          { name: 'Pramod Suresh Jogdande' },
+          { name: 'Pratirath Balu Dangle' },
+          { name: 'Reeshva Jaldeep Patel' },
+          { name: 'Prathamesh Hirachand Suryavanshi' },
+          { name: 'Urvisha Vishnu Gole' },
+        ],
+      },
+      photos: {
+        title: 'Moments from the Championship',
       },
     },
     masters: {
       hero: { items: [bannerSlide('VSM Corporate Warriors')] },
-      // Winner cards (photo, name, team). Placeholder photo until the students' photos are uploaded in the admin.
-      photos: {
+      // Event photos for the carousel below the winners, shown in random order. Placeholder photos until the real ones are uploaded.
+      moments: {
         items: [
-          { name: 'Karan Laxminarayan Pandey', team: 'Winners – NEXUS', src: '/images/faculty-placeholder.webp', alt: 'Karan Laxminarayan Pandey', width: 406, height: 413, enabled: true },
-          { name: 'Dhruv Chandrakant Vaydande', team: 'Winners – NEXUS', src: '/images/faculty-placeholder.webp', alt: 'Dhruv Chandrakant Vaydande', width: 406, height: 413, enabled: true },
-          { name: 'Moh Faiz Shaikh', team: 'Winners – NEXUS', src: '/images/faculty-placeholder.webp', alt: 'Moh Faiz Shaikh', width: 406, height: 413, enabled: true },
-          { name: 'Grishma Milind Kubal', team: 'Winners – NEXUS', src: '/images/faculty-placeholder.webp', alt: 'Grishma Milind Kubal', width: 406, height: 413, enabled: true },
-          { name: 'Mathan Mohan Mahleskar', team: 'Winners – NEXUS', src: '/images/faculty-placeholder.webp', alt: 'Mathan Mohan Mahleskar', width: 406, height: 413, enabled: true },
-          { name: 'Divya Vijay Patel', team: 'Winners – NEXUS', src: '/images/faculty-placeholder.webp', alt: 'Divya Vijay Patel', width: 406, height: 413, enabled: true },
-          { name: 'Diksha Shankar Paste', team: 'Winners – NEXUS', src: '/images/faculty-placeholder.webp', alt: 'Diksha Shankar Paste', width: 406, height: 413, enabled: true },
-          { name: 'Arya Vijay Mohod', team: 'Winners – NEXUS', src: '/images/faculty-placeholder.webp', alt: 'Arya Vijay Mohod', width: 406, height: 413, enabled: true },
-          { name: 'Pramod Suresh Jogdande', team: 'Winners – NEXUS', src: '/images/faculty-placeholder.webp', alt: 'Pramod Suresh Jogdande', width: 406, height: 413, enabled: true },
-          { name: 'Pratirath Balu Dangle', team: 'Winners – NEXUS', src: '/images/faculty-placeholder.webp', alt: 'Pratirath Balu Dangle', width: 406, height: 413, enabled: true },
-          { name: 'Reeshva Jaldeep Patel', team: 'Winners – NEXUS', src: '/images/faculty-placeholder.webp', alt: 'Reeshva Jaldeep Patel', width: 406, height: 413, enabled: true },
-          { name: 'Prathamesh Hirachand Suryavanshi', team: 'Winners – NEXUS', src: '/images/faculty-placeholder.webp', alt: 'Prathamesh Hirachand Suryavanshi', width: 406, height: 413, enabled: true },
-          { name: 'Urvisha Vishnu Gole', team: 'Winners – NEXUS', src: '/images/faculty-placeholder.webp', alt: 'Urvisha Vishnu Gole', width: 406, height: 413, enabled: true },
-        ] as (EventsPhotoItem & { name: string; team: string })[],
+          { src: '/images/figma/event-inauguration.webp', alt: 'VSM Corporate Warriors event photo', width: 768, height: 432, enabled: true },
+          { src: '/images/figma/event-outbound.webp', alt: 'VSM Corporate Warriors event photo', width: 768, height: 432, enabled: true },
+          { src: '/images/figma/event-silvassa.webp', alt: 'VSM Corporate Warriors event photo', width: 768, height: 432, enabled: true },
+          { src: '/images/figma/life-vsm.webp', alt: 'VSM Corporate Warriors event photo', width: 768, height: 432, enabled: true },
+          { src: '/images/figma/hero-1.webp', alt: 'VSM Corporate Warriors event photo', width: 1918, height: 820, enabled: true },
+          { src: '/images/figma/hero-2.webp', alt: 'VSM Corporate Warriors event photo', width: 1918, height: 820, enabled: true },
+        ] as EventsPhotoItem[],
       },
     },
-    masterLabels: { hero: 'Page Banner', photos: 'Winners Cards' },
-    masterSections: { photos: 'winners' },
+    masterLabels: { hero: 'Page Banner', moments: 'Event Photos (carousel)' },
+    masterSections: { moments: 'photos' },
     labels: {
       hero: HERO_LABEL,
       'page-nav': NAV_LABEL,
@@ -247,7 +258,8 @@ export const eventsPages = {
       about: 'Introduction',
       teams: 'Teams',
       objectives: 'Objectives',
-      winners: 'Winners Heading',
+      winners: 'Winners',
+      photos: 'Event Photos Heading',
     },
     subtitles: {
       hero: HERO_SUBTITLE_TEXT,
@@ -257,7 +269,8 @@ export const eventsPages = {
       about: 'Section heading and the introduction text.',
       teams: 'The competing teams. Tick “Winner” on the winning team to highlight it.',
       objectives: 'Heading and the list of objectives.',
-      winners: 'Heading and short line above the winner cards. Each card (student photo, name and team) is managed in Winners Cards.',
+      winners: 'Heading, short line and the list of winning students (names only, shown in two columns).',
+      photos: 'Heading above the photo carousel shown after the winners. The photos are managed in Event Photos (carousel) and appear in random order.',
     },
   },
   'list-of-speakers': {

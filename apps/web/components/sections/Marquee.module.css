@@ -7,7 +7,7 @@
 .track {
   display: flex;
   width: max-content;
-  animation: scroll 40s linear infinite;
+  animation: scroll var(--marquee-duration, 40s) linear infinite;
 }
 
 .marquee:hover .track {
@@ -18,7 +18,7 @@
   display: flex;
   align-items: center;
   margin: 0;
-  padding-inline: clamp(1rem, 7.760417vw, 9.3125rem) clamp(1rem, 7.708333vw, 9.25rem);
+  padding: 0;
   list-style: none;
   min-height: calc(clamp(2.5rem, 5.208333vw, 6.25rem) + 0.390625vw);
   color: var(--color-text-muted);
@@ -35,11 +35,12 @@
   align-items: center;
 }
 
-.row li + li {
+/* Every item starts with a dot, so the spacing is the same inside a row and where two rows meet. */
+.row li {
   padding-left: clamp(0.75rem, 2.34375vw, 2.8125rem);
 }
 
-.row li + li::before {
+.row li::before {
   content: '';
   flex: 0 0 clamp(0.25rem, 0.520833vw, 0.625rem);
   width: clamp(0.25rem, 0.520833vw, 0.625rem);
@@ -77,11 +78,5 @@
 @media (prefers-reduced-motion: reduce) {
   .track {
     animation: none;
-  }
-}
-
-@media (max-width: 767px) {
-  .row {
-    padding-inline: var(--page-gutter);
   }
 }

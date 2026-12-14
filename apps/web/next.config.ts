@@ -26,6 +26,10 @@ const config: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   transpilePackages: ['@vsmedu/contracts'],
+  async redirects() {
+    // The Full-time / Visiting faculty pages were merged back into /faculty/.
+    return ['full-time-faculty', 'visiting-faculty'].map((slug) => ({ source: `/faculty/${slug}`, destination: '/faculty/', permanent: true }));
+  },
   async rewrites() {
     return [
       { source: '/api/v1/public/:path*', destination: `${apiBase}/api/v1/public/:path*` },

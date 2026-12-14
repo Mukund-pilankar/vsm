@@ -172,4 +172,8 @@
 .cms-report-upload-button:hover,.cms-report-upload-view:hover{background:#f3f7fc}
 .cms-report-upload-button:focus-within{outline:2px solid #7b9bca;outline-offset:2px}
 .cms-report-upload-button.is-disabled{opacity:.6;cursor:not-allowed}
+.cms-report-upload-actions{display:flex;flex-wrap:wrap;gap:8px}
+.cms-report-upload-delete{border-color:#f3c4c0;color:#b42318}
+.cms-report-upload-delete:hover{background:#fef3f2}
+.cms-report-upload-delete:disabled{opacity:.6;cursor:not-allowed}
 @media(max-width:600px){.cms-report-upload-card{flex-wrap:wrap}.cms-report-upload-view{margin-left:76px}}

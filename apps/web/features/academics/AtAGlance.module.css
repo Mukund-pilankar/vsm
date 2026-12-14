@@ -93,6 +93,40 @@
   color: var(--color-primary-dark);
 }
 
+/* Brochure locked until the enquiry form is submitted: hover/focus note */
+.locked {
+  position: relative;
+}
+
+.locked::after {
+  content: attr(data-note);
+  position: absolute;
+  bottom: calc(100% + 0.5rem);
+  left: var(--edge, var(--page-gutter));
+  z-index: 5;
+  width: max-content;
+  max-width: min(18rem, 80vw);
+  padding: 0.55rem 0.8rem;
+  border-radius: 6px;
+  background: #272e6d;
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: normal;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+.locked:hover::after,
+.locked:focus-visible::after {
+  opacity: 1;
+  visibility: visible;
+}
+
 .mail {
   --mail-size: 1.03em;
   margin-left: 0.2em;

@@ -20,7 +20,7 @@ import { homeMasterDefaults } from '@vsmedu/contracts/home';
 import { academicsMasterDefaults, type AcademicsMasterKey } from '@vsmedu/contracts/academics';
 import { aimaMasterDefaults, type AimaMasterKey } from '@vsmedu/contracts/academics-aima';
 import { academicsSpecialisationIndex } from '@vsmedu/contracts/academics-specialisations';
-import { AictePgdmPageEditor, AimaPgdmPageEditor, FacultyPageEditor, VisitingFacultyPageEditor } from './AcademicsPageEditor';
+import { AictePgdmPageEditor, AimaPgdmPageEditor, FacultyPageEditor } from './AcademicsPageEditor';
 import { facultyMasterDefaults, type FacultyMasterKey } from '@vsmedu/contracts/academics-faculty';
 import { SpecialisationPageEditor } from './SpecialisationPageEditor';
 import { SpecialisationsHubPage } from './SpecialisationsHubPage';
@@ -119,7 +119,6 @@ export function App() {
             });
           })}
           <Route path="/masters/events/*" element={<Navigate to="/website/home-sections#section-events" replace />} />
-          {['/masters/faculty/visiting', '/masters/faculty/visiting/new', '/masters/faculty/visiting/:slidePos/edit'].map(path => <Route key={path} path={path} element={<HomeEditor master="faculty" canEdit={canEdit} />} />)}
           {(Object.keys(homeMasterDefaults).filter((key) => key !== 'life' && key !== 'events') as (keyof typeof homeMasterDefaults)[]).flatMap((key) => {
             const k = key;
             const el = <HomeEditor master={k} canEdit={canEdit} />;
@@ -149,7 +148,6 @@ export function App() {
             ];
           })}
           <Route path={FACULTY_CMS_PATH} element={<FacultyPageEditor canEdit={canEdit} />} />
-          <Route path={`${FACULTY_CMS_PATH}/visiting`} element={<VisitingFacultyPageEditor canEdit={canEdit} />} />
           {(Object.keys(facultyMasterDefaults) as FacultyMasterKey[]).flatMap((key) => {
             const el = <SliderMaster key={`faculty-${key}`} master={key} scope="faculty" canEdit={canEdit} />;
             return [

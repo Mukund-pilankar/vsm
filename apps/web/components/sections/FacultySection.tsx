@@ -14,8 +14,6 @@ import { imageAlt } from '@/lib/alt';
 type FacultySectionProps = {
   items?: FacultyMember[];
   heading?: HomeHeading;
-  /** Heading shown while the switch is on Visiting Faculty (Visiting Faculty CMS intro). */
-  visitingHeading?: HomeHeading;
   id?: string;
   /** `page` = dark Home section with intro; `column` = light Academics variant. */
   variant?: 'page' | 'column';
@@ -116,21 +114,8 @@ function FacultyIntroduction({ id, isPage, popup = false, heading }: { id: strin
   );
 }
 
-type FacultyCategory = 'full-time' | 'visiting';
-const CATEGORY_LABELS: Record<FacultyCategory, string> = { 'full-time': 'Full-time Faculty', visiting: 'Visiting Faculty' };
-
-export function FacultySection({ id = 'faculties', variant = 'page', items = faculty, heading: fullTimeHeading, visitingHeading }: FacultySectionProps) {
+export function FacultySection({ id = 'faculties', variant = 'page', items = faculty, heading }: FacultySectionProps) {
   const [selected, setSelected] = useState<FacultyMember | null>(null);
-  const groups: Record<FacultyCategory, FacultyMember[]> = {
-    'full-time': items.filter((member) => member.facultyType !== 'visiting'),
-    visiting: items.filter((member) => member.facultyType === 'visiting'),
-  };
-  // Every faculty carousel (Home, AICTE, AIMA, specialisations) offers both categories.
-  const showSwitch = items.length > 0;
-  const [category, setCategory] = useState<FacultyCategory>(groups['full-time'].length || !groups.visiting.length ? 'full-time' : 'visiting');
-  const shown = showSwitch ? groups[category] : items;
-  // The heading text follows the selected category.
-  const heading = category === 'visiting' && visitingHeading ? visitingHeading : fullTimeHeading;
   const returnFocusRef = useRef<HTMLButtonElement>(null);
   const closeProfile = useCallback(() => {
     setSelected(null);
@@ -138,7 +123,7 @@ export function FacultySection({ id = 'faculties', variant = 'page', items = fac
   const isPage = variant === 'page';
   const headingId = `${id}-title`;
 
-  const slides = shown.map((member) => (
+  const slides = items.map((member) => (
     <button key={member.name} type="button" className={styles.card} onClick={(event) => {
       returnFocusRef.current = event.currentTarget;
       setSelected(member);
@@ -160,24 +145,14 @@ export function FacultySection({ id = 'faculties', variant = 'page', items = fac
   return (
     <section id={id} className={styles[variant]} aria-labelledby={headingId}>
       <div className={isPage ? 'container' : undefined}>
-        {!selected && <div className={styles.headingRow}>
-          <FacultyIntroduction id={headingId} isPage={isPage} heading={heading} />
-          {showSwitch && <div className={styles.switch} role="group" aria-label="Faculty category">
-            {(Object.keys(CATEGORY_LABELS) as FacultyCategory[]).map((key) => (
-              <button key={key} type="button" aria-pressed={category === key} onClick={() => setCategory(key)}>
-                {CATEGORY_LABELS[key]}
-              </button>
-            ))}
-          </div>}
-        </div>}
-        {showSwitch && shown.length === 0 ? <p className={styles.emptyCategory}>{CATEGORY_LABELS[category]} profiles will be added soon.</p> : <Carousel
-          key={category}
-          label={showSwitch ? CATEGORY_LABELS[category] : 'Faculty'}
+        {!selected && <FacultyIntroduction id={headingId} isPage={isPage} heading={heading} />}
+        <Carousel
+          label="Faculty"
           slides={slides}
           className={styles.carousel}
           dotsTone={isPage ? 'light' : 'dark'}
           dotsAlign={isPage ? 'center' : 'start'}
-        />}
+        />
       </div>
       <FacultyProfilePopup member={selected} onClose={closeProfile} returnFocusRef={returnFocusRef} headingId={headingId} heading={heading} />
     </section>

@@ -54,36 +54,6 @@ export const facultyPageDefaults = {
     body:
       '<p>Our faculty brings perspectives from business, finance, marketing, human resources, operations, law, and higher education. This mix supports case-based teaching and helps students understand how management decisions work in practice.</p>',
   },
-  /** Full-time Faculty page (/faculty/full-time-faculty/) banner text; its other text uses glance / intro / experience. */
-  fullTimeBanner: {
-    title: 'Full-time Faculty',
-    subtitle: 'Mentors Crafting Tomorrow’s Leaders',
-  },
-  /** Visiting Faculty page (/faculty/visiting-faculty/): its own banner, sidebar, intro and closing text. */
-  visitingBanner: {
-    title: 'Visiting Faculty',
-    subtitle: 'Industry Experts in the Classroom',
-  },
-  visitingGlance: {
-    eyebrow: 'Industry Expertise',
-    title: 'Visiting Faculty at a Glance',
-    description:
-      'Learn from senior professionals and industry leaders who bring current business practice into the classroom.',
-    profilesLabel: 'Profiles',
-    experienceLabel: 'Experience',
-    experienceValue: 'Industry Leadership',
-  },
-  visitingIntro: {
-    eyebrow: 'Practitioners Who Teach',
-    title: 'Meet Our Visiting Faculty',
-    description:
-      'Our visiting faculty are experienced professionals from leading organisations. They share real-world insight, case examples and industry perspective that complement our full-time faculty.',
-  },
-  visitingExperience: {
-    title: 'Industry Experience in Every Session',
-    body:
-      '<p>Visiting faculty bring first-hand experience from business, finance, marketing, technology and operations, helping students see how management concepts are applied in organisations today.</p>',
-  },
 };
 
 const profile = (
@@ -217,11 +187,6 @@ export const facultyPageLabels: Record<keyof typeof facultyPageDefaults, string>
   glance: 'Faculty at a Glance (sidebar)',
   intro: 'Meet Our Faculty (intro)',
   experience: 'Teaching Meets Industry Experience',
-  fullTimeBanner: 'Full-time Faculty – Banner Text',
-  visitingBanner: 'Visiting Faculty – Banner Text',
-  visitingGlance: 'Visiting Faculty – At a Glance (sidebar)',
-  visitingIntro: 'Visiting Faculty – Intro',
-  visitingExperience: 'Visiting Faculty – Closing Section',
 };
 
 export const facultyMasterLabels: Record<keyof typeof facultyMasterDefaults, string> = {

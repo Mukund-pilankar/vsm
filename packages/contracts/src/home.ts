@@ -252,7 +252,7 @@ export const homeDefaults = {
   },
   "enquiry": {
     "title": "Enquire Now",
-    "eyebrow": "Download Now",
+    "eyebrow": "Download Brochure",
     "addressLabel": "Address",
     "contactLabel": "Contact",
     "openTimeLabel": "Open Time",
@@ -274,6 +274,7 @@ export const homeDefaults = {
         "href": "tel:+917304343460"
       }
     ],
+    "brochureHref": "https://vsmedu.com/wp-content/uploads/2024/09/VSM-AICTE-PGDM-Brochure.pdf",
     "departmentContacts": [
       {
         "label": "For Recruiters",

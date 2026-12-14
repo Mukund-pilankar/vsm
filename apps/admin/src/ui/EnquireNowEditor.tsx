@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { api } from '../lib/api';
+import { Field } from './ContentFields';
 import type { HomeContent } from '@vsmedu/contracts/home';
 import './home-editor.css';
 
@@ -351,6 +352,19 @@ export function EnquireNowEditor({ canEdit }: { canEdit: boolean }) {
                   </div>
                   <p className="cms-enquire-hint">Edit existing phone numbers only. Add/remove is not available here.</p>
                 </div>
+              </div>
+
+              {/* Site-wide brochure */}
+              <div className="cms-enquire-field-row">
+                <Field
+                  name="brochureHref"
+                  caption="Brochure PDF (all pages)"
+                  value={content.brochureHref ?? ''}
+                  template=""
+                  readOnly={readOnly}
+                  onUpload={() => Promise.reject(new Error('Upload a PDF here.'))}
+                  onChange={(next) => setField('brochureHref', String(next ?? ''))}
+                />
               </div>
 
               {/* Department contacts */}

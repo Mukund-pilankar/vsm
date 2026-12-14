@@ -71,14 +71,7 @@ export const mainNav: NavItem[] = [
         href: specialisationLinks[0]!.href,
         children: specialisationLinks.map((link) => ({ label: link.label, href: link.href })),
       },
-      {
-        label: 'Faculty',
-        href: '/faculty/',
-        children: [
-          { label: 'Full-time Faculty', href: '/faculty/full-time-faculty/' },
-          { label: 'Visiting Faculty', href: '/faculty/visiting-faculty/' },
-        ],
-      },
+      { label: 'Faculty', href: '/faculty/' },
       {
         label: 'Committee & Awareness',
         href: '/eoa-report/',
@@ -118,7 +111,7 @@ export const mainNav: NavItem[] = [
       { label: 'Achievements', href: '/events/achievements/' },
       { label: 'Speaker Bytes', href: '/videos-of-speakers/' },
       { label: '1st Year Student Bytes', href: '/events/student-bytes/' },
-      { label: 'VSM Warriors', href: '/events/vsm-warriors/' },
+      { label: 'VSM Corporate Warriors', href: '/events/vsm-warriors/' },
     ],
   },
   { label: 'Contact', href: '/contact-us/' },

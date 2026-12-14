@@ -89,8 +89,8 @@ export const enquiriesService = {
     name: string;
     email?: string | null;
     phone: string;
-    organization: string;
-    designation: string;
+    organization?: string | null;
+    designation?: string | null;
     city?: string | null;
     message?: string | null;
     source?: string | null;
@@ -101,8 +101,8 @@ export const enquiriesService = {
         name: input.name.trim(),
         email: input.email ? input.email.trim() : null,
         phone: input.phone.trim(),
-        organization: input.organization.trim(),
-        designation: input.designation.trim(),
+        organization: input.organization?.trim() || null,
+        designation: input.designation?.trim() || null,
         city: input.city ? input.city.trim() : null,
         message: input.message ? input.message.trim() : null,
         source: input.source ?? 'website-enquire-now',

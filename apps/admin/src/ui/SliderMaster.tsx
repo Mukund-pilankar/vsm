@@ -40,7 +40,7 @@ const ALBUM_PAGE_OPTIONS = [
 ];
 
 type PlacementsMasterKey = 'hero' | 'recruiters' | 'records' | 'placements' | 'internships';
-type EventsMasterKey = 'hero' | 'albums' | 'photos' | 'speakers' | 'videos';
+type EventsMasterKey = 'hero' | 'albums' | 'photos' | 'speakers' | 'videos' | 'moments';
 export type SupportedMasterKey = HomeMasterKey | AcademicsMasterKey | FacultyMasterKey | PlacementsMasterKey | EventsMasterKey | 'gallery-items' | 'gallery-albums' | 'video-testimonials' | 'written-testimonials';
 export type MasterScope = 'home' | 'academics' | 'aima' | 'spec' | 'faculty' | 'admissions' | 'placements' | 'events' | 'site' | 'gallery';
 /** Page groups (Placements, Events, About Us, Career, Blogs) whose pages each define their own sections and masters. */
@@ -53,6 +53,7 @@ export type PageGroupMeta = {
   masterSections: Record<string, string>;
 };
 const GROUP_ITEM_NOUNS: Partial<Record<string, string>> = {
+  moments: 'Photo',
   recruiters: 'Logo',
   records: 'Image',
   placements: 'Image',
@@ -145,12 +146,6 @@ function FacultyDetailsEditor({ item, readOnly, onChange, upload }: { item: Item
     <label className="cms-field"><span>Name</span><input value={String(item.name ?? '')} disabled={readOnly} onChange={event => update('name', event.target.value)} /></label>
     <label className="cms-field"><span>Designation</span><input value={String(item.role ?? '')} disabled={readOnly} onChange={event => update('role', event.target.value)} /></label>
     <label className="cms-field"><span>Short designation</span><input value={String(item.shortRole ?? '')} disabled={readOnly} onChange={event => update('shortRole', event.target.value)} /></label>
-    <label className="cms-field"><span>Faculty type</span>
-      <select value={item.facultyType === 'visiting' ? 'visiting' : 'full-time'} disabled={readOnly} onChange={event => update('facultyType', event.target.value)}>
-        <option value="full-time">Full-time Faculty</option>
-        <option value="visiting">Visiting Faculty</option>
-      </select>
-    </label>
     <label className="cms-field"><span>Company</span><input value={String(item.company ?? '')} disabled={readOnly} placeholder="Shown on the Faculty page card" onChange={event => update('company', event.target.value)} /></label>
     <label className="cms-field"><span>Subject</span><input value={String(item.subject ?? '')} disabled={readOnly} placeholder="Shown on the Faculty page card" onChange={event => update('subject', event.target.value)} /></label>
     <div className="cms-field"><span>Profile details</span>
@@ -195,10 +190,7 @@ export function SliderMaster({
   /** Listing URL: strip /:n/edit then /new suffix from current path */
   const listPath = location.pathname.replace(/\/\d+\/edit$/, '').replace(/\/new$/, '');
   const actionSettings = useRoleActions();
-  /** Slider Masters → Full-time Faculty (/masters/faculty) and Visiting Faculty (/masters/faculty/visiting) edit one shared list. */
-  const facultyCategory = master === 'faculty' && listPath.startsWith('/masters/faculty') ? (listPath === '/masters/faculty/visiting' ? 'visiting' : 'full-time') : undefined;
-  // Both faculty pages follow the role permissions set for Faculty.
-  const actionPath = facultyCategory ? '/masters/faculty' : getActiveAdminMenuPath(listPath) ?? listPath;
+  const actionPath = getActiveAdminMenuPath(listPath) ?? listPath;
   const governedMaster = listPath.startsWith('/website/') || actionPath === '/masters/hero' || actionPath === '/masters/gallery' || ['/masters/faculty', '/masters/recruiters', '/masters/internships', '/masters/testimonials'].includes(actionPath);
   const allowAdd = !governedMaster || actionAllowed(actionSettings, actionPath, 'add');
   const allowEdit = !governedMaster || actionAllowed(actionSettings, actionPath, 'edit');
@@ -261,7 +253,6 @@ export function SliderMaster({
   const title = (() => {
     if (routeScope === 'gallery') return 'Gallery Management';
     if (testimonialKind) return master === 'testimonials' ? 'Student Testimonials' : testimonialKind === 'video' ? 'Video Testimonials' : 'Written Testimonials';
-    if (facultyCategory) return facultyCategory === 'visiting' ? 'Visiting Faculty' : 'Full-time Faculty';
     if (groupMeta) return `${groupMeta.navTitle} – ${groupMeta.masterLabels[master] ?? master}`;
     if (admissionsMeta) return `${admissionsMeta.navTitle} – Page Banner`;
     if (isFaculty) return facultyMasterLabels[master as FacultyMasterKey];
@@ -403,7 +394,6 @@ export function SliderMaster({
             ...(routeScope === 'gallery' ? { sections: [] } : {}),
             ...(master === 'hero' ? { imagePosition: String(template.imagePosition ?? ''), mobileImagePosition: String(template.mobileImagePosition ?? '') } : {}),
             ...((isAdmissions || scope === 'site') && master === 'hero' ? { image: structuredClone(template.image) } : {}),
-            ...(facultyCategory ? { facultyType: facultyCategory } : {}),
           },
           position: slideItems.length + 1,
         });
@@ -503,7 +493,7 @@ export function SliderMaster({
     finally { setUploads(count => count - 1); }
   }
   function changeSort(key: typeof sort.key) { setSort({ key, direction: sort.key === key && sort.direction === 1 ? -1 : 1 }); setPage(1); }
-  const filtered = items.map((item, index) => ({ item, index })).filter(({ item }) => !facultyCategory || (item.facultyType === 'visiting' ? 'visiting' : 'full-time') === facultyCategory).filter(({ item, index }) => `${heading(item, index, master)} ${plainText(item.subtitle)} ${item.role ?? ''} ${(item.enabled !== false) ? 'active' : 'inactive'}`.toLowerCase().includes(query.toLowerCase())).sort((a, b) => {
+  const filtered = items.map((item, index) => ({ item, index })).filter(({ item, index }) => `${heading(item, index, master)} ${plainText(item.subtitle)} ${item.role ?? ''} ${(item.enabled !== false) ? 'active' : 'inactive'}`.toLowerCase().includes(query.toLowerCase())).sort((a, b) => {
     const comparison = sort.key === 'order' ? a.index - b.index : sort.key === 'status' ? Number(b.item.enabled !== false) - Number(a.item.enabled !== false) : heading(a.item, a.index, master).trim().localeCompare(heading(b.item, b.index, master).trim(), undefined, { numeric: true, sensitivity: 'base' });
     return comparison * sort.direction || a.index - b.index;
   });
@@ -654,7 +644,7 @@ export function SliderMaster({
     )}
     {master === 'testimonials' && !isFormRoute && <div className="cms-testimonial-tabs" role="tablist" aria-label="Testimonial type">{(['video', 'written'] as const).map(kind => <button key={kind} type="button" role="tab" aria-selected={testimonialKind === kind} className={testimonialKind === kind ? 'cms-primary' : 'cms-secondary'} onClick={() => { setDocument(null); setError(''); setMessage(''); setPage(1); const params = new URLSearchParams(currentQuery); params.set('tab', kind); navigate(`${listPath}?${params}`); }}>{kind === 'video' ? 'Video Testimonials' : 'Written Testimonials'}</button>)}</div>}
     {isFormRoute && editing ? <form className={`cms-slide-editor ${master === 'hero' ? 'cms-hero-editor' : ''}`} data-tour="master-form" onSubmit={save}>
-      {(['faculty', 'recruiters', 'internships', 'testimonials'].includes(master) && (routeScope === 'home' || isAcademics || isAima || isSpec)) && <fieldset className="cms-field"><legend>Show this item on</legend>{(routeScope === 'gallery' ? master === 'gallery-albums' ? ALBUM_PAGE_OPTIONS : GALLERY_PAGE_OPTIONS : GALLERY_PAGE_OPTIONS).map(page => { const selected = Array.isArray(editing.item.pages) ? editing.item.pages as string[] : master === 'faculty' || master === 'recruiters' ? visibility?.pages ?? [] : editing.index === null ? [] : [isAcademics ? 'aicte' : isAima ? 'aima' : isSpec ? specSlug ?? '' : 'home']; return <label key={page.slug} style={{ display: 'block', marginTop: 8 }}><input type="checkbox" checked={selected.includes(page.slug)} disabled={readOnly} onChange={event => setEditing({ ...editing, item: { ...editing.item, pages: event.target.checked ? [...selected, page.slug] : selected.filter(value => value !== page.slug) } })} /> {page.navTitle}</label>; })}{master === 'faculty' && (Array.isArray(editing.item.pages) ? editing.item.pages.length === 0 : !(visibility?.pages ?? []).length) && <p className="cms-field-hint" role="note">Not ticked for any page: this profile appears only on the faculty directory pages, not in any faculty carousel.</p>}</fieldset>}
+      {(['faculty', 'recruiters', 'internships', 'testimonials'].includes(master) && (routeScope === 'home' || isAcademics || isAima || isSpec)) && <fieldset className="cms-field"><legend>Show this item on</legend>{(routeScope === 'gallery' ? master === 'gallery-albums' ? ALBUM_PAGE_OPTIONS : GALLERY_PAGE_OPTIONS : GALLERY_PAGE_OPTIONS).map(page => { const selected = Array.isArray(editing.item.pages) ? editing.item.pages as string[] : master === 'faculty' || master === 'recruiters' ? visibility?.pages ?? [] : editing.index === null ? [] : [isAcademics ? 'aicte' : isAima ? 'aima' : isSpec ? specSlug ?? '' : 'home']; return <label key={page.slug} style={{ display: 'block', marginTop: 8 }}><input type="checkbox" checked={selected.includes(page.slug)} disabled={readOnly} onChange={event => setEditing({ ...editing, item: { ...editing.item, pages: event.target.checked ? [...selected, page.slug] : selected.filter(value => value !== page.slug) } })} /> {page.navTitle}</label>; })}{master === 'faculty' && (Array.isArray(editing.item.pages) ? editing.item.pages.length === 0 : !(visibility?.pages ?? []).length) && <p className="cms-field-hint" role="note">Not ticked for any page: this profile appears only on the Faculty page, not in any faculty carousel.</p>}</fieldset>}
       {routeScope === 'gallery' && <fieldset className="cms-field"><legend>Also show in sections</legend>{[{ id: 'life', label: 'Life @ VSM' }].map(section => { const selected = Array.isArray(editing.item.sections) ? editing.item.sections as string[] : []; return <label key={section.id} style={{ display: 'block', marginTop: 8 }}><input type="checkbox" checked={selected.includes(section.id)} disabled={readOnly} onChange={event => setEditing({ ...editing, item: { ...editing.item, sections: event.target.checked ? [...selected, section.id] : selected.filter(value => value !== section.id) } })} /> {section.label}</label>; })}<small>All active items appear in Photo Gallery.</small></fieldset>}
       {master === 'hero' ? <HeroSlideFields value={editing.item} onChange={item => setEditing({ ...editing, item })} disabled={readOnly} upload={upload} position={editing.position} maxPosition={items.length + (editing.index === null ? 1 : 0)} onPositionChange={position => setEditing({ ...editing, position })} multilineTitle={routeScope === 'home'} /> : master === 'faculty' ? <>
         <label className="cms-field cms-slide-order"><span>Display order</span><input type="number" required min={1} max={items.length + (editing.index === null ? 1 : 0)} value={editing.position} disabled={readOnly} onChange={event => setEditing({ ...editing, position: Number(event.target.value) })} /></label>
@@ -679,15 +669,13 @@ export function SliderMaster({
         <th scope="col">{routeScope === 'gallery' ? 'Image' : `${itemNoun} image`}</th>
         <th scope="col" aria-sort={sortLabel('heading')}><button type="button" onClick={() => changeSort('heading')}>Heading <span className={sort.key === 'heading' ? 'is-sorted' : undefined}>{sortIcon('heading')}</span></button></th>
         {routeScope === 'gallery' && <th scope="col">Shown in</th>}
-        {master === 'faculty' && <th scope="col">Category</th>}
         <th scope="col" aria-sort={sortLabel('status')}><button type="button" onClick={() => changeSort('status')}>Status <span className={sort.key === 'status' ? 'is-sorted' : undefined}>{sortIcon('status')}</span></button></th>
         <th scope="col">Action</th>
       </tr></thead><tbody>
-        {!document ? <tr><td colSpan={routeScope === 'gallery' || master === 'faculty' ? 6 : 5}>{error ? 'Slides could not be loaded.' : 'Loading slides…'}</td></tr> : rows.length === 0 ? <tr><td colSpan={routeScope === 'gallery' || master === 'faculty' ? 6 : 5}>No {itemNoun.toLowerCase()}s found.</td></tr> : rows.map(({ item, index }) => <tr key={index}>
+        {!document ? <tr><td colSpan={routeScope === 'gallery' ? 6 : 5}>{error ? 'Slides could not be loaded.' : 'Loading slides…'}</td></tr> : rows.length === 0 ? <tr><td colSpan={routeScope === 'gallery' ? 6 : 5}>No {itemNoun.toLowerCase()}s found.</td></tr> : rows.map(({ item, index }) => <tr key={index}>
           <td>{index + 1}</td><td>{image(item) ? <img className="cms-slide-thumbnail" src={preview(image(item))} alt={String(item.alt || item.name || item.title || 'Slide preview')} /> : <span className="cms-no-image">No image</span>}</td>
           <td><strong>{heading(item, index, master)}</strong>{(item.subtitle || item.role || item.batch) && <p>{plainText(item.subtitle || item.role || item.batch)}</p>}</td>
           {routeScope === 'gallery' && <td><div className="cms-gallery-sections">{Array.isArray(item.sections) && item.sections.includes('life') && <span>Life @ VSM</span>}{(!Array.isArray(item.sections) || !item.sections.includes('life')) && <span className="cms-gallery-sections-empty">Gallery only</span>}</div></td>}
-          {master === 'faculty' && <td><span className={`cms-faculty-category ${item.facultyType === 'visiting' ? 'is-visiting' : 'is-full-time'}`}>{item.facultyType === 'visiting' ? 'Visiting Faculty' : 'Full-time Faculty'}</span></td>}
           <td><button type="button" className={`cms-status ${item.enabled !== false ? 'is-active' : 'is-inactive'}`} aria-pressed={item.enabled !== false} aria-label={`${item.enabled !== false ? 'Deactivate' : 'Activate'} ${itemNoun.toLowerCase()} ${index + 1}`} title={`Click to ${item.enabled !== false ? 'deactivate' : 'activate'}`} disabled={!canEdit || !allowEdit || busy} onClick={() => void toggleActive(index)}><span aria-hidden="true" />{item.enabled !== false ? 'Active' : 'Inactive'}</button></td>
           <td><div className="cms-row-actions"><button type="button" className="cms-edit-action" disabled={!canEdit || !allowEdit || busy} aria-label={`Edit ${itemNoun.toLowerCase()} ${index + 1}`} title={`Edit ${itemNoun.toLowerCase()}`} onClick={() => { navigate(`${listPath}/${index + 1}/edit${testimonialQuery}`); setError(''); setMessage(''); }}><Icon name="edit" size={18} /></button><button type="button" className="cms-delete-action" disabled={!canEdit || !allowDelete || busy} aria-label={`Delete ${itemNoun.toLowerCase()} ${index + 1}`} title={`Delete ${itemNoun.toLowerCase()}`} onClick={() => setDeleting(index)}><Icon name="trash" size={18} /></button></div></td>
         </tr>)}

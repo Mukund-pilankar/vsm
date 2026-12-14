@@ -18,7 +18,6 @@ import { Specialisations } from '@/features/home/Specialisations';
 import { StatsBar } from '@/features/home/StatsBar';
 import styles from './page.module.css';
 import { getHomeContent } from '@/lib/home-content';
-import { getVisitingFacultyHeading } from '@/lib/faculty-content';
 import { withSeo } from '@/lib/seo';
 import { eventGalleryAlbums } from '@/content/events';
 import { getTestimonialMasters } from '@/lib/testimonial-masters';
@@ -41,7 +40,6 @@ export default async function HomePage() {
   const visibility = await getSliderVisibility('home');
   const commonSlides = await getCommonSlides('home');
   const achievementsPage = await getEventsPageContent('achievements');
-  const visitingFacultyHeading = await getVisitingFacultyHeading();
   const achievementPhotos = ((achievementsPage?.masters.photos as { items?: AchievementPhoto[] } | undefined)?.items ?? []).filter(photo => photo.enabled !== false && photo.src).slice(0, 4);
   const enabled = <T extends { enabled: boolean }>(items: T[]) => items.filter(item => item.enabled);
   return (
@@ -62,13 +60,12 @@ export default async function HomePage() {
       {achievementPhotos.length > 0 && <AchievementsSection content={content.achievements} photos={achievementPhotos} />}
       <Marquee items={content.marquee.items} />
       <PgdmProgram content={content.program} />
-      {(visibility.faculty || Boolean(commonSlides?.faculty.length)) && <FacultySection items={commonSlides?.faculty ?? enabled(masters.faculty.items)} heading={content.faculty} visitingHeading={visitingFacultyHeading} />}
+      {(visibility.faculty || Boolean(commonSlides?.faculty.length)) && <FacultySection items={commonSlides?.faculty ?? enabled(masters.faculty.items)} heading={content.faculty} />}
       <WhyChoose image={content.why.image} items={content.why.items} heading={content.why} />
       <Specialisations content={content.specialisations} />
       {(visibility.recruiters || Boolean(commonSlides?.recruiters.length)) && <Recruiters home items={commonSlides?.recruiters ?? enabled(masters.recruiters.items)} title={content.recruiters.title} />}
       {(visibility.internships || Boolean(commonSlides?.internships.length)) && <Internships items={commonSlides?.internships ?? masters.internships.items.filter(item => item.enabled !== false)} title={content.internships.title} />}
       {(visibility.testimonials || Boolean(commonSlides && (commonSlides.video.length || commonSlides.written.length))) && <Testimonials videoItems={commonSlides?.video ?? enabled(testimonialMasters.video)} writtenItems={commonSlides?.written ?? enabled(testimonialMasters.written)} heading={content.testimonials} reduceBottomPadding />}
-      <Marquee items={content.marquee.items} />
       {(commonSlides?.gallery ?? enabled(masters.life.items)).length > 0 && <MediaCarousel id="life-at-vsm" title={content.life.title} items={commonSlides?.gallery ?? enabled(masters.life.items)} layout="life" background="cream" galleryPopup galleryAlbums={eventGalleryAlbums} galleryFallbackSlug="infra" />}
       <FaqSection content={content.faq} />
       <CtaBanner content={content.cta} />

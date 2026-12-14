@@ -109,9 +109,6 @@ export function Sidebar({ collapsed, mobileOpen, onToggleCollapse, onCloseMobile
   const normalized = search.trim().toLocaleLowerCase();
   const groups = useMemo(() => {
     const allowed = menuVisibility == null ? null : new Set(menuVisibility);
-    // Visiting Faculty was split out of the Faculty page: roles that can open Faculty can open both.
-    if (allowed?.has('/masters/faculty')) allowed.add('/masters/faculty/visiting');
-    if (allowed?.has('/website/academics/faculty')) allowed.add('/website/academics/faculty/visiting');
     return adminMenu.flatMap(group => {
       const children = allowed ? permittedNodes(group.children ?? [], allowed) : group.children;
       if (allowed && !children?.length && !(group.path && allowed.has(group.path))) return [];

@@ -11,6 +11,7 @@ import { EnquiryForm } from './EnquiryForm';
 import styles from './EnquirySection.module.css';
 import { useContactLocation } from '@/components/layout/ContactLocationProvider';
 import { usePathname } from 'next/navigation';
+import { BROCHURE_LOCKED_NOTE, goToEnquiryForm, markEnquirySubmitted, openBrochure, setCommonBrochure, useEnquirySubmitted } from '@/lib/brochure';
 
 const RECRUITER_PATH = /^\/connect-with-us\/?$/;
 
@@ -36,6 +37,9 @@ export function EnquirySection({ socials = [] }: { socials?: FooterSocialLink[] 
   const pathname = usePathname() ?? '';
   const isRecruiterPage = RECRUITER_PATH.test(pathname);
   const [urgentLabel, setUrgentLabel] = useState('Kindly call, urgent');
+  // Download Brochure unlocks once the visitor has submitted the Enquire Now form (this tab's session).
+  const submitted = useEnquirySubmitted();
+  useEffect(() => setCommonBrochure(content.brochureHref), [content.brochureHref]);
   useEffect(() => {
     if (!isRecruiterPage) return;
     const controller = new AbortController();
@@ -86,9 +90,27 @@ export function EnquirySection({ socials = [] }: { socials?: FooterSocialLink[] 
     <section id="enquire-now" className={styles.section} aria-labelledby="enquire-title">
       <div className={`container ${styles.grid}`}>
         <div>
-          <SectionHeading id="enquire-title" eyebrow={content.eyebrow} title={content.title} />
+          {!isRecruiterPage && content.eyebrow?.trim() && (
+            <button
+              type="button"
+              className={`${styles.brochureButton} ${submitted ? '' : styles.brochureLocked}`}
+              aria-disabled={!submitted}
+              data-note={submitted ? undefined : BROCHURE_LOCKED_NOTE}
+              onClick={() => { if (!openBrochure()) goToEnquiryForm(); }}
+            >
+              {content.eyebrow}
+              <Icon src={icons.download} size="1.1em" />
+              {!submitted && <span className="visually-hidden"> ({BROCHURE_LOCKED_NOTE})</span>}
+            </button>
+          )}
+          <SectionHeading id="enquire-title" eyebrow={isRecruiterPage ? content.eyebrow : undefined} title={content.title} />
           <div className={styles.form}>
-            <EnquiryForm urgentLabel={isRecruiterPage && urgentLabel ? urgentLabel : undefined} consentText={content.consentText} />
+            <EnquiryForm
+              recruiter={isRecruiterPage}
+              urgentLabel={isRecruiterPage && urgentLabel ? urgentLabel : undefined}
+              consentText={content.consentText}
+              onSubmitted={() => { if (!isRecruiterPage) markEnquirySubmitted(); }}
+            />
           </div>
         </div>
 

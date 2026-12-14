@@ -78,7 +78,8 @@ export const homeDocuments: Record<string, unknown> = {
 };
 
 // Validate against the imported content structure; unknown fields cannot be persisted.
-/** Faculty Slider extras (optional so older saved profiles stay valid): Full-time / Visiting group, company and subject. */
+/** Faculty Slider extras (optional so older saved profiles stay valid): company and subject. facultyType is no longer used
+ * (the Full-time / Visiting split was removed) but is still accepted so profiles saved with it keep validating. */
 const FACULTY_EXTRA_FIELDS = {
   facultyType: z.enum(['full-time', 'visiting']).optional(),
   company: z.string().max(500).optional(),
