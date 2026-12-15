@@ -1,9 +1,11 @@
-// Applies database/content-update.json to the Hostinger database, run during `build:api`.
+// Applies database/content-update.json and database/blog-posts-add.json to the Hostinger database, run during `build:api`.
 //
 // Safe to run on every build:
 // - a section is replaced only while it is still the imported version (same updatedAt as
 //   baseUpdatedAt); anything edited in the Hostinger admin since then is left alone;
 // - sections without a baseUpdatedAt are added only when they do not exist yet;
+// - a blog post is added once: never over an existing post, and not again after it is deleted
+//   in the admin (the import is recorded in audit_logs);
 // - the previous rows are first copied to the table website_settings_backup;
 // - all changes happen in one transaction.
 import { readFile } from 'node:fs/promises';
@@ -21,6 +23,7 @@ if (!process.env.DATABASE_URL) {
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const { media, settings } = JSON.parse(await readFile(resolve(root, 'database/content-update.json'), 'utf8'));
+const blogPosts = JSON.parse(await readFile(resolve(root, 'database/blog-posts-add.json'), 'utf8'));
 const prisma = new PrismaClient();
 
 try {
@@ -51,6 +54,25 @@ try {
       } else {
         log.push(`${item.key}: SKIPPED, changed on this server since the import`);
       }
+    }
+    for (const { legacyId, seoTitle, seoDescription, canonicalUrl, ogImageUrl, ...post } of blogPosts) {
+      const existing = await tx.blogPost.findFirst({ where: legacyId ? { OR: [{ slug: post.slug }, { legacyId }] } : { slug: post.slug }, select: { id: true } });
+      const imported = await tx.auditLog.findFirst({ where: { action: 'blog_post.import', requestId: post.slug }, select: { id: true } });
+      if (existing || imported) {
+        log.push(`blog ${post.slug}: ${existing ? 'already present' : 'SKIPPED, deleted on this server since the import'}`);
+        continue;
+      }
+      const created = await tx.blogPost.create({
+        data: {
+          ...post,
+          legacyId,
+          publishedAt: new Date(post.publishedAt),
+          seo: { create: { title: seoTitle, description: seoDescription, canonicalUrl, ogImageUrl: ogImageUrl || null } },
+        },
+        select: { id: true },
+      });
+      await tx.auditLog.create({ data: { action: 'blog_post.import', entityType: 'blog_post', entityId: String(created.id), requestId: post.slug } });
+      log.push(`blog ${post.slug}: added`);
     }
     return log;
   }, { timeout: 60_000 });

@@ -14,6 +14,30 @@ export const oldSitePages: Record<string, string> = {
   '/explore-top-pgdm-courses-in-mumbai': '/blogs/pgdm-course-in-mumbai/',
 };
 
+/**
+ * Old addresses that have no page of their own on this website, and the closest page. Used for
+ * redirects only. `:slug` matches one path segment.
+ */
+export const oldSiteRedirects: Record<string, string> = {
+  '/admission-2024-25': '/admissions/mba-pgdm-admissions-process/',
+  '/admissions': '/admissions/mba-pgdm-admissions-process/',
+  '/events': '/events/gallery/',
+  '/life-at-vsm': '/events/gallery/',
+  '/our-academics': '/our-academics/aicte-pgdm-courses-in-mumbai/',
+  '/our-academics/in-demand-specialisations': '/our-academics/aicte-pgdm-courses-in-mumbai/',
+  '/our-academics/pgdm-dual-specialisation': '/our-academics/aicte-pgdm-courses-in-mumbai/',
+  '/pgdm-2019-21-batch': '/placements/placement-records/',
+  '/pgdm-2020-22-batch': '/placements/placement-records/',
+  '/post-graduate-diploma-in-management': '/our-academics/aicte-pgdm-courses-in-mumbai/',
+  '/testimonials': '/#testimonials',
+  '/testimonials/:slug': '/#testimonials',
+  '/thank-you': '/',
+  '/faculty/:slug': '/faculty/',
+  '/blogs/page/:slug': '/blogs/',
+  '/category/:slug': '/blogs/',
+  '/feed': '/blogs/',
+};
+
 /** Posts of the old blog, which were at /<slug>/ and are now at /blogs/<slug>/. Used for permanent redirects. */
 export const oldBlogSlugs = [
   '10-real-life-skills-students-needs',
@@ -36,12 +60,18 @@ export const oldBlogSlugs = [
   'industry-academia-interface',
   'jobs-after-pgdm-in-marketing',
   'mba-colleges-in-mumbai-providing-high-placements-apply-now',
+  'mba-eligibility-in-india',
+  'mba-finance-vs-marketing',
+  'mba-full-form',
   'mba-in-finance-colleges-in-mumbai',
   'mba-in-marketing-and-finance',
   'mba-in-marketing-colleges-in-mumbai',
   'mba-in-mumbai',
   'mba-salary-in-india',
+  'mba-specializations-in-india',
+  'mba-vs-pgdm-in-india',
   'mht-cet-2025-valia-school-of-management',
+  'mht-cet-exam-guide',
   'missed-mba-cet-cat-mba-pgdm-admission',
   'pgdm-course-in-mumbai',
   'pgdm-different-from-other-b-schools-in-mumbai',
