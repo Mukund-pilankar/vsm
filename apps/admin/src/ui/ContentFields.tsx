@@ -90,6 +90,7 @@ const labels: Record<string, string> = {
   facts: 'Programme Facts',
   brochureText: 'Brochure Button Text',
   brochureHref: 'Brochure PDF',
+  governanceHref: 'Board of Governance PDF',
   contactText: 'Contact Button Text',
   contactHref: 'Contact Button Link',
   paragraphs: 'Paragraphs',
@@ -1430,8 +1431,19 @@ export function Field({
   const size = longText || plainLongText ? 'long' : compact ? 'short' : link ? 'link' : 'standard';
   const isRequired = ['title', 'name', 'question'].includes(name);
 
-  // Brochure Button Link: link box plus a PDF upload card (same look as the other PDF uploads).
-  if (name === 'brochureHref') {
+  // Brochure and Board of Governance documents: link box plus a PDF upload card (same look as the other PDF uploads).
+  if (name === 'brochureHref' || name === 'governanceHref') {
+    const text = name === 'governanceHref' ? {
+      ready: 'Opens in a new tab from About Us → Board of Governance.',
+      remove: 'Remove the Board of Governance document? After you save the page, the menu item opens the About VSM page instead.',
+      placeholder: 'https://…/board-of-governance.pdf',
+      hint: 'Used by the About Us menu, the About sidebar and the footer. Without a PDF, the link opens the About VSM page. Save the page to publish changes.',
+    } : {
+      ready: 'Visitors can download it after submitting the Enquire Now form.',
+      remove: 'Remove this brochure? Save afterwards to publish the change.',
+      placeholder: 'https://…/brochure.pdf',
+      hint: 'The Download Brochure button takes visitors to the Enquire Now form; after they submit it, they get this PDF. Leave empty to use the brochure from Settings → Enquire Now. Save to publish changes.',
+    };
     const href = String(value ?? '');
     const isPdf = /\.pdf($|[?#])/i.test(href) || href.startsWith('/cms-media/');
     const viewHref = href.startsWith('/') ? `${import.meta.env.VITE_WEB_BASE_URL ?? 'http://localhost:3000'}${href}` : href;
@@ -1441,8 +1453,8 @@ export function Field({
         <div className="cms-report-upload-card">
           <span className="cms-report-upload-icon" aria-hidden="true">PDF</span>
           <div className="cms-report-upload-details">
-            <strong>{isPdf ? decodeURIComponent(href.split('/').pop() || 'Brochure PDF') : 'No PDF uploaded'}</strong>
-            <small>{isPdf ? 'Visitors can download it after submitting the Enquire Now form.' : 'PDF file, up to 20 MB, or link to a PDF below.'}</small>
+            <strong>{isPdf ? decodeURIComponent(href.split('/').pop() || 'Current PDF') : 'No PDF uploaded'}</strong>
+            <small>{isPdf ? text.ready : 'PDF file, up to 20 MB, or link to a PDF below.'}</small>
             <div className="cms-report-upload-actions">
               <label className={`cms-report-upload-button${readOnly || uploading ? ' is-disabled' : ''}`}>
                 {uploading ? 'Uploading…' : isPdf ? 'Replace PDF' : 'Upload PDF'}
@@ -1450,7 +1462,7 @@ export function Field({
               </label>
               {href.trim() && (
                 <button type="button" className="cms-report-upload-button cms-report-upload-delete" disabled={readOnly || uploading} onClick={() => {
-                  if (window.confirm('Remove this brochure? Save afterwards to publish the change.')) onChange('');
+                  if (window.confirm(text.remove)) onChange('');
                 }}>
                   Delete PDF
                 </button>
@@ -1461,9 +1473,9 @@ export function Field({
         </div>
         <div className="cms-brochure-link">
           <span>Or link to</span>
-          <input id={fieldId} placeholder="https://…/brochure.pdf" disabled={readOnly} value={href} onChange={(event) => onChange(event.target.value)} />
+          <input id={fieldId} placeholder={text.placeholder} disabled={readOnly} value={href} onChange={(event) => onChange(event.target.value)} />
         </div>
-        {error ? <small role="alert" className="cms-error">{error}</small> : <small className="cms-report-upload-hint">The Download Brochure button takes visitors to the Enquire Now form; after they submit it, they get this PDF. Leave empty to use the brochure from Settings → Enquire Now. Save to publish changes.</small>}
+        {error ? <small role="alert" className="cms-error">{error}</small> : <small className="cms-report-upload-hint">{text.hint}</small>}
       </div>
     );
   }

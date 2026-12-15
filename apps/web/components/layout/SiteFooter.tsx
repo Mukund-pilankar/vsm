@@ -47,7 +47,7 @@ export function SiteFooter({ logoSrc, contacts }: { logoSrc: string; contacts: F
             <ul className={`${styles.links} ${styles.aboutLinks}`} role="list">
               {visibleAboutLinks.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} target={link.href.endsWith('.pdf') ? '_blank' : undefined} rel={link.href.endsWith('.pdf') ? 'noopener noreferrer' : undefined}>{link.label}</Link>
+                  <Link href={link.href} {...(link.newTab ? { target: '_blank', rel: 'noopener noreferrer', prefetch: false } : {})}>{link.label}</Link>
                 </li>
               ))}
             </ul>
@@ -57,7 +57,7 @@ export function SiteFooter({ logoSrc, contacts }: { logoSrc: string; contacts: F
                   <ul className={`${styles.links} ${styles.aboutLinks}`} role="list">
                     {remainingAboutLinks.map((link) => (
                       <li key={link.href}>
-                        <Link href={link.href} tabIndex={aboutExpanded ? undefined : -1} target={link.href.endsWith('.pdf') ? '_blank' : undefined} rel={link.href.endsWith('.pdf') ? 'noopener noreferrer' : undefined}>{link.label}</Link>
+                        <Link href={link.href} tabIndex={aboutExpanded ? undefined : -1} {...(link.newTab ? { target: '_blank', rel: 'noopener noreferrer', prefetch: false } : {})}>{link.label}</Link>
                       </li>
                     ))}
                   </ul>

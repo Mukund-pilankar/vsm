@@ -3,10 +3,13 @@
 import { useEffect, useRef } from 'react';
 import { Link } from '@/components/navigation/Link';
 import { aboutPageList } from '@/content/about';
+import { BOARD_OF_GOVERNANCE_PATH } from '@/content/site';
 import styles from './about.module.css';
 
 export function AboutPageNavigation({ active, links = aboutPageList, title = 'About' }: { active: string; title?: string; links?: readonly { label: string; href: string }[] }) {
   const listRef = useRef<HTMLUListElement>(null);
+  // Sidebar lists saved earlier link straight to the old PDF; the document is now managed in one place.
+  const pages = links.map((page) => page.label === 'Board of Governance' && page.href.endsWith('.pdf') ? { ...page, href: BOARD_OF_GOVERNANCE_PATH } : page);
 
   useEffect(() => {
     const list = listRef.current;
@@ -24,18 +27,18 @@ export function AboutPageNavigation({ active, links = aboutPageList, title = 'Ab
       <h2>{title}</h2>
       <nav aria-label="About pages">
         <ul ref={listRef} className="container" role="list">
-          {links.map((page) => (
-            <li key={page.href}>
+          {pages.map((page) => {
+            const isDocument = page.href.endsWith('.pdf') || page.href.replace(/\/$/, '') === BOARD_OF_GOVERNANCE_PATH.replace(/\/$/, '');
+            return <li key={page.href}>
               <Link
                 href={page.href}
-                target={page.href.endsWith('.pdf') ? '_blank' : undefined}
-                rel={page.href.endsWith('.pdf') ? 'noopener noreferrer' : undefined}
+                {...(isDocument ? { target: '_blank', rel: 'noopener noreferrer', prefetch: false } : {})}
                 aria-current={active === page.label ? 'page' : undefined}
               >
                 {page.label}
               </Link>
-            </li>
-          ))}
+            </li>;
+          })}
         </ul>
       </nav>
     </aside>

@@ -131,7 +131,7 @@ export const footerDefaults: FooterContent = {
       { label: 'Affiliation & Industry Leadership', href: '/about-us/affiliation-industry-leadership/', openInNewTab: false },
       { label: 'Infrastructure', href: '/about-us/infrastructure/', openInNewTab: false },
       { label: 'Student Residence', href: '/about-us/student-residence/', openInNewTab: false },
-      { label: 'Board of Governance', href: 'https://vsmedu.com/wp-content/uploads/2026/08/DocScanner-25-Aug-2026-3-56-pm.pdf', openInNewTab: true },
+      { label: 'Board of Governance', href: '/about-us/board-of-governance/', openInNewTab: true },
     ],
     quickLinks: [
       { label: 'Career', href: '/career/', openInNewTab: false },

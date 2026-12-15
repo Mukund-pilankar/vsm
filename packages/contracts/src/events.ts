@@ -32,7 +32,7 @@ const pageNav = (withoutEvents = false) => ({
 const breadcrumb = (current: string) => ({
   breadcrumb: [
     { label: 'Home', href: '/' },
-    { label: 'Events', href: '/events/' },
+    { label: 'Events', href: '' },
     { label: current, href: '' },
   ],
 });

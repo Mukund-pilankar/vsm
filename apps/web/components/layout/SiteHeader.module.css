@@ -120,6 +120,15 @@
   transition: color var(--transition-fast);
 }
 
+/* Menu item without a page (Events): looks like the links, opens the dropdown */
+.navButton {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+
 .navLink:hover,
 .navItem:focus-within > .navLink {
   color: var(--color-primary);

@@ -69,12 +69,18 @@ function DesktopNavItem({ item, pathname }: { item: NavItem; pathname: string })
         if (!ref.current?.contains(event.relatedTarget as Node)) { setOpen(false); setOpenSubmenu(null); }
       }}
     >
-      <Link className={styles.navLink} href={item.href} aria-current={active ? 'page' : undefined} onClick={() => { setOpen(false); setDismissed(true); }}>
-        {item.label}
-      </Link>
+      {item.menuOnly
+        ? <button type="button" className={`${styles.navLink} ${styles.navButton}`} aria-expanded={open} aria-controls={menuId} onClick={() => { setDismissed(false); setOpen((value) => !value); }}>
+            {item.label}
+          </button>
+        : <Link className={styles.navLink} href={item.href} aria-current={active ? 'page' : undefined} onClick={() => { setOpen(false); setDismissed(true); }}>
+            {item.label}
+          </Link>}
       <button
         type="button"
         className={styles.chevron}
+        // The label itself is the menu button here, so the arrow is for the mouse only.
+        {...(item.menuOnly ? { tabIndex: -1, 'aria-hidden': true } : {})}
         aria-expanded={open}
         aria-controls={menuId}
         aria-label={`${item.label} menu`}
@@ -120,7 +126,7 @@ function DesktopNavItem({ item, pathname }: { item: NavItem; pathname: string })
                   </Link>
                 </li>)}
               </ul>
-            </> : <Link className={styles.dropdownLink} href={child.href} onClick={() => { setOpen(false); setDismissed(true); }}>
+            </> : <Link className={styles.dropdownLink} href={child.href} {...(child.newTab ? { target: '_blank', rel: 'noopener noreferrer', prefetch: false } : {})} onClick={() => { setOpen(false); setDismissed(true); }}>
               {child.label}
             </Link>}
           </li>
@@ -167,7 +173,7 @@ function MobileNav({ onNavigate }: { onNavigate: () => void }) {
                           <Link href={nested.href} {...(nested.newTab ? { target: '_blank', rel: 'noopener noreferrer', prefetch: false } : {})} onClick={onNavigate}>{nested.label}</Link>
                         </li>)}
                       </ul>
-                    </details> : <Link href={child.href} onClick={(event) => {
+                    </details> : <Link href={child.href} {...(child.newTab ? { target: '_blank', rel: 'noopener noreferrer', prefetch: false } : {})} onClick={(event) => {
                       event.currentTarget.closest('details')?.removeAttribute('open');
                       onNavigate();
                     }}>

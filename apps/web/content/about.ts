@@ -10,7 +10,7 @@ export const aboutPageList = [
   { label: 'Affiliation & Industry Leadership', href: '/about-us/affiliation-industry-leadership/', title: 'Affiliation & Industry Leadership', subtitle: "Navigating Today's Business World with Tomorrow's Leaders" },
   { label: 'Infrastructure', href: '/about-us/infrastructure/', title: 'Infrastructure', subtitle: "Navigating Today's Business World with Tomorrow's Leaders" },
   { label: 'Student Residence', href: '/about-us/student-residence/', title: 'Student Residence', subtitle: "Navigating Today's Business World with Tomorrow's Leaders" },
-  { label: 'Board of Governance', href: 'https://vsmedu.com/wp-content/uploads/2026/08/DocScanner-25-Aug-2026-3-56-pm.pdf', title: 'Board of Governance', subtitle: "Navigating Today's Business World with Tomorrow's Leaders" },
+  { label: 'Board of Governance', href: '/about-us/board-of-governance/', title: 'Board of Governance', subtitle: "Navigating Today's Business World with Tomorrow's Leaders" },
 ] as const;
 
 export const boardMembers: AboutProfile[] = [

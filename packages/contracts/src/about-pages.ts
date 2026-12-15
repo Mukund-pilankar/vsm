@@ -18,7 +18,7 @@ const aboutNav = () => ({
     { label: 'Affiliation & Industry Leadership', href: '/about-us/affiliation-industry-leadership/' },
     { label: 'Infrastructure', href: '/about-us/infrastructure/' },
     { label: 'Student Residence', href: '/about-us/student-residence/' },
-    { label: 'Board of Governance', href: 'https://vsmedu.com/wp-content/uploads/2026/08/DocScanner-25-Aug-2026-3-56-pm.pdf' },
+    { label: 'Board of Governance', href: '/about-us/board-of-governance/' },
   ],
 });
 
@@ -96,9 +96,10 @@ export const aboutPages = {
           },
         ],
       },
+      'board-of-governance': { governanceHref: '/documents/DocScanner-25-Aug-2026.pdf' },
     },
-    { intro: 'About VSM Introduction', 'vision-mission': 'Vision & Mission Cards' },
-    { intro: 'Opening paragraphs about VSM.', 'vision-mission': 'Section heading and the Vision / Mission cards (icon, heading, text).' },
+    { intro: 'About VSM Introduction', 'vision-mission': 'Vision & Mission Cards', 'board-of-governance': 'Board of Governance Document' },
+    { intro: 'Opening paragraphs about VSM.', 'vision-mission': 'Section heading and the Vision / Mission cards (icon, heading, text).', 'board-of-governance': 'PDF opened in a new tab from the website menu About Us → Board of Governance, the About sidebar and the footer. Not shown on this page itself.' },
     seo('About VSM', 'Learn about Valia School of Management, its vision and mission.')
   ),
   'our-philosophy': page(

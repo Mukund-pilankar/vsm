@@ -65,7 +65,7 @@ export function PageHero({ slides, actions, breadcrumb, size = 'home', className
                         </li>
                       )}
                       <li>
-                        {crumb.href ? <Link href={crumb.href}>{crumb.label}</Link> : <span aria-current="page">{crumb.label}</span>}
+                        {crumb.href ? <Link href={crumb.href}>{crumb.label}</Link> : <span aria-current={index === breadcrumb.length - 1 ? 'page' : undefined}>{crumb.label}</span>}
                       </li>
                     </Fragment>
                   ))}

@@ -1,9 +1,12 @@
 export type NavLink = { label: string; href: string; newTab?: boolean };
-export type NavItem = NavLink & { children?: NavItem[] };
+/** `menuOnly`: a main menu item with no page of its own; clicking it only opens its dropdown. */
+export type NavItem = NavLink & { children?: NavItem[]; menuOnly?: boolean };
 
 export const ACADEMICS_PGDM_PATH = '/our-academics/aicte-pgdm-courses-in-mumbai/';
 /** Redirects to the Mandatory Disclosure PDF uploaded in the admin (AICTE page editor). */
 export const MANDATORY_DISCLOSURE_PATH = '/our-academics/mandatory-disclosure/';
+/** Redirects to the Board of Governance PDF uploaded in the admin (About VSM page editor). */
+export const BOARD_OF_GOVERNANCE_PATH = '/about-us/board-of-governance/';
 export const APPLY_PATH = '/admissions/application-form/';
 export const ENQUIRY_ANCHOR = '#enquire-now';
 
@@ -43,7 +46,7 @@ export const aboutLinks: NavLink[] = [
   { label: 'Affiliation & Industry Leadership', href: '/about-us/affiliation-industry-leadership/' },
   { label: 'Infrastructure', href: '/about-us/infrastructure/' },
   { label: 'Student Residence', href: '/about-us/student-residence/' },
-  { label: 'Board of Governance', href: 'https://vsmedu.com/wp-content/uploads/2026/08/DocScanner-25-Aug-2026-3-56-pm.pdf' },
+  { label: 'Board of Governance', href: BOARD_OF_GOVERNANCE_PATH, newTab: true },
 ];
 
 export const careerAndBlogLinks: NavLink[] = [
@@ -105,6 +108,7 @@ export const mainNav: NavItem[] = [
   {
     label: 'Events',
     href: '/events/',
+    menuOnly: true,
     children: [
       { label: 'Guest Speakers', href: '/list-of-speakers/' },
       { label: 'Photo Gallery', href: '/events/gallery/' },
