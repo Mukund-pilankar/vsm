@@ -61,6 +61,14 @@ export function createPageGroupService(options: PageGroupOptions) {
     return savedValue;
   }
 
+  /** Fields removed from the CMS: dropped from older saved rows, which the strict schema would otherwise refuse to save. */
+  const RETIRED_FIELDS: Record<string, string[]> = { 'recruiter-contact': ['urgentLabel'] };
+  function withoutRetired(key: string, value: unknown): unknown {
+    const retired = RETIRED_FIELDS[key];
+    if (!retired || !value || typeof value !== 'object' || Array.isArray(value)) return value;
+    return Object.fromEntries(Object.entries(value).filter(([field]) => !retired.includes(field)));
+  }
+
   const prefix = (slug: string) => `${group}.${slug}.`;
 
   function assertKnown(slug: string, key: string) {
@@ -121,7 +129,7 @@ export function createPageGroupService(options: PageGroupOptions) {
     const result: Record<string, Doc> = {};
     for (const [key, value] of Object.entries(defaults)) {
       const row = byKey.get(key);
-      result[key] = { content: row ? withDefaults(value, row.value) : value, updatedAt: row?.updatedAt.toISOString() ?? null };
+      result[key] = { content: row ? withDefaults(value, withoutRetired(key, row.value)) : value, updatedAt: row?.updatedAt.toISOString() ?? null };
     }
     return result;
   }
@@ -130,7 +138,7 @@ export function createPageGroupService(options: PageGroupOptions) {
     assertKnown(slug, key);
     const row = await prisma.websiteSetting.findUnique({ where: { key: `${prefix(slug)}${key}` } });
     const defaults = documents(slug)[key];
-    return { content: row ? withDefaults(defaults, row.value) : defaults, updatedAt: row?.updatedAt.toISOString() ?? null };
+    return { content: row ? withDefaults(defaults, withoutRetired(key, row.value)) : defaults, updatedAt: row?.updatedAt.toISOString() ?? null };
   }
 
   /** Public payload: sections plus masters (enabled items only), first enabled banner slide merged into `hero`. */

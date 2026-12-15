@@ -177,13 +177,3 @@
     grid-template-columns: 1fr;
   }
 }
-
-/* "Kindly call, urgent" (For Recruiters page) sits above the consent line. */
-.urgent {
-  color: var(--color-heading);
-  font-weight: var(--font-weight-bold);
-}
-
-.urgent + .consent {
-  margin-top: 0.5rem;
-}

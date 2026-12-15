@@ -29,10 +29,10 @@ function validate(data: FormData, captcha: string): Errors {
   return errors;
 }
 
-/** `urgentLabel` adds the "Kindly call, urgent" checkbox; `recruiter` adds Organization and Designation (For Recruiters page only). */
+/** `recruiter` adds Organization and Designation (For Recruiters page only). */
 const DEFAULT_CONSENT = 'I agree to receive information regarding my submitted application by signing up with Valia School of Management via Email, SMS and WhatsApp.*';
 
-export function EnquiryForm({ urgentLabel, consentText, recruiter = false, onSubmitted }: { urgentLabel?: string; consentText?: string; recruiter?: boolean; onSubmitted?: () => void } = {}) {
+export function EnquiryForm({ consentText, recruiter = false, onSubmitted }: { consentText?: string; recruiter?: boolean; onSubmitted?: () => void } = {}) {
   const formId = useId();
   const [status, setStatus] = useState<Status>({ type: 'idle' });
   const [errors, setErrors] = useState<Errors>({});
@@ -63,7 +63,6 @@ export function EnquiryForm({ urgentLabel, consentText, recruiter = false, onSub
       city: String(data.get('city')),
       consent: true,
       source: recruiter ? 'recruitment-enquiry' : 'website-enquire-now',
-      ...(urgentLabel ? { urgentCall: data.get('urgentCall') === 'yes' } : {}),
     });
     if ('message' in result) {
       setStatus({ type: 'error', message: result.message });
@@ -151,11 +150,6 @@ export function EnquiryForm({ urgentLabel, consentText, recruiter = false, onSub
           {error('captcha')}
         </div>
       </div>
-
-      {urgentLabel && <div className={`${styles.consent} ${styles.urgent}`}>
-        <input id={`${formId}-urgentCall`} name="urgentCall" type="checkbox" className={styles.checkbox} value="yes" />
-        <label htmlFor={`${formId}-urgentCall`}>{urgentLabel}</label>
-      </div>}
 
       <div className={styles.consent}>
         <input {...field('consent')} type="checkbox" className={styles.checkbox} value="yes" required />

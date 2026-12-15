@@ -836,9 +836,9 @@ export function EnquiriesPage({
                       <a href={`tel:${selectedItem.phone}`}>{selectedItem.phone}</a>
                     </p>
                   </div>
-                  {'urgentCall' in selectedItem && <div className="cms-detail-item">
+                  {'urgentCall' in selectedItem && selectedItem.urgentCall && <div className="cms-detail-item">
                     <label>Kindly call, urgent</label>
-                    <p>{selectedItem.urgentCall ? <span className="cms-urgent-badge">Yes – call urgently</span> : 'No'}</p>
+                    <p><span className="cms-urgent-badge">Yes – call urgently</span></p>
                   </div>}
                   <div className="cms-detail-item cms-detail-item--full">
                     <label>Source / Campaign</label>

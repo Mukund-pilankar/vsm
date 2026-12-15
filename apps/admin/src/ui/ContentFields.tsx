@@ -72,7 +72,6 @@ const labels: Record<string, string> = {
   avatar: 'Profile Photo',
   batch: 'Academic Batch',
   phones: 'Contact Phone Numbers',
-  urgentLabel: '"Kindly call, urgent" checkbox text',
   phone: 'Phone Number',
   addressLabel: 'Address Heading',
   contactLabel: 'Contact Heading',

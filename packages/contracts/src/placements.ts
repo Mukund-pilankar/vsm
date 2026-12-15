@@ -304,7 +304,6 @@ export const placementsPages = {
         title: 'Head – Placement',
         name: 'Mr. Daeevessh Jaisar',
         phone: '88283 01174',
-        urgentLabel: 'Kindly call, urgent',
       },
     },
     masters: { hero: { items: [bannerSlide('For Recruiters')] } },
@@ -314,13 +313,13 @@ export const placementsPages = {
       hero: HERO_LABEL,
       'page-nav': NAV_LABEL,
       contact: 'Contact Information',
-      'recruiter-contact': 'Head – Placement Contact & Urgent Call',
+      'recruiter-contact': 'Head – Placement Contact',
     },
     subtitles: {
       hero: HERO_SUBTITLE_TEXT,
       'page-nav': NAV_SUBTITLE,
       contact: 'Contact eyebrow, heading, introduction, labels, email addresses and phone numbers.',
-      'recruiter-contact': 'Placement head shown on the For Recruiters page (heading, name, phone), and the text of the "Kindly call, urgent" checkbox on its enquiry form. Leave the name and phone empty to hide the contact.',
+      'recruiter-contact': 'Placement head shown on the For Recruiters page (heading, name, phone). Leave the name and phone empty to hide the contact.',
     },
   },
 } satisfies Record<

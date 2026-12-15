@@ -14,8 +14,6 @@ export type EnquiryPayload = {
   city?: string;
   consent: true;
   source?: string;
-  /** "Kindly call, urgent" ticked on the For Recruiters page. */
-  urgentCall?: boolean;
 };
 
 /**
