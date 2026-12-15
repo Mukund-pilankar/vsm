@@ -98,7 +98,7 @@ export const facultyMasterDefaults = {
     items: [
       profile(
         'Prof. Nirav Vijay Tawadia',
-        'https://vsmedu.com/wp-content/uploads/2025/11/Picture1.jpg',
+        '/wp-content/uploads/2025/11/Picture1.jpg',
         'Management, Marketing & Human Resources',
         '15 years (5 years industry + 10 years teaching)',
         'Assistant Professor – Management, Marketing & HR',
@@ -108,7 +108,7 @@ export const facultyMasterDefaults = {
       ),
       profile(
         'Dr. Arloph John Vieira',
-        'https://vsmedu.com/wp-content/uploads/2025/01/Photo-Dr-Arloph-John-Vieira.jpeg',
+        '/wp-content/uploads/2025/01/Photo-Dr-Arloph-John-Vieira.jpeg',
         'Operations & Supply Chain',
         '35 years industry + 5 years teaching',
         'Senior Vice President, Bajaj Healthcare Ltd',
@@ -118,7 +118,7 @@ export const facultyMasterDefaults = {
       ),
       profile(
         'Prof. Ajai Pillai',
-        'https://vsmedu.com/wp-content/uploads/2025/01/Photo-Ajai-Pillai.jpeg',
+        '/wp-content/uploads/2025/01/Photo-Ajai-Pillai.jpeg',
         'Marketing & General Management',
         '38 years',
         'Senior Vice President, GFG Alliance (UK & France)',
@@ -128,7 +128,7 @@ export const facultyMasterDefaults = {
       ),
       profile(
         'Prof. Purv Shah',
-        'https://vsmedu.com/wp-content/uploads/2025/01/prof.-purv-shah.jpg',
+        '/wp-content/uploads/2025/01/prof.-purv-shah.jpg',
         'Finance',
         '19 years',
         'Founding Mentor, BSE Brokers Forum',
@@ -138,7 +138,7 @@ export const facultyMasterDefaults = {
       ),
       profile(
         'Prof. Rushi Upadhyaya',
-        'https://vsmedu.com/wp-content/uploads/2025/06/Rushi-Upadhyaya.jpeg',
+        '/wp-content/uploads/2025/06/Rushi-Upadhyaya.jpeg',
         'Legal: Media & Entertainment and Corporate',
         '15+ years',
         'Head of Legal & Business Affairs, Standards & Practices, Maddock Films Pvt. Ltd.',
@@ -148,7 +148,7 @@ export const facultyMasterDefaults = {
       ),
       profile(
         'Prof. Navneet Sangha',
-        'https://vsmedu.com/wp-content/uploads/2025/11/Picture2.png',
+        '/wp-content/uploads/2025/11/Picture2.png',
         'Finance',
         '15+ years',
         'Academic Co-ordinator, B.Com Co-ordinator, Faculty',
@@ -158,7 +158,7 @@ export const facultyMasterDefaults = {
       ),
       profile(
         'Dr. Shishir Vahia',
-        'https://vsmedu.com/wp-content/uploads/2025/03/simir.jpg',
+        '/wp-content/uploads/2025/03/simir.jpg',
         'AI & Marketing',
         '17 years',
         'AVP Marketing & Industrial Relations, Sage IT Inc. USA',
@@ -168,7 +168,7 @@ export const facultyMasterDefaults = {
       ),
       profile(
         'Prof. Ami Upadhyaya',
-        'https://vsmedu.com/wp-content/uploads/2025/06/Ami-Upadhyaya.jpeg',
+        '/wp-content/uploads/2025/06/Ami-Upadhyaya.jpeg',
         'Human Resource & People Connect',
         '18 years',
         'Founder, HRpreneurs',

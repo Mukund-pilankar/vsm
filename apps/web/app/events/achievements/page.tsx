@@ -15,9 +15,9 @@ export default async function AchievementsPage({ searchParams }: { searchParams:
   const intro = cms?.sections.intro;
   const photos = (cms?.masters.photos as { items?: { src?: string; alt?: string; width?: number; height?: number; enabled?: boolean }[] } | undefined)?.items?.filter((item) => item.enabled !== false && item.src) ?? [];
   const defaults = [
-    { src: 'https://vsmedu.com/wp-content/uploads/2026/06/r3-768x960.jpeg', alt: 'Bright Education Visionaries Awards 2025 event photograph 1' },
-    { src: 'https://vsmedu.com/wp-content/uploads/2026/06/r2-768x960.jpeg', alt: 'Bright Education Visionaries Awards 2025 event photograph 2' },
-    { src: 'https://vsmedu.com/wp-content/uploads/2026/06/r1.jpeg', alt: 'Bright Education Visionaries Awards 2025 event photograph 3' },
+    { src: '/wp-content/uploads/2026/06/r3-768x960.jpeg', alt: 'Bright Education Visionaries Awards 2025 event photograph 1' },
+    { src: '/wp-content/uploads/2026/06/r2-768x960.jpeg', alt: 'Bright Education Visionaries Awards 2025 event photograph 2' },
+    { src: '/wp-content/uploads/2026/06/r1.jpeg', alt: 'Bright Education Visionaries Awards 2025 event photograph 3' },
   ];
   const { page, pageCount, items: shown } = await paginate(photos.length ? photos : defaults, searchParams, 12);
   return <EventsShell title="Achievements" active="Achievements" cms={cms}><section id="events-list" className={`container ${styles.section} ${styles.achievementsSection}`}>

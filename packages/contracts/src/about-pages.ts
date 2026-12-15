@@ -342,7 +342,7 @@ export const aboutPages = {
         title: 'Student Residence',
         body:
           '<p>Student living is not your everyday life in Mumbai. It\'s your second home. VSM has tied-up with One of the Finest Student Residence providers – Stanza Living, a professionally managed accommodation for students.</p>' +
-          '<p>For further details, refer to the <a href="https://vsmedu.com/wp-content/uploads/2024/09/VSM-AICTE-PGDM-Brochure.pdf" rel="noreferrer">VSM PGDM brochure (PDF)</a>.</p>',
+          '<p>For further details, refer to the <a href="/wp-content/uploads/2024/09/VSM-AICTE-PGDM-Brochure.pdf" rel="noreferrer">VSM PGDM brochure (PDF)</a>.</p>',
       },
     },
     { content: 'Student Residence Content' },
@@ -409,7 +409,7 @@ export const aboutPages = {
         intro: 'Extension of Approval (EOA)',
         description: 'View the official 2026–27 report on the VSM website.',
         linkText: 'Open EOA Report',
-        linkHref: 'https://vsmedu.com/wp-content/uploads/2026/04/EOA-Report-2026-27-1.pdf',
+        linkHref: '/wp-content/uploads/2026/04/EOA-Report-2026-27-1.pdf',
       },
     },
     { report: 'EOA Report' },

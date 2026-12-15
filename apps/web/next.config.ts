@@ -1,6 +1,7 @@
 import type { NextConfig } from 'next';
 import { config as loadEnv } from 'dotenv';
 import { resolve } from 'node:path';
+import { oldBlogSlugs, oldSitePages } from '@vsmedu/contracts/old-site-links';
 
 // The web workspace runs from apps/web; share the root environment file used
 // by the API and admin while preserving variables supplied by the process.
@@ -28,7 +29,11 @@ const config: NextConfig = {
   transpilePackages: ['@vsmedu/contracts'],
   async redirects() {
     // The Full-time / Visiting faculty pages were merged back into /faculty/.
-    return ['full-time-faculty', 'visiting-faculty'].map((slug) => ({ source: `/faculty/${slug}`, destination: '/faculty/', permanent: true }));
+    const faculty = ['full-time-faculty', 'visiting-faculty'].map((slug) => ({ source: `/faculty/${slug}`, destination: '/faculty/', permanent: true }));
+    // Addresses of the old WordPress site, still used by search engines and bookmarks.
+    const movedPages = Object.entries(oldSitePages).map(([source, destination]) => ({ source, destination, permanent: true }));
+    const blogPosts = oldBlogSlugs.map((slug) => ({ source: `/${slug}`, destination: `/blogs/${slug}/`, permanent: true }));
+    return [...faculty, ...movedPages, ...blogPosts];
   },
   async rewrites() {
     return [

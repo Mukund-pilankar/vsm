@@ -274,7 +274,7 @@ export const homeDefaults = {
         "href": "tel:+917304343460"
       }
     ],
-    "brochureHref": "https://vsmedu.com/wp-content/uploads/2024/09/VSM-AICTE-PGDM-Brochure.pdf",
+    "brochureHref": "/wp-content/uploads/2024/09/VSM-AICTE-PGDM-Brochure.pdf",
     "departmentContacts": [
       {
         "label": "For Recruiters",

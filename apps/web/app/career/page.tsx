@@ -27,7 +27,7 @@ export default async function CareerPage() {
   const slide = { ...academicsHero, ...(heroMaster?.items?.[0] ?? {}), title: cmsString(heroMaster?.items?.[0]?.title, 'Start your career with VSM'), subtitle: cmsString(heroMaster?.items?.[0]?.subtitle, 'VSM Career Opportunities') };
   const breadcrumbSection = cms?.sections.hero as { breadcrumb?: { label: string; href?: string }[] } | undefined;
   const application = cms?.sections.application;
-  const image = cmsImage(application?.image, { src: 'https://vsmedu.com/wp-content/uploads/2025/11/2150917138.jpg', alt: 'Professionals collaborating in a modern workplace', width: 800, height: 1000 } satisfies CmsImage);
+  const image = cmsImage(application?.image, { src: '/wp-content/uploads/2025/11/2150917138.jpg', alt: 'Professionals collaborating in a modern workplace', width: 800, height: 1000 } satisfies CmsImage);
   const cta = cms?.sections.cta as unknown as HomeContent['cta'] | undefined;
 
   return (

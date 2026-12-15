@@ -9,7 +9,7 @@ export const careerPages = {
     sections: {
       hero: { breadcrumb: [{ label: 'Home', href: '/' }, { label: 'Career', href: '' }] },
       application: {
-        image: { src: 'https://vsmedu.com/wp-content/uploads/2025/11/2150917138.jpg', alt: 'Professionals collaborating in a modern workplace', width: 800, height: 1000 },
+        image: { src: '/wp-content/uploads/2025/11/2150917138.jpg', alt: 'Professionals collaborating in a modern workplace', width: 800, height: 1000 },
         captionEyebrow: 'Build your future',
         captionTitle: 'Grow with VSM',
         formTitle: 'Apply for a position',

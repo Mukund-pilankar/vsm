@@ -18,10 +18,11 @@
                     "./about-pages": "./dist/about-pages.js",
                     "./career-page": "./dist/career-page.js",
                     "./blogs": "./dist/blogs.js",
-                    "./seo": "./dist/seo.js"
+                    "./seo": "./dist/seo.js",
+                    "./old-site-links": "./dist/old-site-links.js"
                 },
     "types":  "./dist/index.d.ts",
-    "typesVersions": { "*": { "home": ["dist/home.d.ts"], "footer": ["dist/footer.d.ts"], "academics": ["dist/academics.d.ts"], "academics-aima": ["dist/academics-aima.d.ts"], "academics-specialisations": ["dist/academics-specialisations.d.ts"], "academics-faculty": ["dist/academics-faculty.d.ts"], "admissions": ["dist/admissions.d.ts"], "placements": ["dist/placements.d.ts"], "events": ["dist/events.d.ts"], "site-pages": ["dist/site-pages.d.ts"], "about-pages": ["dist/about-pages.d.ts"], "career-page": ["dist/career-page.d.ts"], "blogs": ["dist/blogs.d.ts"], "seo": ["dist/seo.d.ts"] } },
+    "typesVersions": { "*": { "home": ["dist/home.d.ts"], "footer": ["dist/footer.d.ts"], "academics": ["dist/academics.d.ts"], "academics-aima": ["dist/academics-aima.d.ts"], "academics-specialisations": ["dist/academics-specialisations.d.ts"], "academics-faculty": ["dist/academics-faculty.d.ts"], "admissions": ["dist/admissions.d.ts"], "placements": ["dist/placements.d.ts"], "events": ["dist/events.d.ts"], "site-pages": ["dist/site-pages.d.ts"], "about-pages": ["dist/about-pages.d.ts"], "career-page": ["dist/career-page.d.ts"], "blogs": ["dist/blogs.d.ts"], "seo": ["dist/seo.d.ts"], "old-site-links": ["dist/old-site-links.d.ts"] } },
     "scripts":  {
                     "build":  "tsc -p tsconfig.json"
                 },

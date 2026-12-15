@@ -8,7 +8,7 @@
     "prebuild": "npm run db:generate --prefix ../.. && npm run build --workspace=@vsmedu/contracts --prefix ../..",
     "build": "tsc -p tsconfig.json",
     "start": "node dist/server.js",
-    "test": "tsx --test src/app.test.ts src/security/session.test.ts src/security/collection-changes.test.ts src/config/env.test.ts src/modules/enquiries/application.schema.test.ts src/modules/enquiries/general-enquiry.schema.test.ts"
+    "test": "tsx --test src/app.test.ts src/security/session.test.ts src/security/collection-changes.test.ts src/config/env.test.ts src/modules/content/old-site-links.test.ts src/modules/enquiries/application.schema.test.ts src/modules/enquiries/general-enquiry.schema.test.ts"
   },
   "dependencies": {
     "@prisma/client": "^6.19.0",

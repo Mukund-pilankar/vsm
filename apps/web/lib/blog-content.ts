@@ -2,6 +2,7 @@ import 'server-only';
 import legacyArticles from '@/content/blogs.json';
 import type { BlogPostRecord } from '@vsmedu/contracts/blogs';
 import { blogPages } from '@vsmedu/contracts/blogs';
+import { localizeOldSiteText } from '@vsmedu/contracts/old-site-links';
 
 export type BlogDetailPageSettings = {
   links: typeof blogPages.detail.sections.links;
@@ -67,7 +68,7 @@ function articleFromLegacy(post: LegacyArticle): BlogArticle {
     slug: post.slug,
     title: post.title,
     excerpt: `<p>${plainText(post.content).slice(0, 320)}</p>`,
-    body: post.content,
+    body: localizeOldSiteText(post.content),
     image: imagePath(post.image),
     imageAlt: post.title,
     categories: post.categories,

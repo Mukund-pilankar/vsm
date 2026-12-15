@@ -144,7 +144,7 @@ export const eventsPages = {
           ['r2-768x960.jpeg', 'Bright Education Visionaries Awards 2025 – event photograph 2'],
           ['r1.jpeg', 'Bright Education Visionaries Awards 2025 – event photograph 3'],
         ] as [string, string][]).map(([file, alt]): EventsPhotoItem => ({
-          src: `https://vsmedu.com/wp-content/uploads/2026/06/${file}`,
+          src: `/wp-content/uploads/2026/06/${file}`,
           alt,
           width: 768,
           height: 960,
@@ -334,7 +334,7 @@ export const eventsPages = {
         ] as [string, string, string][]).map(([title, role, file]): EventsVideoItem => ({
           title,
           role,
-          videoUrl: `https://vsmedu.com/wp-content/uploads/2025/09/${file}`,
+          videoUrl: `/wp-content/uploads/2025/09/${file}`,
           enabled: true,
         })),
       },

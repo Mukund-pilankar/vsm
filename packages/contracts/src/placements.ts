@@ -73,7 +73,7 @@ const altFromFile = (file: string) => file.replace(/[_-]/g, ' ').replace(/\.[^.]
 const record = (src: string, alt: string): PlacementImageItem => ({ src, alt, width: 724, height: 1024, enabled: true });
 
 const currentRecordItems = ['s1-724x1024.jpeg', 's2-724x1024.jpeg', 's3-724x1024.jpeg'].map((file, index) =>
-  record(`https://vsmedu.com/wp-content/uploads/2026/06/${file}`, `Summer internship placement record ${index + 1}, PGDM batch 2025–27`)
+  record(`/wp-content/uploads/2026/06/${file}`, `Summer internship placement record ${index + 1}, PGDM batch 2025–27`)
 );
 
 const batch2022PlacementItems = [
@@ -81,12 +81,12 @@ const batch2022PlacementItems = [
   'NANDESH-ANIL-RINGE_Post.jpg', 'PRASHANT-SHASHIMOHAN-JHA_Post_V02.jpg', 'ROHAN-NAIR_Post.jpg',
   'SABEENA-ANSARI_Post_V02.jpg', 'SHUBHAM-MANDEWARIYA_Post.jpg', 'SIDDHA-DINKAR-PERVI_Post_V02.jpg',
   'Samruddhi-Kanade.jpg', 'Siddha-Pervi.jpg', 'YASHASHREE-WAGLE_Post_V02.jpg', 'VANSAJ-GUPTA_Post.jpg',
-].map((file) => record(`https://vsmedu.com/wp-content/uploads/2025/03/${file}`, altFromFile(file)));
+].map((file) => record(`/wp-content/uploads/2025/03/${file}`, altFromFile(file)));
 
 const batch2022InternshipItems = [
   'Internship_Prashant-Chavan.jpg', 'Internship_Nandesh-Ringe.jpg', 'Internship_Kalpesh-Suthar.jpg',
   'Internship_Binit-Kushwaha.jpg', 'Final-Placement_Sudha-Konar.jpg', 'Internship_Prashant-Jha.jpg',
-].map((file) => record(`https://vsmedu.com/wp-content/uploads/2024/04/${file}`, altFromFile(file)));
+].map((file) => record(`/wp-content/uploads/2024/04/${file}`, altFromFile(file)));
 
 
 const HERO_LABEL = 'Page Banner Breadcrumb';

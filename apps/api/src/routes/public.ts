@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { localizeOldSiteContent } from '@vsmedu/contracts/old-site-links';
 import { readSliderVisibility } from '../modules/content/slider-visibility.service.js';
 import { readCommonSlides } from '../modules/content/common-slides.service.js';
 import { readPublicGallery } from '../modules/content/gallery.service.js';
@@ -24,6 +25,15 @@ import {
 } from '../modules/enquiries/enquiries.controller.js';
 
 export const publicRouter = Router();
+// Content saved with links to the old WordPress site is served with this website's own paths.
+// SEO output is left alone: canonical links and sitemaps need full addresses.
+publicRouter.use((req, res, next) => {
+  if (req.method === 'GET' && !req.path.startsWith('/seo')) {
+    const json = res.json.bind(res);
+    res.json = (body) => json(localizeOldSiteContent(body));
+  }
+  next();
+});
 publicRouter.get('/common-slides/:scope', async (req, res) => { res.setHeader('Cache-Control', 'no-store'); res.json({ data: await readCommonSlides(String(req.params.scope)) }); });
 publicRouter.get('/gallery/:page', async (req, res) => { res.setHeader('Cache-Control', 'no-store'); res.json({ data: await readPublicGallery(String(req.params.page)) }); });
 publicRouter.get('/slider-visibility/:master', async (req, res) => { res.setHeader('Cache-Control', 'no-store'); res.json({ data: await readSliderVisibility(String(req.params.master)) }); });

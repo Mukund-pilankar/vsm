@@ -14,7 +14,7 @@ export const recruiterAssets: PlacementAsset[] = [
   ['Club Mahindra', 'Artboard-9.jpg'], ['DCB Bank', 'Artboard-10.jpg'], ['easiloan', 'Artboard-12.jpg'],
   ['Expertrons Inspire Success', 'Artboard-13.jpg'], ['ImpactGuru', 'Artboard-15.jpg'], ['Jaro Education', 'Artboard-17.jpg'],
   ['K11 School of Fitness Sciences', 'Artboard-18.jpg'], ['Kotak Securities', 'Artboard-20.jpg'],
-].map(([alt, file]) => ({ alt, src: `https://vsmedu.com/wp-content/uploads/2024/01/${file}` }));
+].map(([alt, file]) => ({ alt, src: `/wp-content/uploads/2024/01/${file}` }));
 
 export const placementBatches = [
   { label: 'PGDM 2022–24 Batch', href: '/placements/placement-records/pgdm-2022-24-batch/' },
@@ -24,7 +24,7 @@ export const placementBatches = [
 export const currentBatchInternshipAssets: PlacementAsset[] = [
   's1-724x1024.jpeg', 's2-724x1024.jpeg', 's3-724x1024.jpeg',
 ].map((file, index) => ({
-  src: `https://vsmedu.com/wp-content/uploads/2026/06/${file}`,
+  src: `/wp-content/uploads/2026/06/${file}`,
   alt: `Summer internship placement record ${index + 1}, PGDM batch 2025–27`,
 }));
 
@@ -33,12 +33,12 @@ export const batch2022PlacementAssets: PlacementAsset[] = [
   'NANDESH-ANIL-RINGE_Post.jpg', 'PRASHANT-SHASHIMOHAN-JHA_Post_V02.jpg', 'ROHAN-NAIR_Post.jpg',
   'SABEENA-ANSARI_Post_V02.jpg', 'SHUBHAM-MANDEWARIYA_Post.jpg', 'SIDDHA-DINKAR-PERVI_Post_V02.jpg',
   'Samruddhi-Kanade.jpg', 'Siddha-Pervi.jpg', 'YASHASHREE-WAGLE_Post_V02.jpg', 'VANSAJ-GUPTA_Post.jpg',
-].map((file) => ({ src: `https://vsmedu.com/wp-content/uploads/2025/03/${file}`, alt: file.replace(/[_-]/g, ' ').replace(/\.[^.]+$/, '') }));
+].map((file) => ({ src: `/wp-content/uploads/2025/03/${file}`, alt: file.replace(/[_-]/g, ' ').replace(/\.[^.]+$/, '') }));
 
 export const batch2022InternshipAssets: PlacementAsset[] = [
   'Internship_Prashant-Chavan.jpg', 'Internship_Nandesh-Ringe.jpg', 'Internship_Kalpesh-Suthar.jpg',
   'Internship_Binit-Kushwaha.jpg', 'Final-Placement_Sudha-Konar.jpg', 'Internship_Prashant-Jha.jpg',
-].map((file) => ({ src: `https://vsmedu.com/wp-content/uploads/2024/04/${file}`, alt: file.replace(/[_-]/g, ' ').replace(/\.[^.]+$/, '') }));
+].map((file) => ({ src: `/wp-content/uploads/2024/04/${file}`, alt: file.replace(/[_-]/g, ' ').replace(/\.[^.]+$/, '') }));
 
 export const batch2022Highlights = [
   ['100%', 'Internship Placement Percentage'], ['90', 'Number of Companies Participated'],
