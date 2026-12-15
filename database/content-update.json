@@ -1,0 +1,789 @@
+{
+  "media": [
+    {
+      "storageKey": "home/b955ba24-92b1-40ca-b29b-3207485a03f8.pdf",
+      "originalName": "VSM-AICTE-PGDM-Brochure.pdf",
+      "mimeType": "application/pdf",
+      "byteSize": 6095690,
+      "scanStatus": "VALIDATED",
+      "createdAt": "2026-12-14 13:10:32.722"
+    }
+  ],
+  "settings": [
+    {
+      "key": "events.student-bytes.master-videos",
+      "isPublic": true,
+      "baseUpdatedAt": null,
+      "updatedAt": "2026-12-11 11:27:35.004",
+      "value": {
+        "items": [
+          {
+            "title": "Student name",
+            "role": "PGDM 1st Year",
+            "videoUrl": "https://www.youtube.com/watch?v=R3GfuzLMPkA",
+            "enabled": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "events.vsm-warriors.teams",
+      "isPublic": true,
+      "baseUpdatedAt": null,
+      "updatedAt": "2026-12-14 05:40:52.414",
+      "value": {
+        "title": "The Five Teams",
+        "items": [
+          {
+            "name": "Titans",
+            "winner": false
+          },
+          {
+            "name": "Veltrix",
+            "winner": false
+          },
+          {
+            "name": "Pioneers",
+            "winner": false
+          },
+          {
+            "name": "Nexus",
+            "winner": true
+          },
+          {
+            "name": "Phoenix",
+            "winner": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "global.enquiry",
+      "isPublic": true,
+      "baseUpdatedAt": "2026-12-14 10:01:38.624",
+      "updatedAt": "2026-12-14 13:10:40.327",
+      "value": {
+        "title": "Enquire Now",
+        "eyebrow": "Download Brochure",
+        "addressLabel": "Address",
+        "contactLabel": "Contact",
+        "openTimeLabel": "Open Time",
+        "socialLabel": "Stay Connected",
+        "consentText": "I agree to receive more information about the PGDM programme of VSM via call, email, SMS and WhatsApp.",
+        "addressTitle": "Valia School of Management",
+        "address": "5th Floor, Valia College Building, Cosmopolitan Education Society Road, Andheri & D. N. Nagar Metro Station, Andheri (West), Mumbai – 400 053.",
+        "openTime": [
+          "Monday – Saturday:",
+          "10:00 AM – 06:00 PM"
+        ],
+        "phones": [
+          {
+            "label": "73043 43478",
+            "href": "tel:+917304343478"
+          },
+          {
+            "label": "73043 43460",
+            "href": "tel:+917304343460"
+          }
+        ],
+        "brochureHref": "/cms-media/b955ba24-92b1-40ca-b29b-3207485a03f8.pdf",
+        "departmentContacts": [
+          {
+            "label": "For Recruiters",
+            "person": "Mr. Daeevessh Jaisar (Head – Placement)",
+            "phone": "88283 01174",
+            "email": "placement@vsmedu.in",
+            "pagePath": "/connect-with-us"
+          }
+        ]
+      }
+    },
+    {
+      "key": "home.enquiry",
+      "isPublic": true,
+      "baseUpdatedAt": "2026-12-14 10:01:38.630",
+      "updatedAt": "2026-12-14 13:10:40.330",
+      "value": {
+        "title": "Enquire Now",
+        "eyebrow": "Download Brochure",
+        "addressLabel": "Address",
+        "contactLabel": "Contact",
+        "openTimeLabel": "Open Time",
+        "socialLabel": "Stay Connected",
+        "consentText": "I agree to receive more information about the PGDM programme of VSM via call, email, SMS and WhatsApp.",
+        "addressTitle": "Valia School of Management",
+        "address": "5th Floor, Valia College Building, Cosmopolitan Education Society Road, Andheri & D. N. Nagar Metro Station, Andheri (West), Mumbai – 400 053.",
+        "openTime": [
+          "Monday – Saturday:",
+          "10:00 AM – 06:00 PM"
+        ],
+        "phones": [
+          {
+            "label": "73043 43478",
+            "href": "tel:+917304343478"
+          },
+          {
+            "label": "73043 43460",
+            "href": "tel:+917304343460"
+          }
+        ],
+        "brochureHref": "/cms-media/b955ba24-92b1-40ca-b29b-3207485a03f8.pdf",
+        "departmentContacts": [
+          {
+            "label": "For Recruiters",
+            "person": "Mr. Daeevessh Jaisar (Head – Placement)",
+            "phone": "88283 01174",
+            "email": "placement@vsmedu.in",
+            "pagePath": "/connect-with-us"
+          }
+        ]
+      }
+    },
+    {
+      "key": "home.marquee",
+      "isPublic": true,
+      "baseUpdatedAt": "2026-12-14 10:34:07.484",
+      "updatedAt": "2026-12-14 11:52:37.043",
+      "value": {
+        "items": [
+          {
+            "text": "Valia School of Management",
+            "highlight": false,
+            "imageSrc": "/images/brand/vsm-emblem.png"
+          },
+          {
+            "text": "Discover",
+            "highlight": true,
+            "imageSrc": ""
+          },
+          {
+            "text": "Learn",
+            "highlight": false,
+            "imageSrc": ""
+          },
+          {
+            "text": "Lead",
+            "highlight": true,
+            "imageSrc": ""
+          },
+          {
+            "text": "Innovate",
+            "highlight": false,
+            "imageSrc": ""
+          },
+          {
+            "text": "Grow",
+            "highlight": false,
+            "imageSrc": ""
+          }
+        ]
+      }
+    },
+    {
+      "key": "home.master-recruiters",
+      "isPublic": true,
+      "baseUpdatedAt": "2026-11-18 07:26:45.642",
+      "updatedAt": "2026-12-11 08:07:05.190",
+      "value": {
+        "items": [
+          {
+            "src": "/images/figma/recruiter-dcb.webp",
+            "alt": "DCB Bank",
+            "width": 436,
+            "height": 180,
+            "enabled": true
+          },
+          {
+            "src": "/images/figma/recruiter-12.webp",
+            "alt": "Cielo Systems",
+            "width": 201,
+            "height": 90,
+            "enabled": true
+          },
+          {
+            "src": "/images/figma/recruiter-cargosol.webp",
+            "alt": "Cargosol",
+            "width": 442,
+            "height": 150,
+            "enabled": true
+          },
+          {
+            "src": "/images/figma/recruiter-clubmahindra.webp",
+            "alt": "Club Mahindra",
+            "width": 474,
+            "height": 172,
+            "enabled": true
+          },
+          {
+            "src": "/images/figma/recruiter-aircon.webp",
+            "alt": "Airconditioning",
+            "width": 390,
+            "height": 214,
+            "enabled": true
+          },
+          {
+            "src": "/cms-media/020b4799-b973-49a2-bfd5-8bc34111b070.webp",
+            "alt": "Easiloan",
+            "width": 218,
+            "height": 90,
+            "enabled": true,
+            "pages": [
+              "home",
+              "aicte",
+              "aima",
+              "financial-management-specialisation",
+              "mba-pgdm-in-human-resources-mumbai",
+              "mba-in-marketing-mumbai",
+              "pgdm-in-business-analytics-mumbai",
+              "operations-and-supply-chain-management-specialisation"
+            ]
+          },
+          {
+            "src": "/cms-media/8c4d3589-50f6-4876-93ec-21039b8e57b6.webp",
+            "alt": "IIFL",
+            "width": 218,
+            "height": 90,
+            "enabled": true,
+            "pages": [
+              "home",
+              "aicte",
+              "aima",
+              "financial-management-specialisation",
+              "mba-pgdm-in-human-resources-mumbai",
+              "mba-in-marketing-mumbai",
+              "pgdm-in-business-analytics-mumbai",
+              "operations-and-supply-chain-management-specialisation"
+            ]
+          },
+          {
+            "src": "/cms-media/5e56ec02-5fa9-4ca0-bd97-63e93e5a2b9e.webp",
+            "alt": "Indusind",
+            "width": 218,
+            "height": 90,
+            "enabled": true,
+            "pages": [
+              "home",
+              "aicte",
+              "aima",
+              "financial-management-specialisation",
+              "mba-pgdm-in-human-resources-mumbai",
+              "mba-in-marketing-mumbai",
+              "pgdm-in-business-analytics-mumbai",
+              "operations-and-supply-chain-management-specialisation"
+            ]
+          },
+          {
+            "src": "/cms-media/05daeb9b-a156-4cbd-8e0b-34e3ddd4ca7a.webp",
+            "alt": "Kantar",
+            "width": 218,
+            "height": 90,
+            "enabled": true,
+            "pages": [
+              "home",
+              "aicte",
+              "aima",
+              "financial-management-specialisation",
+              "mba-pgdm-in-human-resources-mumbai",
+              "mba-in-marketing-mumbai",
+              "pgdm-in-business-analytics-mumbai",
+              "operations-and-supply-chain-management-specialisation"
+            ]
+          },
+          {
+            "src": "/cms-media/ab39f3fc-ee54-4b03-b758-8229ff92aa0c.webp",
+            "alt": "exp",
+            "width": 218,
+            "height": 90,
+            "enabled": true,
+            "pages": [
+              "home",
+              "aicte",
+              "aima",
+              "financial-management-specialisation",
+              "mba-pgdm-in-human-resources-mumbai",
+              "mba-in-marketing-mumbai",
+              "pgdm-in-business-analytics-mumbai",
+              "operations-and-supply-chain-management-specialisation"
+            ]
+          },
+          {
+            "src": "/cms-media/e1394d8b-b89f-4c7c-ae25-59f71525db43.webp",
+            "alt": "ninty",
+            "width": 218,
+            "height": 90,
+            "enabled": true,
+            "pages": [
+              "home",
+              "aicte",
+              "aima",
+              "financial-management-specialisation",
+              "mba-pgdm-in-human-resources-mumbai",
+              "mba-in-marketing-mumbai",
+              "pgdm-in-business-analytics-mumbai",
+              "operations-and-supply-chain-management-specialisation"
+            ]
+          },
+          {
+            "src": "/cms-media/67166f57-7ed2-416c-b6c7-3fea2e0a271f.webp",
+            "alt": "blue star",
+            "width": 218,
+            "height": 90,
+            "enabled": true,
+            "pages": [
+              "home",
+              "aicte",
+              "aima",
+              "financial-management-specialisation",
+              "mba-pgdm-in-human-resources-mumbai",
+              "mba-in-marketing-mumbai",
+              "pgdm-in-business-analytics-mumbai",
+              "operations-and-supply-chain-management-specialisation"
+            ]
+          },
+          {
+            "src": "/cms-media/55e92e36-4bfc-4563-a1e8-130efc58ecda.webp",
+            "alt": "axis bank",
+            "width": 218,
+            "height": 90,
+            "enabled": true,
+            "pages": [
+              "home",
+              "aicte",
+              "aima",
+              "financial-management-specialisation",
+              "mba-pgdm-in-human-resources-mumbai",
+              "mba-in-marketing-mumbai",
+              "pgdm-in-business-analytics-mumbai",
+              "operations-and-supply-chain-management-specialisation"
+            ]
+          },
+          {
+            "src": "/cms-media/babc5045-1361-4d06-a916-f55d08d52d26.webp",
+            "alt": "Au bank",
+            "width": 218,
+            "height": 90,
+            "enabled": true,
+            "pages": [
+              "home",
+              "aicte",
+              "aima",
+              "financial-management-specialisation",
+              "mba-pgdm-in-human-resources-mumbai",
+              "mba-in-marketing-mumbai",
+              "pgdm-in-business-analytics-mumbai",
+              "operations-and-supply-chain-management-specialisation"
+            ]
+          },
+          {
+            "src": "/cms-media/fe9816ee-f845-4ff4-8953-6ceb9e24d387.webp",
+            "alt": "ansr",
+            "width": 218,
+            "height": 90,
+            "enabled": true,
+            "pages": [
+              "home",
+              "aicte",
+              "aima",
+              "financial-management-specialisation",
+              "mba-pgdm-in-human-resources-mumbai",
+              "mba-in-marketing-mumbai",
+              "pgdm-in-business-analytics-mumbai",
+              "operations-and-supply-chain-management-specialisation"
+            ]
+          },
+          {
+            "src": "/cms-media/f3c3db59-d468-48dd-9a3e-6ca296d9d4cc.webp",
+            "alt": "o2",
+            "width": 218,
+            "height": 90,
+            "enabled": true,
+            "pages": [
+              "home",
+              "aicte",
+              "aima",
+              "financial-management-specialisation",
+              "mba-pgdm-in-human-resources-mumbai",
+              "mba-in-marketing-mumbai",
+              "pgdm-in-business-analytics-mumbai",
+              "operations-and-supply-chain-management-specialisation"
+            ]
+          },
+          {
+            "src": "/cms-media/fc2300af-f15a-4f56-88f1-6280543f819a.webp",
+            "alt": "kotak",
+            "width": 218,
+            "height": 90,
+            "enabled": true,
+            "pages": [
+              "home",
+              "aicte",
+              "aima",
+              "financial-management-specialisation",
+              "mba-pgdm-in-human-resources-mumbai",
+              "mba-in-marketing-mumbai",
+              "pgdm-in-business-analytics-mumbai",
+              "operations-and-supply-chain-management-specialisation"
+            ]
+          },
+          {
+            "src": "/cms-media/972b209d-2508-4442-ae0c-5b89ae507175.webp",
+            "alt": "KII",
+            "width": 218,
+            "height": 90,
+            "enabled": true,
+            "pages": [
+              "home",
+              "aicte",
+              "aima",
+              "financial-management-specialisation",
+              "mba-pgdm-in-human-resources-mumbai",
+              "mba-in-marketing-mumbai",
+              "pgdm-in-business-analytics-mumbai",
+              "operations-and-supply-chain-management-specialisation"
+            ]
+          },
+          {
+            "src": "/cms-media/1685442d-b619-4cec-bcdf-7f63b21c7c63.webp",
+            "alt": "Jaro",
+            "width": 218,
+            "height": 90,
+            "enabled": true,
+            "pages": [
+              "home",
+              "aicte",
+              "aima",
+              "financial-management-specialisation",
+              "mba-pgdm-in-human-resources-mumbai",
+              "mba-in-marketing-mumbai",
+              "pgdm-in-business-analytics-mumbai",
+              "operations-and-supply-chain-management-specialisation"
+            ]
+          },
+          {
+            "src": "/cms-media/b795d625-2a5e-4d7e-ad4b-6532777ed7d7.webp",
+            "alt": "imp",
+            "width": 218,
+            "height": 90,
+            "enabled": true,
+            "pages": [
+              "home",
+              "aicte",
+              "aima",
+              "financial-management-specialisation",
+              "mba-pgdm-in-human-resources-mumbai",
+              "mba-in-marketing-mumbai",
+              "pgdm-in-business-analytics-mumbai",
+              "operations-and-supply-chain-management-specialisation"
+            ]
+          },
+          {
+            "src": "/cms-media/c7e5790b-b0ac-4dd8-85da-f3e3163a53a0.webp",
+            "alt": "lt",
+            "width": 218,
+            "height": 90,
+            "enabled": true,
+            "pages": [
+              "home",
+              "aicte",
+              "aima",
+              "financial-management-specialisation",
+              "mba-pgdm-in-human-resources-mumbai",
+              "mba-in-marketing-mumbai",
+              "operations-and-supply-chain-management-specialisation",
+              "pgdm-in-business-analytics-mumbai"
+            ]
+          },
+          {
+            "src": "/cms-media/6b441813-2a78-4d64-8a84-95ecd6517ebe.webp",
+            "alt": "navio",
+            "width": 218,
+            "height": 90,
+            "enabled": true,
+            "pages": [
+              "home",
+              "aicte",
+              "aima",
+              "financial-management-specialisation",
+              "mba-pgdm-in-human-resources-mumbai",
+              "mba-in-marketing-mumbai",
+              "pgdm-in-business-analytics-mumbai",
+              "operations-and-supply-chain-management-specialisation"
+            ]
+          },
+          {
+            "src": "/cms-media/80372022-0de2-4dca-8ce2-dee2b65438e0.webp",
+            "alt": "pin",
+            "width": 218,
+            "height": 90,
+            "enabled": true,
+            "pages": [
+              "home",
+              "aicte",
+              "aima",
+              "financial-management-specialisation",
+              "mba-pgdm-in-human-resources-mumbai",
+              "mba-in-marketing-mumbai",
+              "pgdm-in-business-analytics-mumbai",
+              "operations-and-supply-chain-management-specialisation"
+            ]
+          },
+          {
+            "src": "/cms-media/8997d276-629c-4b18-bf26-21d2bc6060ac.webp",
+            "alt": "pcloud",
+            "width": 218,
+            "height": 90,
+            "enabled": true,
+            "pages": [
+              "home",
+              "aicte",
+              "aima",
+              "financial-management-specialisation",
+              "mba-pgdm-in-human-resources-mumbai",
+              "mba-in-marketing-mumbai",
+              "pgdm-in-business-analytics-mumbai",
+              "operations-and-supply-chain-management-specialisation"
+            ]
+          },
+          {
+            "src": "/cms-media/3da9adf7-3567-49aa-8b62-5179409ce838.webp",
+            "alt": "propertypistol",
+            "width": 218,
+            "height": 90,
+            "enabled": true,
+            "pages": [
+              "home",
+              "aicte",
+              "aima",
+              "financial-management-specialisation",
+              "mba-pgdm-in-human-resources-mumbai",
+              "mba-in-marketing-mumbai",
+              "pgdm-in-business-analytics-mumbai",
+              "operations-and-supply-chain-management-specialisation"
+            ]
+          },
+          {
+            "src": "/cms-media/33f63f57-4bbf-4475-9521-ddc4e8b12ad0.webp",
+            "alt": "prs",
+            "width": 218,
+            "height": 90,
+            "enabled": true,
+            "pages": [
+              "home",
+              "aicte",
+              "aima",
+              "financial-management-specialisation",
+              "mba-pgdm-in-human-resources-mumbai",
+              "mba-in-marketing-mumbai",
+              "pgdm-in-business-analytics-mumbai",
+              "operations-and-supply-chain-management-specialisation"
+            ]
+          },
+          {
+            "src": "/cms-media/a53390dd-304e-45d5-b035-13d6a9952dfc.webp",
+            "alt": "sbi",
+            "width": 218,
+            "height": 90,
+            "enabled": true,
+            "pages": [
+              "home",
+              "aicte",
+              "aima",
+              "financial-management-specialisation",
+              "mba-pgdm-in-human-resources-mumbai",
+              "mba-in-marketing-mumbai",
+              "pgdm-in-business-analytics-mumbai",
+              "operations-and-supply-chain-management-specialisation"
+            ]
+          },
+          {
+            "src": "/cms-media/671205d1-5816-4cf1-a81a-31e65db2754f.webp",
+            "alt": "",
+            "width": 218,
+            "height": 90,
+            "enabled": true,
+            "pages": [
+              "home",
+              "aicte",
+              "aima",
+              "financial-management-specialisation",
+              "mba-pgdm-in-human-resources-mumbai",
+              "mba-in-marketing-mumbai",
+              "pgdm-in-business-analytics-mumbai",
+              "operations-and-supply-chain-management-specialisation"
+            ]
+          },
+          {
+            "src": "/cms-media/d8f28035-d267-4bae-8c3c-802d7615adce.webp",
+            "alt": "7",
+            "width": 218,
+            "height": 90,
+            "enabled": true,
+            "pages": [
+              "home",
+              "aicte",
+              "aima",
+              "financial-management-specialisation",
+              "mba-pgdm-in-human-resources-mumbai",
+              "mba-in-marketing-mumbai",
+              "pgdm-in-business-analytics-mumbai",
+              "operations-and-supply-chain-management-specialisation"
+            ]
+          },
+          {
+            "src": "/cms-media/235494d3-039d-4eeb-b561-26a652ca2adb.webp",
+            "alt": "skill",
+            "width": 218,
+            "height": 90,
+            "enabled": true,
+            "pages": [
+              "home",
+              "aicte",
+              "aima",
+              "financial-management-specialisation",
+              "mba-pgdm-in-human-resources-mumbai",
+              "mba-in-marketing-mumbai",
+              "pgdm-in-business-analytics-mumbai",
+              "operations-and-supply-chain-management-specialisation"
+            ]
+          },
+          {
+            "src": "/cms-media/de8a62a8-ccd7-4359-9ad7-8f2bf1816694.webp",
+            "alt": "c",
+            "width": 218,
+            "height": 90,
+            "enabled": true,
+            "pages": [
+              "home",
+              "aicte",
+              "aima",
+              "financial-management-specialisation",
+              "mba-pgdm-in-human-resources-mumbai",
+              "mba-in-marketing-mumbai",
+              "pgdm-in-business-analytics-mumbai",
+              "operations-and-supply-chain-management-specialisation"
+            ]
+          },
+          {
+            "src": "/cms-media/3ff467fd-e9f9-4c2e-808d-ac6eb1c3742b.webp",
+            "alt": "toppr",
+            "width": 218,
+            "height": 90,
+            "enabled": true,
+            "pages": [
+              "home",
+              "aicte",
+              "aima",
+              "financial-management-specialisation",
+              "mba-pgdm-in-human-resources-mumbai",
+              "mba-in-marketing-mumbai",
+              "pgdm-in-business-analytics-mumbai",
+              "operations-and-supply-chain-management-specialisation"
+            ]
+          },
+          {
+            "src": "/cms-media/928152bf-166f-4596-805a-ae10c77865a5.webp",
+            "alt": "us",
+            "width": 218,
+            "height": 90,
+            "enabled": true,
+            "pages": [
+              "home",
+              "aicte",
+              "aima",
+              "financial-management-specialisation",
+              "mba-pgdm-in-human-resources-mumbai",
+              "mba-in-marketing-mumbai",
+              "pgdm-in-business-analytics-mumbai",
+              "operations-and-supply-chain-management-specialisation"
+            ]
+          },
+          {
+            "src": "/cms-media/21321be4-fd9a-4c73-9d72-2b1f1d12795b.webp",
+            "alt": "ufbr",
+            "width": 218,
+            "height": 90,
+            "enabled": true,
+            "pages": [
+              "home",
+              "aicte",
+              "aima",
+              "financial-management-specialisation",
+              "mba-pgdm-in-human-resources-mumbai",
+              "mba-in-marketing-mumbai",
+              "pgdm-in-business-analytics-mumbai",
+              "operations-and-supply-chain-management-specialisation"
+            ]
+          },
+          {
+            "src": "/cms-media/75e1cfc9-6034-4993-be24-b11d04538a3b.webp",
+            "alt": "v",
+            "width": 218,
+            "height": 90,
+            "enabled": true,
+            "pages": [
+              "home",
+              "aicte",
+              "aima",
+              "financial-management-specialisation",
+              "mba-pgdm-in-human-resources-mumbai",
+              "mba-in-marketing-mumbai",
+              "pgdm-in-business-analytics-mumbai",
+              "operations-and-supply-chain-management-specialisation"
+            ]
+          },
+          {
+            "src": "/cms-media/623dc6a4-6473-4e1d-a955-65151544e0fc.webp",
+            "alt": "XL",
+            "width": 218,
+            "height": 90,
+            "enabled": true,
+            "pages": [
+              "home",
+              "aicte",
+              "aima",
+              "financial-management-specialisation",
+              "mba-pgdm-in-human-resources-mumbai",
+              "mba-in-marketing-mumbai",
+              "pgdm-in-business-analytics-mumbai",
+              "operations-and-supply-chain-management-specialisation"
+            ]
+          },
+          {
+            "src": "/cms-media/46266dc0-8ce9-4075-8dee-e405f44d84a3.webp",
+            "alt": "xpress",
+            "width": 218,
+            "height": 90,
+            "enabled": true,
+            "pages": [
+              "home",
+              "aicte",
+              "aima",
+              "financial-management-specialisation",
+              "mba-pgdm-in-human-resources-mumbai",
+              "mba-in-marketing-mumbai",
+              "pgdm-in-business-analytics-mumbai",
+              "operations-and-supply-chain-management-specialisation"
+            ]
+          },
+          {
+            "src": "/cms-media/3e8d8a90-ba67-4796-a0be-1cba9de5a7f0.webp",
+            "alt": "yangpoo",
+            "width": 218,
+            "height": 90,
+            "enabled": true,
+            "pages": [
+              "home",
+              "aicte",
+              "aima",
+              "financial-management-specialisation",
+              "mba-pgdm-in-human-resources-mumbai",
+              "mba-in-marketing-mumbai",
+              "pgdm-in-business-analytics-mumbai",
+              "operations-and-supply-chain-management-specialisation"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
