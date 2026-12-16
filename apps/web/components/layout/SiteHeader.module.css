@@ -221,11 +221,15 @@ button.dropdownLink {
 .submenuChevron { transform: rotate(-90deg); }
 .submenu { top: 0; left: 100%; margin: 0; border-top-width: 0; border-left: 3px solid var(--color-primary); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; opacity: 0; visibility: hidden; transform: translateX(.5rem); }
 .nestedItem:hover > .submenu,
-.nestedItem:focus-within > .submenu,
+.nestedItem:has(:focus-visible) > .submenu,
 .nestedItem > .submenuTrigger[aria-expanded='true'] + .submenu { opacity: 1; visibility: visible; transform: none; }
 /* Only one submenu at a time: while the pointer is over the dropdown, the row under it wins
    over a submenu that is still open from an earlier click or focus. */
 .dropdown:hover > .nestedItem:not(:hover) > .submenu { opacity: 0; visibility: hidden; transform: translateX(.5rem); }
+/* A submenu never outlives its dropdown: otherwise it stays, unseen, over the banner after a
+   click on one of its links and reopens the whole menu when the pointer passes there. */
+.navItem:not([data-open]):not(:hover) > .dropdown .submenu,
+.navItem[data-dismissed] > .dropdown > .nestedItem > .submenu.submenu { visibility: hidden; pointer-events: none; }
 .nestedItem:hover > .submenuTrigger,
 .nestedItem > .submenuTrigger[aria-expanded='true'] { background: var(--color-sky); color: var(--color-primary); }
 .drawerNested { border-bottom: var(--border-width) solid var(--color-border); }

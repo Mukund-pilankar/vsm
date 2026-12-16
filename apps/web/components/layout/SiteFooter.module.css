@@ -254,3 +254,9 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Each contact number on its own line, never broken in the middle */
+.phone {
+  display: block;
+  white-space: nowrap;
+}

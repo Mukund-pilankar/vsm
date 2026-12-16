@@ -262,7 +262,7 @@
 }
 
 .cms-enquiries-view--career .cms-enquiries-table { min-width: 1120px; }
-.cms-enquiries-view--enquiry .cms-enquiries-table { min-width: 1260px; }
+.cms-enquiries-view--enquiry .cms-enquiries-table { min-width: 1350px; }
 .cms-enquiries-view--application .cms-enquiries-table { min-width: 1060px; }
 
 .cms-enquiries-table th {
@@ -316,6 +316,8 @@
 .cms-enquiries-view--application .cms-enquiries-table th:nth-child(8) { width: 90px; }
 .cms-enquiries-view--application .cms-enquiries-table th:nth-child(9) { width: 92px; }
 .cms-enquiries-view .cms-enquiries-table th:nth-last-child(2) { width: 150px; }
+/* Action column: room for both buttons, so they never sit on top of the status */
+.cms-enquiries-view .cms-enquiries-table th:nth-last-child(1) { width: 100px; }
 .cms-enquiries-view .cms-enquiries-table td:nth-last-child(2) { white-space: nowrap; overflow-wrap: normal; }
 
 .cms-enquiries-table th button {

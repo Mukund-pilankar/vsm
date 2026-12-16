@@ -629,7 +629,7 @@ export function EnquiriesPage({
 
                       <td>
                         <span className={`cms-status-pill cms-status-pill--${(item.status || 'NEW').toLowerCase()}`}>
-                          {item.status || 'NEW'}
+                          {(item.status || 'NEW').replace(/_/g, ' ')}
                         </span>
                       </td>
 

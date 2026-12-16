@@ -95,8 +95,8 @@ export function SiteFooter({ logoSrc, contacts }: { logoSrc: string; contacts: F
                   <Icon src={icons.callOutline} />
                 </span>
                 <span>
-                  {phones.map((phone, index) => <span key={`${phone.href}-${phone.label}`}>
-                    {index > 0 && ' | '}<a href={phone.href}>{phone.label}</a>
+                  {phones.map((phone, index) => <span key={`${phone.href}-${phone.label}-${index}`} className={styles.phone}>
+                    <a href={phone.href}>{phone.label}</a>
                   </span>)}
                 </span>
               </li>
