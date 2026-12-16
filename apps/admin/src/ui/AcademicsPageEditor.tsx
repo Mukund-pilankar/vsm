@@ -299,18 +299,29 @@ export function AcademicsPageEditor({
                             <div className="cms-report-upload-details">
                               <strong>{typeof doc.content.linkHref === 'string' && doc.content.linkHref ? doc.content.linkHref.split('/').pop() || 'Current report' : 'No report selected'}</strong>
                               <small>PDF file, up to 20 MB</small>
-                              <label className={`cms-report-upload-button${readOnly ? ' is-disabled' : ''}`}>
-                                {uploads > 0 ? 'Uploading…' : doc.content.linkHref ? 'Replace PDF' : 'Upload PDF'}
-                                <input className="cms-visually-hidden" type="file" accept="application/pdf,.pdf" disabled={readOnly} onChange={event => {
-                                  const file = event.target.files?.[0];
-                                  event.target.value = '';
-                                  if (file) void uploadReport(file).then(src => change(key, { ...(doc.content as Record<string, Value>), linkHref: src })).catch(cause => setError(cause instanceof Error ? cause.message : 'PDF upload failed'));
-                                }} />
-                              </label>
+                              <div className="cms-report-upload-actions">
+                                <label className={`cms-report-upload-button${readOnly ? ' is-disabled' : ''}`}>
+                                  {uploads > 0 ? 'Uploading…' : doc.content.linkHref ? 'Replace PDF' : 'Upload PDF'}
+                                  <input className="cms-visually-hidden" type="file" accept="application/pdf,.pdf" disabled={readOnly} onChange={event => {
+                                    const file = event.target.files?.[0];
+                                    event.target.value = '';
+                                    if (file) void uploadReport(file).then(src => change(key, { ...(doc.content as Record<string, Value>), linkHref: src })).catch(cause => setError(cause instanceof Error ? cause.message : 'PDF upload failed'));
+                                  }} />
+                                </label>
+                                {typeof doc.content.linkHref === 'string' && doc.content.linkHref && (
+                                  <button type="button" className="cms-report-upload-button cms-report-upload-delete" disabled={readOnly || uploads > 0} onClick={() => {
+                                    if (window.confirm('Remove the EOA report PDF? After you save the page, the report button is hidden on the website until you upload a new PDF.')) {
+                                      change(key, { ...(doc.content as Record<string, Value>), linkHref: '' });
+                                    }
+                                  }}>
+                                    Delete PDF
+                                  </button>
+                                )}
+                              </div>
                             </div>
                             {typeof doc.content.linkHref === 'string' && doc.content.linkHref && <a className="cms-report-upload-view" href={doc.content.linkHref.startsWith('/') ? `${WEB_BASE}${doc.content.linkHref}` : doc.content.linkHref} target="_blank" rel="noopener noreferrer">View report ↗</a>}
                           </div>
-                          <small className="cms-report-upload-hint">Save the page after uploading to publish the report.</small>
+                          <small className="cms-report-upload-hint">Save the page after uploading or deleting to publish the change.</small>
                         </div>
                       </fieldset>
                     ) : key === 'advantage' && doc.content && typeof doc.content === 'object' && !Array.isArray(doc.content) ? (
