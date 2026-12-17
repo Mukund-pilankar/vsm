@@ -3,6 +3,8 @@
 import { useState, type FormEvent } from 'react';
 import { Button } from '@/components/ui/Button';
 import { PUBLIC_API_BASE_URL } from '@/lib/api';
+import { currentUtm } from '@/lib/utm';
+import { CRM_COURSE_NAMES } from '@vsmedu/contracts/crm';
 import enquiryStyles from '@/components/sections/EnquiryForm.module.css';
 import styles from '../Admissions.module.css';
 
@@ -61,6 +63,8 @@ export function AdmissionsApplicationForm() {
       referral: get('referral') || undefined,
       referralOther: get('referral-other') || undefined,
       consent: formData.get('terms-consent') === 'Agreed',
+      course: get('course'),
+      utm: currentUtm(),
       education: [
         {
           stage: '10th',
@@ -130,6 +134,7 @@ export function AdmissionsApplicationForm() {
         <Field label="Nationality" name="nationality" required={required} /><Field label="Gender" name="gender" required={required} options={['Male', 'Female']} />
         <Field label="Email Id" name="email" type="email" required={required} /><Field label="Phone Number" name="phone" type="tel" required={required} pattern="[+0-9 ()-]{7,32}" title="Enter a valid phone number" inputMode="tel" />
         <Field label="Parent Phone Number" name="parent-phone" type="tel" required={required} pattern="[+0-9 ()-]{7,32}" title="Enter a valid phone number" inputMode="tel" /><Field label="Family Annual Income" name="family-annual-income" required={required} />
+        <Field label="PGDM Course" name="course" required={required} options={CRM_COURSE_NAMES} />
       </div>
     </fieldset>
     <fieldset className={styles.formGroup}><legend className="visually-hidden">Section 2: Applicant Address</legend><h3>Section 2: Applicant Address</h3>

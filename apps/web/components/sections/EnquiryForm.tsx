@@ -6,10 +6,12 @@ import { Icon } from '@/components/ui/Icon';
 import { icons } from '@/components/ui/icons';
 import { enquiryCities } from '@/content/shared';
 import { submitEnquiry } from '@/lib/api';
+import { currentUtm } from '@/lib/utm';
+import { CRM_STATES, POPUP_ENQUIRY_SOURCE } from '@vsmedu/contracts/crm';
 import styles from './EnquiryForm.module.css';
 
 type Status = { type: 'idle' } | { type: 'sending' } | { type: 'success' } | { type: 'error'; message: string };
-type Errors = Partial<Record<'name' | 'phone' | 'email' | 'organization' | 'designation' | 'message' | 'city' | 'captcha' | 'consent', string>>;
+type Errors = Partial<Record<'name' | 'phone' | 'email' | 'organization' | 'designation' | 'message' | 'state' | 'city' | 'captcha' | 'consent', string>>;
 
 const CAPTCHA_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';
 const makeCaptcha = () => Array.from({ length: 4 }, () => CAPTCHA_CHARS[Math.floor(Math.random() * CAPTCHA_CHARS.length)]).join('');
@@ -22,17 +24,22 @@ function validate(data: FormData, captcha: string): Errors {
   if (!/^\+?[\d\s-]{7,20}$/.test(value('phone'))) errors.phone = 'Enter a valid phone number.';
   if (data.has('organization') && value('organization').length < 2) errors.organization = 'Enter your organization.';
   if (data.has('designation') && value('designation').length < 2) errors.designation = 'Enter your designation.';
-  if (value('message').length < 5) errors.message = 'Please add a short message.';
-  if (!value('city')) errors.city = 'Select your city.';
+  if (data.has('state') && !value('state')) errors.state = 'Select your state.';
+  if (data.has('message') && value('message').length < 5) errors.message = 'Please add a short message.';
+  if (value('city').length < 2) errors.city = 'Enter your city.';
   if (value('captcha') !== captcha) errors.captcha = 'The text does not match the image.';
   if (!data.get('consent')) errors.consent = 'Please accept to continue.';
   return errors;
 }
 
-/** `recruiter` adds Organization and Designation (For Recruiters page only). */
 const DEFAULT_CONSENT = 'I agree to receive information regarding my submitted application by signing up with Valia School of Management via Email, SMS and WhatsApp.*';
 
-export function EnquiryForm({ consentText, recruiter = false, onSubmitted }: { consentText?: string; recruiter?: boolean; onSubmitted?: () => void } = {}) {
+/**
+ * `recruiter` adds Organization and Designation (For Recruiters page only).
+ * The `popup` variant asks for the state and city instead of a message.
+ */
+export function EnquiryForm({ consentText, recruiter = false, variant = 'section', onSubmitted }: { consentText?: string; recruiter?: boolean; variant?: 'section' | 'popup'; onSubmitted?: () => void } = {}) {
+  const popup = variant === 'popup';
   const formId = useId();
   const [status, setStatus] = useState<Status>({ type: 'idle' });
   const [errors, setErrors] = useState<Errors>({});
@@ -46,6 +53,8 @@ export function EnquiryForm({ consentText, recruiter = false, onSubmitted }: { c
     event.preventDefault();
     const form = event.currentTarget;
     const data = new FormData(form);
+    // A select on its "Select…" option is left out of FormData; validate() needs to see it.
+    if (popup && !data.has('state')) data.set('state', '');
     const nextErrors = validate(data, captcha);
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) {
@@ -59,10 +68,11 @@ export function EnquiryForm({ consentText, recruiter = false, onSubmitted }: { c
       email: String(data.get('email')).trim(),
       phone: String(data.get('phone')).trim(),
       ...(recruiter ? { organization: String(data.get('organization')).trim(), designation: String(data.get('designation')).trim() } : {}),
-      message: String(data.get('message')).trim(),
-      city: String(data.get('city')),
+      ...(popup ? { state: String(data.get('state')) } : { message: String(data.get('message')).trim() }),
+      city: String(data.get('city')).trim(),
       consent: true,
-      source: recruiter ? 'recruitment-enquiry' : 'website-enquire-now',
+      source: recruiter ? 'recruitment-enquiry' : popup ? POPUP_ENQUIRY_SOURCE : 'website-enquire-now',
+      utm: currentUtm(),
     });
     if ('message' in result) {
       setStatus({ type: 'error', message: result.message });
@@ -119,19 +129,27 @@ export function EnquiryForm({ consentText, recruiter = false, onSubmitted }: { c
           {error('designation')}
         </div>
         </>}
+        {popup && <div className={styles.field}>
+          <label htmlFor={`${formId}-state`} className="visually-hidden">State</label>
+          <select {...field('state')} className={`${styles.input} ${styles.select}`} defaultValue="" required>
+            <option value="" disabled>Select State*</option>
+            {CRM_STATES.map((state) => <option key={state} value={state}>{state}</option>)}
+          </select>
+          {error('state')}
+        </div>}
         <div className={styles.field}>
           <label htmlFor={`${formId}-city`} className="visually-hidden">City</label>
-          <select {...field('city')} className={`${styles.input} ${styles.select}`} defaultValue="" required>
+          {popup ? <input {...field('city')} className={styles.input} placeholder="City*" autoComplete="address-level2" maxLength={120} required /> : <select {...field('city')} className={`${styles.input} ${styles.select}`} defaultValue="" required>
             <option value="" disabled>Select City*</option>
             {enquiryCities.map((city) => <option key={city} value={city}>{city}</option>)}
-          </select>
+          </select>}
           {error('city')}
         </div>
-          <div className={`${styles.field} ${styles.full}`}>
+          {!popup && <div className={`${styles.field} ${styles.full}`}>
             <label htmlFor={`${formId}-message`} className="visually-hidden">Message</label>
             <textarea {...field('message')} className={`${styles.input} ${styles.message}`} placeholder="Message*" rows={4} required />
             {error('message')}
-          </div>
+          </div>}
         <div className={styles.field}>
           <div className={`${styles.input} ${styles.captchaBox}`}>
             <span className={styles.captchaText} aria-label={`Verification text: ${captcha.split('').join(' ')}`} role="img">
@@ -164,7 +182,7 @@ export function EnquiryForm({ consentText, recruiter = false, onSubmitted }: { c
       </Button>
 
       <p className={styles.status} role="status" aria-live="polite">
-        {status.type === 'success' && `Thank you! Our admissions team will contact you shortly.${recruiter ? '' : ' You can now download the brochure using the Download Brochure button above.'}`}
+        {status.type === 'success' && `Thank you! Our admissions team will contact you shortly.${recruiter ? '' : popup ? ' You can now download the brochure using the Download Brochure button.' : ' You can now download the brochure using the Download Brochure button above.'}`}
         {status.type === 'error' && <span className={styles.statusError}>{status.message}</span>}
       </p>
 

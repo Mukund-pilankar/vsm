@@ -3,6 +3,7 @@ import { Urbanist } from 'next/font/google';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { BackToTop } from '@/components/layout/BackToTop';
+import { EnquiryPopup } from '@/components/layout/EnquiryPopup';
 import { EnquirySection } from '@/components/sections/EnquirySection';
 import { ContactLocationProvider } from '@/components/layout/ContactLocationProvider';
 import { SeoBodyEnd, SeoBodyStart, SeoHeadTags } from '@/components/seo/SeoTags';
@@ -44,6 +45,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
           </main>
           <SiteFooter logoSrc={websiteLogo} contacts={footerContent.contacts} />
         </ContactLocationProvider>
+        <EnquiryPopup />
         <BackToTop />
         <SeoBodyEnd />
       </body>

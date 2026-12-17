@@ -1,3 +1,5 @@
+import type { Utm } from './utm';
+
 /**
  * Browser-facing requests use the website origin. next.config.ts proxies the
  * public API paths to API_BASE_URL, avoiding CORS/CSP differences between hosts.
@@ -10,10 +12,13 @@ export type EnquiryPayload = {
   phone: string;
   organization?: string;
   designation?: string;
-  message: string;
+  message?: string;
+  state?: string;
   city?: string;
   consent: true;
   source?: string;
+  /** Campaign the visitor came from; passed on to the CRM. */
+  utm?: Utm;
 };
 
 /**
