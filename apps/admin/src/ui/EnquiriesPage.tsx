@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { api, publicAssetUrl } from '../lib/api';
 import { Icon } from './Icon';
 import { actionAllowed, useRoleActions } from './roleActions';
+import type { CrmDelivery } from '@vsmedu/contracts/crm';
+import { CrmDeliveryPanel, CrmPill, crmLabel } from './CrmDeliveryPanel';
 import './enquiries.css';
 
 export type EnquiryType = 'career' | 'enquiry' | 'application';
@@ -30,6 +32,7 @@ type GeneralItem = {
   message: string | null;
   source: string | null;
   urgentCall?: boolean;
+  crm: CrmDelivery | null;
   status: string;
   submittedAt: string;
 };
@@ -70,6 +73,7 @@ type ApplicationItem = {
     rank: number | null;
     session: string | null;
   }>;
+  crm: CrmDelivery | null;
   status: string;
   submittedAt: string;
 };
@@ -261,8 +265,8 @@ export function EnquiriesPage({
       type === 'career'
         ? ['#', 'Name', 'Email', 'Phone', 'Position', 'Designation', 'Resume URL', 'Submitted At', 'Status']
         : type === 'application'
-          ? ['#', 'Name', 'Email', 'Phone', 'City', 'Country', 'Qualification', 'Entrance Exam', 'Submitted At', 'Status']
-          : ['#', 'Name', 'Email', 'Phone', 'Organization', 'Designation', 'City', 'Message', 'Source', 'Urgent Call', 'Submitted At', 'Status'];
+          ? ['#', 'Name', 'Email', 'Phone', 'City', 'Country', 'Qualification', 'Entrance Exam', 'Course', 'CRM', 'Submitted At', 'Status']
+          : ['#', 'Name', 'Email', 'Phone', 'Organization', 'Designation', 'City', 'Message', 'State', 'Source', 'Urgent Call', 'CRM', 'Submitted At', 'Status'];
 
     const rows = sortedItems.map((item) => {
       if (type === 'career') {
@@ -289,6 +293,8 @@ export function EnquiriesPage({
           `"${a.country || ''}"`,
           `"${(a.qualification || '').replace(/"/g, '""')}"`,
           `"${(a.examSummary || '').replace(/"/g, '""')}"`,
+          `"${a.crm?.course || ''}"`,
+          `"${a.crm ? crmLabel(a.crm) : ''}"`,
           `"${new Date(a.submittedAt).toLocaleString()}"`,
           `"${a.status || ''}"`,
         ];
@@ -303,8 +309,10 @@ export function EnquiriesPage({
           `"${(g.designation || '').replace(/"/g, '""')}"`,
           `"${g.city || ''}"`,
           `"${(g.message || '').replace(/"/g, '""')}"`,
+          `"${g.crm?.state || ''}"`,
           `"${g.source || ''}"`,
           `"${g.urgentCall ? 'Yes' : 'No'}"`,
+          `"${g.crm ? crmLabel(g.crm) : ''}"`,
           `"${new Date(g.submittedAt).toLocaleString()}"`,
           `"${g.status || ''}"`,
         ];
@@ -516,6 +524,8 @@ export function EnquiriesPage({
                   <th scope="col">RESUME</th>
                 )}
 
+                {type !== 'career' && <th scope="col">CRM</th>}
+
                 <th scope="col" aria-sort={ariaSort('date')}>
                   <button type="button" onClick={() => toggleSort('date')}>
                     DATE {sortIcon('date')}
@@ -532,13 +542,13 @@ export function EnquiriesPage({
             <tbody>
               {loading ? (
                 <tr>
-                  <td colSpan={type === 'career' ? 10 : type === 'enquiry' ? 11 : 9} className="cms-table-empty">
+                  <td colSpan={type === 'career' ? 10 : type === 'enquiry' ? 12 : 10} className="cms-table-empty">
                     <span className="button-spinner" /> Loading submissions…
                   </td>
                 </tr>
               ) : sortedItems.length === 0 ? (
                 <tr>
-                  <td colSpan={type === 'career' ? 10 : type === 'enquiry' ? 11 : 9} className="cms-table-empty">
+                  <td colSpan={type === 'career' ? 10 : type === 'enquiry' ? 12 : 10} className="cms-table-empty">
                     No submissions found.
                   </td>
                 </tr>
@@ -618,6 +628,8 @@ export function EnquiriesPage({
                           )}
                         </td>
                       )}
+
+                      {(gen || app) && <td><CrmPill crm={(gen ?? app)?.crm} /></td>}
 
                       <td className="cms-date-cell">
                         {new Date(item.submittedAt).toLocaleDateString('en-IN', {
@@ -756,6 +768,20 @@ export function EnquiriesPage({
                   Submitted: {new Date(selectedItem.submittedAt).toLocaleString()}
                 </span>
               </div>
+
+              {'crm' in selectedItem && selectedItem.crm && (
+                <CrmDeliveryPanel
+                  key={selectedItem.id}
+                  path={`/admin/${type === 'application' ? 'applications' : 'enquiries'}/${selectedItem.id}`}
+                  crm={selectedItem.crm}
+                  disabled={!canEdit || !allowEdit}
+                  onChange={(crm) => {
+                    const id = selectedItem.id;
+                    setItems((prev) => prev.map((it) => (it.id === id ? { ...it, crm } : it)));
+                    setSelectedItem((current) => (current?.id === id ? { ...current, crm } : current));
+                  }}
+                />
+              )}
 
               {/* Career Specific Details */}
               {'position' in selectedItem && (

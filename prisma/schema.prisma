@@ -460,6 +460,25 @@ model ApplicationExamScore {
   @@map("application_exam_scores")
 }
 
+/// Delivery of a website lead to the admissions CRM. Kept apart from the lead itself, so a CRM problem never affects the saved lead.
+model CrmLead {
+  id            Int       @id @default(autoincrement())
+  leadType      String    @db.VarChar(20)
+  leadId        Int
+  form          String    @db.VarChar(20)
+  details       Json?
+  status        String    @default("NOT_SENT") @db.VarChar(20)
+  attempts      Int       @default(0)
+  nextAttemptAt DateTime? @db.DateTime(3)
+  lastError     String?   @db.VarChar(500)
+  crmLeadId     String?   @db.VarChar(80)
+  sentAt        DateTime? @db.DateTime(3)
+  createdAt     DateTime  @default(now()) @db.DateTime(3)
+  @@unique([leadType, leadId])
+  @@index([status, nextAttemptAt])
+  @@map("crm_leads")
+}
+
 model AuditLog {
   id         BigInt    @id @default(autoincrement())
   actorId    Int?

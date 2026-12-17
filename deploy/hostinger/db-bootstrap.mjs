@@ -3,6 +3,7 @@
 // Safe to run on every build:
 // - Imports database/vsmedu-content.sql ONLY when the database has no tables at all.
 //   A database that already has tables is never changed by the import step.
+// - Creates the crm_leads table (CRM delivery status) when it is missing; no other table is changed.
 // - Creates the first admin user from SEED_ADMIN_EMAIL / SEED_ADMIN_PASSWORD ONLY when
 //   there are no admin users yet. Existing admins are never changed.
 // Credentials come from the site's environment variables; nothing is printed.
@@ -44,6 +45,13 @@ async function importSnapshotIfEmpty() {
   console.info(`[db-bootstrap] Import finished: ${settings} website settings.`);
 }
 
+/** Hostinger builds do not run Prisma migrations, so this additive one is applied here. */
+async function createCrmLeadsTable() {
+  const sql = await readFile(resolve(root, 'prisma/migrations/20261217000000_crm_leads/migration.sql'), 'utf8');
+  await prisma.$executeRawUnsafe(sql.replace(/^--.*$/gm, '').trim().replace(/;$/, ''));
+  console.info('[db-bootstrap] crm_leads table is ready.');
+}
+
 async function createFirstAdminIfNone() {
   if (await prisma.adminUser.count() > 0) {
     console.info('[db-bootstrap] Admin users already exist; admin step skipped.');
@@ -64,6 +72,7 @@ async function createFirstAdminIfNone() {
 
 try {
   await importSnapshotIfEmpty();
+  await createCrmLeadsTable();
   await createFirstAdminIfNone();
 } catch (error) {
   console.error(`[db-bootstrap] Failed (connecting as ${describeDatabase()}):`, error instanceof Error ? error.message : error);

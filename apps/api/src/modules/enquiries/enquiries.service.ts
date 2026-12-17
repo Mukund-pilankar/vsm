@@ -3,6 +3,8 @@ import { unlink } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { HttpError } from '../../middleware/errors.js';
 import { homeMediaRoot } from '../content/home-media.js';
+import { readDeliveries, removeDelivery } from '../crm/crm.service.js';
+import type { CrmDelivery } from '@vsmedu/contracts/crm';
 import { Prisma, type EnquiryStatus } from '@prisma/client';
 
 export type CareerEnquiryItem = {
@@ -31,6 +33,8 @@ export type GeneralEnquiryItem = {
   urgentCall: boolean;
   status: EnquiryStatus;
   submittedAt: string;
+  /** null: this kind of enquiry (recruiters, or before the CRM was added) is not sent to the CRM. */
+  crm: CrmDelivery | null;
 };
 
 export type FilterParams = {
@@ -353,6 +357,7 @@ export const enquiriesService = {
       prisma.enquiry.count({ where: { source: { not: 'career' }, status: 'NEW' } }),
     ]);
 
+    const deliveries = await readDeliveries('enquiry', rows.map((row) => row.id));
     const items: GeneralEnquiryItem[] = rows.map((row) => ({
       id: row.id,
       name: row.name,
@@ -366,6 +371,7 @@ export const enquiriesService = {
       urgentCall: row.urgentCall,
       status: row.status,
       submittedAt: row.submittedAt.toISOString(),
+      crm: deliveries.get(row.id) ?? null,
     }));
 
     return {
@@ -425,6 +431,7 @@ export const enquiriesService = {
           FROM applications WHERE id IN (${Prisma.join(rows.map((row) => row.id))})
         `
       : [];
+    const deliveries = await readDeliveries('application', rows.map((row) => row.id));
     const demographicsById = new Map(demographics.map((item) => [item.id, item]));
 
     const items = rows.map((row) => {
@@ -473,6 +480,7 @@ export const enquiriesService = {
         examScores: row.examScores,
         status: row.status,
         submittedAt: row.submittedAt.toISOString(),
+        crm: deliveries.get(row.id) ?? null,
       };
     });
 
@@ -513,6 +521,7 @@ export const enquiriesService = {
     const existing = await prisma.enquiry.findUnique({ where: { id } });
     if (!existing) throw new HttpError(404, 'NOT_FOUND', 'Enquiry not found');
     const removed = await prisma.enquiry.delete({ where: { id } });
+    await removeDelivery('enquiry', id);
     if (existing.source === 'career' && existing.message) {
       try {
         const details = JSON.parse(existing.message) as { resumeUrl?: unknown };
@@ -531,7 +540,9 @@ export const enquiriesService = {
     const existing = await prisma.application.findUnique({ where: { id } });
     if (!existing) throw new HttpError(404, 'NOT_FOUND', 'Application not found');
 
-    return prisma.application.delete({ where: { id } });
+    const removed = await prisma.application.delete({ where: { id } });
+    await removeDelivery('application', id);
+    return removed;
   },
 };
 

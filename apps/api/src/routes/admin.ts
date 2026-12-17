@@ -106,6 +106,8 @@ import {
   setApplicationStatus,
   removeEnquiry,
   removeApplication,
+  sendApplicationToCrm,
+  sendEnquiryToCrm,
 } from '../modules/enquiries/enquiries.controller.js';
 
 export const adminRouter = Router();
@@ -136,8 +138,10 @@ adminRouter.get('/enquiries/career', requirePermission('enquiries.read', 'pages.
 adminRouter.get('/enquiries/general', requirePermission('enquiries.read', 'pages.read'), getGeneralEnquiries);
 adminRouter.get('/enquiries/applications', requirePermission('enquiries.read', 'pages.read'), getApplications);
 adminRouter.patch('/enquiries/:id/status', requirePermission('enquiries.export', 'pages.write'), setEnquiryStatus);
+adminRouter.post('/enquiries/:id/crm', requirePermission('enquiries.export', 'pages.write'), sendEnquiryToCrm);
 adminRouter.delete('/enquiries/:id', requirePermission('enquiries.export', 'pages.write'), removeEnquiry);
 adminRouter.patch('/applications/:id/status', requirePermission('enquiries.export', 'pages.write'), setApplicationStatus);
+adminRouter.post('/applications/:id/crm', requirePermission('enquiries.export', 'pages.write'), sendApplicationToCrm);
 adminRouter.delete('/applications/:id', requirePermission('enquiries.export', 'pages.write'), removeApplication);
 
 // Bulk Home Page endpoints (must come before /home/:key)

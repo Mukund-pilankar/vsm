@@ -262,8 +262,8 @@
 }
 
 .cms-enquiries-view--career .cms-enquiries-table { min-width: 1120px; }
-.cms-enquiries-view--enquiry .cms-enquiries-table { min-width: 1350px; }
-.cms-enquiries-view--application .cms-enquiries-table { min-width: 1060px; }
+.cms-enquiries-view--enquiry .cms-enquiries-table { min-width: 1450px; }
+.cms-enquiries-view--application .cms-enquiries-table { min-width: 1160px; }
 
 .cms-enquiries-table th {
   padding: 13px 12px;
@@ -297,7 +297,7 @@
 .cms-enquiries-view--enquiry .cms-enquiries-table th:nth-child(7) { width: 150px; }
 .cms-enquiries-view--enquiry .cms-enquiries-table th:nth-child(8) { width: 120px; }
 .cms-enquiries-view--enquiry .cms-enquiries-table th:nth-child(9) { width: 100px; }
-.cms-enquiries-view--enquiry .cms-enquiries-table th:nth-child(10) { width: 92px; }
+.cms-enquiries-view--enquiry .cms-enquiries-table th:nth-child(10) { width: 110px; }
 .cms-enquiries-view--career .cms-enquiries-table th:nth-child(2) { width: 125px; }
 .cms-enquiries-view--career .cms-enquiries-table th:nth-child(3),
 .cms-enquiries-view--career .cms-enquiries-table th:nth-child(4) { width: 125px; }
@@ -313,8 +313,7 @@
 .cms-enquiries-view--application .cms-enquiries-table th:nth-child(5) { width: 170px; }
 .cms-enquiries-view--application .cms-enquiries-table th:nth-child(6),
 .cms-enquiries-view--application .cms-enquiries-table th:nth-child(7) { width: 120px; }
-.cms-enquiries-view--application .cms-enquiries-table th:nth-child(8) { width: 90px; }
-.cms-enquiries-view--application .cms-enquiries-table th:nth-child(9) { width: 92px; }
+.cms-enquiries-view--application .cms-enquiries-table th:nth-child(8) { width: 110px; }
 .cms-enquiries-view .cms-enquiries-table th:nth-last-child(2) { width: 150px; }
 /* Action column: room for both buttons, so they never sit on top of the status */
 .cms-enquiries-view .cms-enquiries-table th:nth-last-child(1) { width: 100px; }
@@ -838,3 +837,15 @@
 /* "Kindly call, urgent" ticked on the For Recruiters form */
 .cms-urgent-badge { display: inline-block; margin-left: .5rem; padding: .1rem .5rem; border-radius: 999px; background: #fde8e8; color: #b42318; font-size: .75rem; font-weight: 700; white-space: nowrap; vertical-align: middle; }
 .cms-detail-item .cms-urgent-badge { margin-left: 0; }
+
+/* CRM delivery */
+.cms-crm-pill { display: inline-block; padding: 3px 10px; border-radius: 999px; background: #eef2f7; color: #475569; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.cms-crm-pill--sent { background: #e7f6ec; color: #166534; }
+.cms-crm-pill--pending { background: #fff5dc; color: #854d0e; }
+.cms-crm-pill--failed { background: #fdecea; color: #b42318; }
+.cms-crm-panel { margin-bottom: 18px; padding: 12px 14px; border: 1px solid #dce3ed; border-radius: 8px; color: #334155; font-size: 13px; }
+.cms-crm-panel p { margin: 8px 0 0; }
+.cms-crm-panel-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.cms-crm-send { margin-left: auto; padding: 7px 14px; border: 1px solid #272e6d; border-radius: 7px; background: #272e6d; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+.cms-crm-send:disabled { opacity: .5; cursor: not-allowed; }
+.cms-crm-error { color: #b42318; overflow-wrap: anywhere; }

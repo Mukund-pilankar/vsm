@@ -6,6 +6,9 @@ import { z } from 'zod';
 import { enquiriesService } from './enquiries.service.js';
 import { homeMediaRoot } from '../content/home-media.js';
 import { HttpError } from '../../middleware/errors.js';
+import { CRM_COURSE_NAMES, CRM_PROGRAMME, CRM_STATES, POPUP_ENQUIRY_SOURCE } from '@vsmedu/contracts/crm';
+import { queueLead, resendLead } from '../crm/crm.service.js';
+import type { CrmForm } from '../crm/extraaedge.js';
 
 // Resume file storage via multer
 const resumeStorage = multer.diskStorage({
@@ -44,6 +47,13 @@ export const uploadResumeMiddleware = multer({
 }).single('resume');
 
 // --- Schemas ---
+/** Campaign the visitor came from (utm_* in the address), passed on to the CRM. */
+const utmValue = z.string().trim().max(120).optional();
+const utmSchema = z.object({ source: utmValue, medium: utmValue, campaign: utmValue }).optional();
+
+/** Enquiry forms whose leads go to the CRM. Recruiter enquiries stay in the admin only until ExtraaEdge has a form for them. */
+const CRM_ENQUIRY_FORMS: Record<string, CrmForm> = { 'website-enquire-now': 'enquire', [POPUP_ENQUIRY_SOURCE]: 'popup' };
+
 export const generalEnquirySchema = z.object({
   name: z.string().trim().min(1, 'Name is required').max(160),
   email: z.string().trim().email('Valid email is required').max(254),
@@ -52,10 +62,17 @@ export const generalEnquirySchema = z.object({
   organization: z.string().trim().max(180).optional(),
   designation: z.string().trim().max(160).optional(),
   city: z.string().trim().max(120).optional(),
-  message: z.string().trim().min(5, 'Message is required').max(4000),
+  // Not asked in the pop-up form, which asks for the state instead.
+  message: z.string().trim().max(4000).optional(),
+  state: z.string().trim().max(80).optional(),
+  utm: utmSchema,
   source: z.string().trim().max(120).optional(),
   urgentCall: z.boolean().optional(),
 }).superRefine((value, ctx) => {
+  if (value.source === POPUP_ENQUIRY_SOURCE) {
+    if (!value.state || !CRM_STATES.includes(value.state)) ctx.addIssue({ code: 'custom', path: ['state'], message: 'State is required' });
+    if ((value.city ?? '').length < 2) ctx.addIssue({ code: 'custom', path: ['city'], message: 'City is required' });
+  } else if ((value.message ?? '').length < 5) ctx.addIssue({ code: 'custom', path: ['message'], message: 'Message is required' });
   if (value.source !== 'recruitment-enquiry') return;
   if ((value.organization ?? '').length < 2) ctx.addIssue({ code: 'custom', path: ['organization'], message: 'Organization is required' });
   if ((value.designation ?? '').length < 2) ctx.addIssue({ code: 'custom', path: ['designation'], message: 'Designation is required' });
@@ -111,6 +128,9 @@ export const applicationSchema = z.object({
     rank: z.number().int().optional().nullable(),
     session: z.string().max(40).optional().nullable(),
   })).optional(),
+  // Optional so that a page opened before this field was added can still be submitted.
+  course: z.string().trim().refine((value) => CRM_COURSE_NAMES.includes(value), 'Select a course').optional(),
+  utm: utmSchema,
 }).strict().superRefine((application, context) => {
   if (application.referral === 'Other' && !application.referralOther?.trim()) {
     context.addIssue({ code: 'custom', path: ['referralOther'], message: 'Please specify how you heard about VSM' });
@@ -121,6 +141,8 @@ export const applicationSchema = z.object({
 export const submitGeneralEnquiry: RequestHandler = async (req, res) => {
   const parsed = generalEnquirySchema.parse(req.body);
   const enquiry = await enquiriesService.createGeneralEnquiry(parsed);
+  const crmForm = CRM_ENQUIRY_FORMS[enquiry.source ?? ''];
+  if (crmForm) await queueLead('enquiry', enquiry.id, crmForm, { state: parsed.state, utm: parsed.utm });
   res.status(201).json({ data: { id: enquiry.id, status: enquiry.status } });
 };
 
@@ -157,6 +179,7 @@ export const submitCareerEnquiry: RequestHandler = async (req, res) => {
 export const submitApplication: RequestHandler = async (req, res) => {
   const parsed = applicationSchema.parse(req.body);
   const application = await enquiriesService.createApplication(parsed);
+  await queueLead('application', application.id, 'apply', { programme: CRM_PROGRAMME.name, course: parsed.course, utm: parsed.utm });
 
   res.status(201).json({
     data: {
@@ -196,6 +219,14 @@ export const setApplicationStatus: RequestHandler = async (req, res) => {
   const status = z.string().min(1).max(30).parse(req.body.status);
   const updated = await enquiriesService.updateApplicationStatus(id, status);
   res.json({ data: updated });
+};
+
+export const sendEnquiryToCrm: RequestHandler = async (req, res) => {
+  res.json({ data: await resendLead('enquiry', z.coerce.number().int().positive().parse(req.params.id)) });
+};
+
+export const sendApplicationToCrm: RequestHandler = async (req, res) => {
+  res.json({ data: await resendLead('application', z.coerce.number().int().positive().parse(req.params.id)) });
 };
 
 export const removeEnquiry: RequestHandler = async (req, res) => {
