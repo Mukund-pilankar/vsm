@@ -21,6 +21,10 @@ const apiBase = process.env.API_BASE_URL ?? 'http://localhost:4000';
 const apiOrigins = [...new Set([apiBase, process.env.NEXT_PUBLIC_API_BASE_URL ?? apiBase].map((url) => new URL(url).origin))];
 const connectSrc = `connect-src 'self' ${apiOrigins.join(' ')} https:${isDev ? ' ws:' : ''}`;
 
+/** Hosts used by the ExtraaEdge Apply Now widget; allowed only on public/apply-now-form.html. */
+const widgetHosts = 'https://eeconfigstaticfiles.blob.core.windows.net https://eewidget.extraaedge.com https://eemiscellanous.azureedge.net https://code.jquery.com https://cdnjs.cloudflare.com';
+const widgetCsp = `default-src 'none'; script-src 'self' 'unsafe-inline' ${widgetHosts}; style-src 'self' 'unsafe-inline' ${widgetHosts} https://fonts.googleapis.com; font-src data: ${widgetHosts} https://fonts.gstatic.com; img-src 'self' data: https:; connect-src https:; base-uri 'none'; form-action 'self'; frame-ancestors 'self'`;
+
 const config: NextConfig = {
   // Isolate each dev server by port so parallel local instances cannot delete each other's route output.
   distDir: isDev ? `.next-dev-${devPort}` : '.next',
@@ -59,8 +63,13 @@ const config: NextConfig = {
       { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
       { key: 'X-Frame-Options', value: 'DENY' },
       { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
-      { key: 'Content-Security-Policy', value: `default-src 'self'; ${scriptSrc}; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; media-src 'self' https://vsmedu.com https://youtube.com https://www.youtube.com; frame-src https://www.google.com https://www.googletagmanager.com https://www.youtube.com https://www.youtube-nocookie.com; ${connectSrc}; object-src 'none'; base-uri 'self'; frame-ancestors 'none'` },
+      { key: 'Content-Security-Policy', value: `default-src 'self'; ${scriptSrc}; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; media-src 'self' https://vsmedu.com https://youtube.com https://www.youtube.com; frame-src 'self' https://www.google.com https://www.googletagmanager.com https://www.youtube.com https://www.youtube-nocookie.com; ${connectSrc}; object-src 'none'; base-uri 'self'; frame-ancestors 'none'` },
     ] }, {
+      source: '/apply-now-form.html', headers: [
+        { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+        { key: 'Content-Security-Policy', value: widgetCsp },
+      ],
+    }, {
       // Public site images may be read cross-origin so the CMS image cropper can re-edit them.
       source: '/images/:path*', headers: [{ key: 'Access-Control-Allow-Origin', value: '*' }],
     }];

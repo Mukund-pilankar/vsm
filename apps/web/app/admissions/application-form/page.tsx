@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { AdmissionsPageShell, AdmissionSection } from '../AdmissionsPageShell';
-import { AdmissionsApplicationForm } from './AdmissionsApplicationForm';
+import { ApplyNowWidget } from './ApplyNowWidget';
 import { FaqSection } from '@/components/sections/FaqSection';
 import styles from '../Admissions.module.css';
 import { withSeo } from '@/lib/seo';
@@ -29,7 +29,7 @@ export default async function ApplicationFormPage() {
     items: renderedFaqs,
   } : undefined;
   return <AdmissionsPageShell title="PGDM Application Form – 2026" subtitle="Begin Your Management Journey – Apply Now" active="Application Form" content={content}>
-    <AdmissionSection title={cmsString(formSection?.title, 'PGDM Admission 2026–28 | Apply Now')} className={styles.applicationFormSection}><h3 className={styles.subheading}>{cmsString(formSection?.subheading, 'Application Form')}</h3><AdmissionsApplicationForm /></AdmissionSection>
+    <AdmissionSection title={cmsString(formSection?.title, 'PGDM Admission 2026–28 | Apply Now')} className={styles.applicationFormSection}><h3 className={styles.subheading}>{cmsString(formSection?.subheading, 'Application Form')}</h3><ApplyNowWidget /></AdmissionSection>
     <FaqSection content={faqContent} className={styles.applicationFaq} />
   </AdmissionsPageShell>;
 }

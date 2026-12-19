@@ -1,23 +1,25 @@
-import { CRM_COURSES, CRM_PROGRAMME } from '@vsmedu/contracts/crm';
-
-/** Everything that depends on ExtraaEdge's own format is in this file. */
-export type CrmForm = 'enquire' | 'popup' | 'apply';
+/**
+ * Everything that depends on ExtraaEdge's own format is in this file.
+ * Each website form has its own webhook address in ExtraaEdge (see CRM_WEBHOOK_* in config/env.ts).
+ * 'apply' is only on applications made before Apply Now became ExtraaEdge's own form; it has no webhook.
+ */
+export type CrmForm = 'enquire' | 'popup' | 'placement' | 'apply';
 export type CrmDetails = {
   state?: string;
   programme?: string;
   course?: string;
   utm?: { source?: string; medium?: string; campaign?: string };
 };
-export type CrmContact = { name: string; email: string | null; phone: string; city: string | null };
-export type CrmConfig = { url: string; token: string; source: string };
-export type CrmResult = { ok: true; crmLeadId: string | null } | { ok: false; error: string; retry: boolean };
-
-// Same source values as ExtraaEdge's own form widgets for this college (form-9, form-8 and form-3).
-const FORM_DEFAULTS: Record<CrmForm, Record<string, unknown>> = {
-  enquire: { SendWelcomeEmail: true, SendWelcomeSms: false, eesourceid: 7, LeadSource: 'Website Enquiry', LeadCampaign: 'Enquire Now' },
-  popup: { SendWelcomeEmail: true, SendWelcomeSms: true, eesourceid: 7, LeadSource: 'Website Enquiry', LeadCampaign: 'Website Enquiry' },
-  apply: { SendWelcomeEmail: true, SendWelcomeSms: false, eesourceid: 16, LeadSource: 'Application Form', LeadName: 'Website Application Form', LeadSourceType: 'Online' },
+export type CrmContact = {
+  name: string;
+  email: string | null;
+  phone: string;
+  city: string | null;
+  message?: string | null;
+  organization?: string | null;
+  designation?: string | null;
 };
+export type CrmResult = { ok: true; crmLeadId: string | null } | { ok: false; error: string; retry: boolean };
 
 /** Digits only, without the Indian country code or a leading 0: "+91 98765 43210" → "9876543210". */
 export function crmPhone(phone: string): string {
@@ -27,30 +29,27 @@ export function crmPhone(phone: string): string {
   return digits;
 }
 
-export function buildLead(form: CrmForm, contact: CrmContact, details: CrmDetails, config: Pick<CrmConfig, 'token' | 'source'>): Record<string, unknown> {
-  const course = CRM_COURSES.find((item) => item.name === details.course);
-  const { source, medium, campaign } = details.utm ?? {};
-  return {
-    AuthToken: config.token,
-    Source: config.source,
-    IsLinearStatusEnable: true,
-    ...FORM_DEFAULTS[form],
-    ...(source ? { LeadSource: source } : {}),
-    ...(medium ? { LeadMedium: medium } : {}),
-    ...(campaign ? { LeadCampaign: campaign } : {}),
+/** The JSON sent to the webhook. Empty values are left out. Field names must match ExtraaEdge's webhook set-up. */
+export function buildLead(contact: CrmContact, details: CrmDetails): Record<string, string> {
+  const fields: Record<string, string | null | undefined> = {
     FirstName: contact.name,
     MobileNumber: crmPhone(contact.phone),
-    ...(contact.email ? { Email: contact.email } : {}),
-    ...(details.state ? { State: details.state } : {}),
-    ...(contact.city ? { City: contact.city } : {}),
-    ...(form === 'popup' ? {} : { ArrE1Ids: [CRM_PROGRAMME.id] }),
-    ...(course ? { ArrE2Ids: [course.id] } : {}),
+    Email: contact.email,
+    State: details.state,
+    City: contact.city,
+    Organization: contact.organization,
+    Designation: contact.designation,
+    Message: contact.message,
+    LeadSource: details.utm?.source,
+    LeadMedium: details.utm?.medium,
+    LeadCampaign: details.utm?.campaign,
   };
+  return Object.fromEntries(Object.entries(fields).filter((entry): entry is [string, string] => Boolean(entry[1])));
 }
 
-type Reply = { result?: unknown; message?: unknown; leadId?: unknown; leadAlreadyExists?: unknown; isLeadExists?: unknown };
+type Reply = { result?: unknown; status?: unknown; success?: unknown; message?: unknown; leadId?: unknown; leadAlreadyExists?: unknown; isLeadExists?: unknown };
 
-/** Reads ExtraaEdge's answer. A lead the CRM already has counts as delivered. */
+/** Reads the webhook's answer. A lead the CRM already has counts as delivered; so does any 2xx without a failure in it. */
 export function readReply(status: number, body: string): CrmResult {
   let reply: Reply = {};
   try {
@@ -60,19 +59,20 @@ export function readReply(status: number, body: string): CrmResult {
     // Not JSON: handled by the checks below.
   }
   const message = typeof reply.message === 'string' ? reply.message.slice(0, 300) : '';
-  const crmLeadId = typeof reply.leadId === 'number' || typeof reply.leadId === 'string' ? String(reply.leadId).slice(0, 80) : null;
+  const detail = message ? `: ${message}` : '';
   if (status >= 500 || status === 408 || status === 429) return { ok: false, error: `CRM is unavailable (${status})`, retry: true };
-  if (status < 200 || status >= 300) return { ok: false, error: `CRM refused the lead (${status})${message ? `: ${message}` : ''}`, retry: false };
+  if (status < 200 || status >= 300) return { ok: false, error: `CRM refused the lead (${status})${detail}`, retry: false };
+  if (/^\s*</.test(body)) return { ok: false, error: 'CRM answered with a web page instead of a confirmation', retry: false };
+  const crmLeadId = (typeof reply.leadId === 'number' || typeof reply.leadId === 'string') && String(reply.leadId) !== '0' ? String(reply.leadId).slice(0, 80) : null;
   if (reply.leadAlreadyExists === true || reply.isLeadExists === true) return { ok: true, crmLeadId };
-  if (typeof reply.result === 'string' && reply.result.toLowerCase() === 'failed') return { ok: false, error: `CRM refused the lead${message ? `: ${message}` : ''}`, retry: false };
-  if (crmLeadId && crmLeadId !== '0') return { ok: true, crmLeadId };
-  if (typeof reply.result === 'string' && reply.result.toLowerCase() === 'success') return { ok: true, crmLeadId: null };
-  return { ok: false, error: `CRM did not confirm the lead${message ? `: ${message}` : ''}`, retry: false };
+  const failed = reply.success === false || [reply.result, reply.status].some((value) => typeof value === 'string' && /^(fail|failed|failure|error)$/i.test(value));
+  if (failed) return { ok: false, error: `CRM refused the lead${detail}`, retry: false };
+  return { ok: true, crmLeadId };
 }
 
-export async function sendLead(config: CrmConfig, lead: Record<string, unknown>): Promise<CrmResult> {
+export async function sendLead(url: string, lead: Record<string, string>): Promise<CrmResult> {
   try {
-    const response = await fetch(config.url, {
+    const response = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify(lead),

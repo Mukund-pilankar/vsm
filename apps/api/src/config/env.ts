@@ -19,15 +19,17 @@ const EnvSchema = z.object({
   COOKIE_SECURE: z.stringbool().default(false),
   TRUST_PROXY: z.stringbool().default(false),
   LOG_LEVEL: z.enum(['debug', 'info', 'warn', 'error']).default('info'),
-  // Admissions CRM (ExtraaEdge). Leads are sent only when both CRM_API_URL and CRM_AUTH_TOKEN are set.
-  CRM_API_URL: z.preprocess(blankToUndefined, z.url().optional()),
-  CRM_AUTH_TOKEN: z.preprocess(blankToUndefined, z.string().trim().optional()),
-  CRM_SOURCE: z.preprocess(blankToUndefined, z.string().trim().default('vsmedu')),
+  // Admissions CRM (ExtraaEdge) webhook of each form. A form's leads are sent only when its webhook is set.
+  CRM_WEBHOOK_ENQUIRE: z.preprocess(blankToUndefined, z.string().trim().pipe(z.url()).optional()),
+  CRM_WEBHOOK_POPUP: z.preprocess(blankToUndefined, z.string().trim().pipe(z.url()).optional()),
+  CRM_WEBHOOK_PLACEMENT: z.preprocess(blankToUndefined, z.string().trim().pipe(z.url()).optional()),
   SEED_ADMIN_EMAIL: z.email().default('admin@vsmedu.local'),
   SEED_ADMIN_PASSWORD: z.string().min(12).default('ChangeThisPassword!123'),
 }).superRefine((value, ctx) => {
   if (value.NODE_ENV === 'production') {
-    if (value.CRM_API_URL && !value.CRM_API_URL.startsWith('https://')) ctx.addIssue({ code: 'custom', path: ['CRM_API_URL'], message: 'CRM_API_URL must use HTTPS' });
+    for (const key of ['CRM_WEBHOOK_ENQUIRE', 'CRM_WEBHOOK_POPUP', 'CRM_WEBHOOK_PLACEMENT'] as const) {
+      if (value[key] && !value[key].startsWith('https://')) ctx.addIssue({ code: 'custom', path: [key], message: `${key} must use HTTPS` });
+    }
     if (!value.COOKIE_SECURE) ctx.addIssue({ code: 'custom', path: ['COOKIE_SECURE'], message: 'COOKIE_SECURE must be true in production' });
     if (value.SEED_ADMIN_PASSWORD === 'ChangeThisPassword!123') ctx.addIssue({ code: 'custom', path: ['SEED_ADMIN_PASSWORD'], message: 'Set a unique seed password in production' });
     if (![value.API_BASE_URL, value.WEB_ORIGIN, value.ADMIN_ORIGIN].every((url) => url.startsWith('https://'))) ctx.addIssue({ code: 'custom', path: ['API_BASE_URL'], message: 'Production origins must use HTTPS' });

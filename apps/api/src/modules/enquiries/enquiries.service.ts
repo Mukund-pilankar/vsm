@@ -33,7 +33,7 @@ export type GeneralEnquiryItem = {
   urgentCall: boolean;
   status: EnquiryStatus;
   submittedAt: string;
-  /** null: this kind of enquiry (recruiters, or before the CRM was added) is not sent to the CRM. */
+  /** null: an enquiry from before the CRM was added is not sent to the CRM. */
   crm: CrmDelivery | null;
 };
 

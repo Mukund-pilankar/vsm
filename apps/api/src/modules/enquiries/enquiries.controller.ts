@@ -51,8 +51,8 @@ export const uploadResumeMiddleware = multer({
 const utmValue = z.string().trim().max(120).optional();
 const utmSchema = z.object({ source: utmValue, medium: utmValue, campaign: utmValue }).optional();
 
-/** Enquiry forms whose leads go to the CRM. Recruiter enquiries stay in the admin only until ExtraaEdge has a form for them. */
-const CRM_ENQUIRY_FORMS: Record<string, CrmForm> = { 'website-enquire-now': 'enquire', [POPUP_ENQUIRY_SOURCE]: 'popup' };
+/** Enquiry forms whose leads go to the CRM, by the source saved with the enquiry. */
+const CRM_ENQUIRY_FORMS: Record<string, CrmForm> = { 'website-enquire-now': 'enquire', [POPUP_ENQUIRY_SOURCE]: 'popup', 'recruitment-enquiry': 'placement' };
 
 export const generalEnquirySchema = z.object({
   name: z.string().trim().min(1, 'Name is required').max(160),
